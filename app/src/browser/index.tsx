@@ -1,6 +1,6 @@
-import React from 'react'
-import Loading from '../components/loading'
-import { UserModel } from '../lib/models'
+import React from "react";
+import Loading from "../components/loading";
+import { UserModel } from "../lib/models";
 
 interface IProps {
   teamId: string;
@@ -16,19 +16,21 @@ interface IState {
 
 const BrowserIndex = class extends React.Component<IProps, IState> {
   constructor(props: IProps) {
-    super(props)
+    super(props);
     this.state = {
-      loading: true
-    }
+      loading: true,
+    };
   }
   render() {
-    if (this.state.loading) return <Loading/>
+    if (this.state.loading) return <Loading />;
     return (
       <>
-        <h1>Week {this.props.week} {this.props.year}</h1>
+        <h1>
+          Week {this.props.week} {this.props.year}
+        </h1>
       </>
-    )
+    );
   }
-}
+};
 
-export default BrowserIndex
+export default BrowserIndex;

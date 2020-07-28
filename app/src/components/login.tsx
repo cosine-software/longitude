@@ -1,40 +1,40 @@
-import React from 'react'
-import GoogleLogin from 'react-google-login'
-import { putItem } from '../lib/storage'
-import Loading from './loading'
-import { postToken } from '../lib/model-loader'
+import React from "react";
+import GoogleLogin from "react-google-login";
+import { putItem } from "../lib/storage";
+import Loading from "./loading";
+import { postToken } from "../lib/model-loader";
 
 const googleClientId =
-  'YOUR_GOOGLE_CLIENT_ID'
+  "YOUR_GOOGLE_CLIENT_ID";
 
 interface IProps {
-  onSuccess: () => void
+  onSuccess: () => void;
 }
 
 const LogIn = class extends React.Component<IProps> {
   state = {
-    loading: false
-  }
+    loading: false,
+  };
 
-  onSuccess = (user: any) => {
-    this.setState({ loading: true })
-    console.log(user)
-    postToken(user.tokenId)
-      .then(this.handleBearerToken)
-      .catch(this.onFailure)
-  }
+  onSuccess = async (user: any) => {
+    this.setState({ loading: true });
+    try {
+      const token = await postToken(user.tokenId);
+      this.handleBearerToken(token);
+    } catch {
+      this.onFailure();
+    }
+  };
+
+  onFailure = () => this.setState({ loading: false });
 
   handleBearerToken = (token: { token: string }) => {
-    putItem('token', token.token)
-    this.props.onSuccess()
-  }
-
-  onFailure = () => {
-    this.setState({ loading: false })
-  }
+    putItem("token", token.token);
+    this.props.onSuccess();
+  };
 
   render() {
-    if (this.state.loading) return <Loading />
+    if (this.state.loading) return <Loading />;
     return (
       <GoogleLogin
         clientId={googleClientId}
@@ -42,8 +42,8 @@ const LogIn = class extends React.Component<IProps> {
         onFailure={this.onFailure}
         cookiePolicy="single_host_origin"
       />
-    )
+    );
   }
-}
+};
 
-export default LogIn
+export default LogIn;
