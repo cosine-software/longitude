@@ -16,7 +16,11 @@ namespace Geonar.Web.Controllers
 
     public static string NewId(this ControllerBase controller)
     {
-      return Guid.NewGuid().ToString().ToLower().Replace("-", "");
+      return Convert
+        .ToBase64String(Guid.NewGuid().ToByteArray())
+        .Replace("==", "")
+        .Replace("/", "_")
+        .Replace("+", "_");
     }
 
   }

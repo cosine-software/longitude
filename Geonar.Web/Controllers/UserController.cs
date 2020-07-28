@@ -31,22 +31,42 @@ namespace Geonar.Web.Controllers
     {
       if (null == action) return BadRequest();
 
-      var service = new UserService();
-      var user = await service.Get(this.GetUserEmail());
+      var userService = new UserService();
+      var narrativeService = new NarrativeService();
+      var user = await userService.Get(this.GetUserEmail());
 
       if (null == user) throw new ApplicationException("no user");
 
       switch (action.Action)
       {
         case "addNarrative":
+          
+          var newNarrative = new NarrativeSummary {
+            Created = DateTime.UtcNow,
+            Id = this.NewId(),
+            Name = action.Value
+          };
+          
+          user.Narratives.Add(newNarrative);
+
+          await narrativeService.Save(new NarrativeModel {
+            Id = $"{user.Id}-{newNarrative.Id}",
+            Owner = user.Id
+          });
+
           break;
         case "removeNarrative":
+
+          user.Narratives = user.Narratives
+            .Where(x => x.Id != action.Value)
+            .ToList();
+
           break;
         default:
           return BadRequest($"unknown action: {action.Action}");
       }
 
-      await service.Save(user);
+      await userService.Save(user);
 
       return Ok(user);
 

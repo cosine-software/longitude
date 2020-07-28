@@ -6,5 +6,6 @@ namespace Geonar.Web.Services
   {
     public UserService() : base("user")
     { }
+
   }
 }

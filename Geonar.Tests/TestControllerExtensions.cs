@@ -14,7 +14,11 @@ namespace Geonar.Tests
       var id = ExtensionMethods.NewId(null);
 
       Assert.IsNotNull(id);
-      Assert.AreEqual(32, id.Length);
+      Assert.AreEqual(22, id.Length);
+
+      var nextId = ExtensionMethods.NewId(null);
+
+      Assert.AreNotEqual(id, nextId);
     }
   }
 }
