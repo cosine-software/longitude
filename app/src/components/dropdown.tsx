@@ -1,26 +1,26 @@
-import React, { ChangeEvent } from "react";
+import React, { ChangeEvent } from 'react'
 
 export class NameValuePair<T> {
   constructor(name: string, value: T) {
-    this.name = name;
-    this.value = value;
+    this.name = name
+    this.value = value
   }
-  name: string;
-  value: T;
+  name: string
+  value: T
 }
 
 interface IProps<T> {
-  value: T;
-  options: NameValuePair<T>[];
-  onChange: (selectedValue: T) => void;
-  style?: any;
+  value: T
+  options: NameValuePair<T>[]
+  onChange: (selectedValue: T) => void
+  style?: any
 }
 
 export const DropdownComponent = class<T> extends React.Component<IProps<T>> {
   handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
-    const index = parseInt(event.target.value);
-    this.props.onChange(this.props.options[index].value);
-  };
+    const index = parseInt(event.target.value)
+    this.props.onChange(this.props.options[index].value)
+  }
 
   renderItem = (pair: NameValuePair<T>, index: number) => {
     return (
@@ -31,8 +31,8 @@ export const DropdownComponent = class<T> extends React.Component<IProps<T>> {
       >
         {pair.name}
       </option>
-    );
-  };
+    )
+  }
   render() {
     return (
       <select
@@ -42,6 +42,6 @@ export const DropdownComponent = class<T> extends React.Component<IProps<T>> {
       >
         {this.props.options.map(this.renderItem)}
       </select>
-    );
+    )
   }
-};
+}

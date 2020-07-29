@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react'
 
 const Loading: React.FunctionComponent = () => (
   <div className="ui segment">
@@ -13,6 +13,6 @@ const Loading: React.FunctionComponent = () => (
       <div className="line"></div>
     </div>
   </div>
-);
+)
 
-export default Loading;
+export default Loading

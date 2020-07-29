@@ -1,7 +1,7 @@
-import React from "react";
+import React from 'react'
 
-const EmptyLayout: React.FunctionComponent = (props) => (
+const EmptyLayout: React.FunctionComponent = props => (
   <div className="ui basic segment">{props.children}</div>
-);
+)
 
-export default EmptyLayout;
+export default EmptyLayout

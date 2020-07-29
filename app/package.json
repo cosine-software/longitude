@@ -38,5 +38,12 @@
     "react-google-login": "^5.0.5",
     "ts-loader": "^6.2.1",
     "prettier": "^2.0.5"
+  },
+  "prettier": {
+    "trailingComma": "none",
+    "tabWidth": 2,
+    "semi": false,
+    "singleQuote": true,
+    "arrowParens": "avoid"
   }
 }
