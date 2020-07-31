@@ -11,6 +11,7 @@ import HomeIndex from './home/index'
 import NewNarrative from './narrative/new'
 import { getUser } from './lib/model-loader'
 import { UserModel } from './lib/models'
+import ModalLayout from './components/modal-layout'
 
 const render = (jsx: any) =>
   ReactDOM.render(jsx, document.getElementById('root'))
@@ -44,9 +45,13 @@ routie('/', () => {
 
 routie('/new-narrative', () => {
   if (!user) return renderLogInPage()
-  render(<Layout menu="home">
-    <NewNarrative user={user} />
-  </Layout>)
+  const handleSubmit = (name: string) => {
+
+  }
+  render(
+    <ModalLayout>
+      <NewNarrative user={user} onSubmit={handleSubmit} />
+    </ModalLayout>)
 })
 
 const renderLogInPage = () => {
