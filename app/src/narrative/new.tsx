@@ -1,7 +1,6 @@
 import React from 'react'
 import { UserModel } from '../lib/models'
 import Section from '../components/section'
-import routie from '../lib/routie'
 
 interface IProps {
   user: UserModel
@@ -29,11 +28,6 @@ const HomeIndex = class extends React.Component<IProps> {
   handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     this.props.onSubmit(this.state.name)
-  }
-
-  handleCancel = (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-    event.preventDefault()
-    routie('/')
   }
 
   render() {
@@ -64,9 +58,9 @@ const HomeIndex = class extends React.Component<IProps> {
               >
                 Create
               </button>
-              <button className="ui button" onClick={this.handleCancel}>
+              <a className="ui button" href="#/">
                 Cancel
-              </button>
+              </a>
             </>
           </Section>
         </form>
