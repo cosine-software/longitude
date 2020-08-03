@@ -1,4 +1,4 @@
-import { UserModel, ActionBody } from './models'
+import { UserModel, ActionBody, NarrativeModel } from './models'
 import { get, post } from './http'
 
 function getT<T>(url: string): Promise<T> {
@@ -24,3 +24,12 @@ export const updateUser = (update: ActionBody): Promise<UserModel> =>
 
 export const postToken = (idToken: string): Promise<{ token: string }> =>
   postT<{ token: string }>(`api/auth/${idToken}`, null)
+
+export const addNarrative = (name: string) =>
+  postT<UserModel>(`api/user`, {
+    action: 'addNarrative',
+    value: name
+  } as ActionBody)
+
+export const getNarrative = (id: string) =>
+  getT<NarrativeModel>(`api/narrative/${id}`)

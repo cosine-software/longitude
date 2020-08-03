@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Geonar.Web.Models;
 using Geonar.Web.Services;
+using System.Collections.Generic;
 
 namespace Geonar.Web.Controllers
 {
@@ -40,19 +41,12 @@ namespace Geonar.Web.Controllers
       switch (action.Action)
       {
         case "addNarrative":
-          
-          var newNarrative = new NarrativeSummary {
-            Created = DateTime.UtcNow,
-            Id = this.NewId(),
-            Name = action.Value
-          };
-          
-          user.Narratives.Add(newNarrative);
 
-          await narrativeService.Save(new NarrativeModel {
-            Id = $"{user.Id}-{newNarrative.Id}",
-            Owner = user.Id
-          });
+          var newSummary = NarrativeSummary.Create(this.NewId(), action.Value);
+          user.Narratives.Add(newSummary);
+
+          var narrative = NarrativeModel.Create(newSummary.Id, user);
+          await narrativeService.Save(narrative);
 
           break;
         case "removeNarrative":

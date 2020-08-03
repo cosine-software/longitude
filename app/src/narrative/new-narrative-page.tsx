@@ -1,19 +1,23 @@
 import React from 'react'
 import { UserModel } from '../lib/models'
 import Section from '../components/section'
+import { addNarrative } from '../lib/api'
+import routie from '../lib/routie'
 
 interface IProps {
   user: UserModel
-  onSubmit: (name: string) => void
+  onUpdateUser: (user: UserModel) => void
 }
 
 interface IState {
   name: string
+  loading: boolean
 }
 
-const HomeIndex = class extends React.Component<IProps> {
+const NewNarrativePage = class extends React.Component<IProps> {
   state: IState = {
-    name: ''
+    name: '',
+    loading: false
   }
 
   handleChange = (
@@ -25,9 +29,18 @@ const HomeIndex = class extends React.Component<IProps> {
     this.setState(newState)
   }
 
-  handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    this.props.onSubmit(this.state.name)
+    try {
+      this.setState({ loading: true })
+      const newUser = await addNarrative(this.state.name)
+      this.props.onUpdateUser(newUser)
+      routie(
+        `/narrative/${newUser.narratives[newUser.narratives.length - 1].id}`
+      )
+    } catch {
+      this.setState({ loading: false })
+    }
   }
 
   render() {
@@ -36,9 +49,9 @@ const HomeIndex = class extends React.Component<IProps> {
         <form className="ui form" onSubmit={this.handleSubmit}>
           <Section>
             <>
-              <div className="field">
+              <h4>
                 Please provide a name for your new narrative to get started.
-            </div>
+              </h4>
 
               <div className="field">
                 <label>Name</label>
@@ -52,7 +65,9 @@ const HomeIndex = class extends React.Component<IProps> {
             </>
             <>
               <button
-                className="ui secondary button"
+                className={`ui secondary button ${
+                  this.state.loading && 'loading'
+                }`}
                 type="submit"
                 disabled={!this.state.name}
               >
@@ -69,4 +84,4 @@ const HomeIndex = class extends React.Component<IProps> {
   }
 }
 
-export default HomeIndex
+export default NewNarrativePage

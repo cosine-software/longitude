@@ -8,8 +8,9 @@ import routie from './lib/routie'
 import Loading from './components/loading'
 
 import HomeIndex from './home/index'
-import NewNarrative from './narrative/new'
-import { getUser } from './lib/model-loader'
+import NewNarrativePage from './narrative/new-narrative-page'
+import NarrativePage from './narrative/narrative-page'
+import { getUser, getNarrative } from './lib/api'
 import { UserModel } from './lib/models'
 import ModalLayout from './components/modal-layout'
 
@@ -45,13 +46,27 @@ routie('/', () => {
 
 routie('/new-narrative', () => {
   if (!user) return renderLogInPage()
-  const handleSubmit = (name: string) => {
-
-  }
+  const handleSubmit = (newUser: UserModel) => (user = newUser)
   render(
     <ModalLayout>
-      <NewNarrative user={user} onSubmit={handleSubmit} />
-    </ModalLayout>)
+      <NewNarrativePage user={user} onUpdateUser={handleSubmit} />
+    </ModalLayout>
+  )
+})
+
+routie('/narrative/:id', async (id: string) => {
+  if (!user) return renderLogInPage()
+  render(
+    <EmptyLayout>
+      <Loading />
+    </EmptyLayout>
+  )
+  const narrative = await getNarrative(id)
+  render(
+    <Layout menu="home">
+      <NarrativePage narrative={narrative} user={user} />
+    </Layout>
+  )
 })
 
 const renderLogInPage = () => {

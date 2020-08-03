@@ -2,7 +2,7 @@ import React from 'react'
 import GoogleLogin from 'react-google-login'
 import { putItem } from '../lib/storage'
 import Loading from './loading'
-import { postToken } from '../lib/model-loader'
+import { postToken } from '../lib/api'
 
 const googleClientId =
   'YOUR_GOOGLE_CLIENT_ID'

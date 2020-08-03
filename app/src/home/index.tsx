@@ -1,5 +1,21 @@
 import React from 'react'
-import { UserModel } from '../lib/models'
+import { UserModel, NarrativeSummary } from '../lib/models'
+import Section from '../components/section'
+import styled from 'styled-components'
+import routie from '../lib/routie'
+
+const PaddedDiv = styled.div`
+  padding: 12px !important;
+  cursor: pointer;
+  :hover {
+    background: whitesmoke;
+  }
+`
+
+const TitleDiv = styled.div`
+  font-size: 18px;
+  margin-bottom: 12px;
+`
 
 interface IProps {
   user: UserModel
@@ -7,6 +23,24 @@ interface IProps {
 }
 
 const HomeIndex = class extends React.Component<IProps> {
+  handleClick = (id: string) => routie(`#/narrative/${id}`)
+
+  renderNarrativeSummary = (summary: NarrativeSummary) => {
+    return (
+      <PaddedDiv
+        className="ui segment"
+        key={summary.id}
+        onClick={this.handleClick.bind(null, summary.id)}
+      >
+        <TitleDiv>
+          <a href={`#/narrative/${summary.id}`}>{summary.name}</a>
+        </TitleDiv>
+        <div className="right floated content">
+          Created on {new Date(summary.created).toLocaleDateString()}
+        </div>
+      </PaddedDiv>
+    )
+  }
   render() {
     return (
       <>
@@ -14,6 +48,11 @@ const HomeIndex = class extends React.Component<IProps> {
         <a className="ui secondary button" href="#/new-narrative">
           Add a new narrative
         </a>
+
+        <h4>Narratives</h4>
+        <div className="ui segments">
+          {this.props.user.narratives.map(this.renderNarrativeSummary)}
+        </div>
       </>
     )
   }

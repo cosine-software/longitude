@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using Geonar.Web.Services;
-
 namespace Geonar.Web.Models
 {
   public class SceneModel

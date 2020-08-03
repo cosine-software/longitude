@@ -10,6 +10,15 @@ namespace Geonar.Web.Models
     public string Id { get; set; }
     public string Name { get; set; }
     public DateTime Created { get; set; }
+
+    public static NarrativeSummary Create(string id, string name)
+    {
+      return new NarrativeSummary{
+        Created = DateTime.UtcNow,
+        Id = id,
+        Name = name
+      };
+    }
   }
 
   public class UserModel : BlobEntity
