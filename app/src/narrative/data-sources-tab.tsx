@@ -24,8 +24,8 @@ class DataSourcesTab extends React.Component<INarrativeProps, IState> {
     this.setState({ loading: true })
     const file = event.target.files[0]
     console.log(file)
-    const reader = new FileReader();
-    reader.readAsText(file, "UTF-8");
+    const reader = new FileReader()
+    reader.readAsText(file, 'UTF-8')
     reader.onload = (e: ProgressEvent<FileReader>) => {
       this.setState({ loading: false })
       this.handleFile((e.target?.result || '').toString())
@@ -38,29 +38,45 @@ class DataSourcesTab extends React.Component<INarrativeProps, IState> {
     console.log(geoJson)
   }
 
-
   renderNone() {
     if (this.props.narrative.dataSources.length > 0) return <></>
-    return (<>
-      <div className="ui blue message">
-        Upload data sources to display on the map!
-      </div>
-      {this.renderUploadButton()}
-    </>)
-
+    return (
+      <>
+        <div className="ui blue message">
+          Upload data sources to display on the map!
+        </div>
+        {this.renderUploadButton()}
+      </>
+    )
   }
 
   renderUploadButton() {
     return (
       <>
         <HiddenDiv>
-          <input type="file" ref={this.fileInput} onChange={this.handleFileUpload} />
+          <input
+            type="file"
+            ref={this.fileInput}
+            onChange={this.handleFileUpload}
+          />
         </HiddenDiv>
         <button
-          className={`ui large secondary button ${this.state.loading && 'loading'}`}
+          className={`ui large secondary button ${
+            this.state.loading && 'loading'
+          }`}
           onClick={this.handleUploadClick}
-        >Upload</button>
-        Files should be in <a href="https://geojson.org/" rel="noopener noreferrer" target="_blank">GeoJSON format</a>.
+        >
+          Upload
+        </button>
+        Files should be in{' '}
+        <a
+          href="https://geojson.org/"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          GeoJSON format
+        </a>
+        .
       </>
     )
   }
@@ -72,13 +88,12 @@ class DataSourcesTab extends React.Component<INarrativeProps, IState> {
         <table className="ui padded table">
           <tbody>
             <tr>
-              <td>
-                data sources
-              </td>
+              <td>data sources</td>
             </tr>
           </tbody>
         </table>
-      </>)
+      </>
+    )
   }
 }
 

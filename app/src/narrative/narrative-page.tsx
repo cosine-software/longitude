@@ -50,16 +50,9 @@ const NarrativePage = class extends React.Component<INarrativeProps> {
           tabClass="ui top attached tabular menu"
           activeIndex={this.state.activeIndex}
           onChange={this.handleOnChange}
-          tabs={[
-            'Steps',
-            'Data sources',
-            'Settings'
-          ]}
+          tabs={['Steps', 'Data sources', 'Settings']}
         />
-        <div className="ui bottom attached segment">
-          {this.renderContent()}
-        </div>
-
+        <div className="ui bottom attached segment">{this.renderContent()}</div>
       </>
     )
   }

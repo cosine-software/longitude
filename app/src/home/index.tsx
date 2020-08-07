@@ -16,7 +16,7 @@ const TitleDiv = styled.div`
   margin-bottom: 12px;
 `
 
-const sorter = (a:NarrativeSummary, b: NarrativeSummary) => {
+const sorter = (a: NarrativeSummary, b: NarrativeSummary) => {
   return new Date(b.created).getTime() - new Date(a.created).getTime()
 }
 
@@ -54,7 +54,9 @@ const HomeIndex = class extends React.Component<IProps> {
 
         <h4>Narratives</h4>
         <div className="ui segments">
-          {this.props.user.narratives.sort(sorter).map(this.renderNarrativeSummary)}
+          {this.props.user.narratives
+            .sort(sorter)
+            .map(this.renderNarrativeSummary)}
         </div>
       </>
     )

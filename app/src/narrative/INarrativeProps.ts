@@ -1,4 +1,4 @@
-import { UserModel, NarrativeModel } from "../lib/models";
+import { UserModel, NarrativeModel } from '../lib/models'
 
 export interface INarrativeProps {
   user: UserModel

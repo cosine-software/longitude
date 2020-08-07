@@ -1,15 +1,11 @@
 import React from 'react'
 import { INarrativeProps } from './INarrativeProps'
 
-interface IState {
-
-}
+interface IState {}
 
 class SettingsTab extends React.Component<INarrativeProps, IState> {
   render() {
-    return <div>
-      Settings
-    </div>
+    return <div>Settings</div>
   }
 }
 
