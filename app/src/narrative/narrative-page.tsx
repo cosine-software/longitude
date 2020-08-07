@@ -1,6 +1,10 @@
 import React from 'react'
 import { UserModel, NarrativeModel } from '../lib/models'
-import Section from '../components/section'
+import Tabs from '../components/tabs'
+import { INarrativeProps } from './INarrativeProps'
+import DataSourcesTab from './data-sources-tab'
+import ScenesTab from './scenes-tab'
+import SettingsTab from './settings-tab'
 
 interface IProps {
   user: UserModel
@@ -9,28 +13,27 @@ interface IProps {
 
 interface IState {
   loading: boolean
+  activeIndex: number
 }
 
-const NarrativePage = class extends React.Component<IProps> {
+const NarrativePage = class extends React.Component<INarrativeProps> {
   state: IState = {
-    loading: false
+    loading: false,
+    activeIndex: 0
   }
 
-  handleChange = (
-    field: keyof IState,
-    event: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const newState: any = {}
-    newState[field] = event.target.value
-    this.setState(newState)
-  }
+  handleOnChange = (activeIndex: number) => this.setState({ activeIndex })
 
-  handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    try {
-      this.setState({ loading: true })
-    } catch {
-      this.setState({ loading: false })
+  renderContent = () => {
+    switch (this.state.activeIndex) {
+      case 0:
+        return <ScenesTab {...this.props} />
+      case 1:
+        return <DataSourcesTab {...this.props} />
+      case 2:
+        return <SettingsTab {...this.props} />
+      default:
+        return <>unknown tab</>
     }
   }
 
@@ -43,24 +46,20 @@ const NarrativePage = class extends React.Component<IProps> {
           )?.name ?? this.props.narrative.id}
         </h1>
 
-        <form className="ui form" onSubmit={this.handleSubmit}>
-          <Section>
-            <></>
-            <>
-              <button
-                className={`ui secondary button ${
-                  this.state.loading && 'loading'
-                }`}
-                type="submit"
-              >
-                Save
-              </button>
-              <a className="ui button" href="#/">
-                Cancel
-              </a>
-            </>
-          </Section>
-        </form>
+        <Tabs
+          tabClass="ui top attached tabular menu"
+          activeIndex={this.state.activeIndex}
+          onChange={this.handleOnChange}
+          tabs={[
+            'Steps',
+            'Data sources',
+            'Settings'
+          ]}
+        />
+        <div className="ui bottom attached segment">
+          {this.renderContent()}
+        </div>
+
       </>
     )
   }

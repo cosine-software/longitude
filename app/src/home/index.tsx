@@ -1,6 +1,5 @@
 import React from 'react'
 import { UserModel, NarrativeSummary } from '../lib/models'
-import Section from '../components/section'
 import styled from 'styled-components'
 import routie from '../lib/routie'
 
@@ -16,6 +15,10 @@ const TitleDiv = styled.div`
   font-size: 18px;
   margin-bottom: 12px;
 `
+
+const sorter = (a:NarrativeSummary, b: NarrativeSummary) => {
+  return new Date(b.created).getTime() - new Date(a.created).getTime()
+}
 
 interface IProps {
   user: UserModel
@@ -51,7 +54,7 @@ const HomeIndex = class extends React.Component<IProps> {
 
         <h4>Narratives</h4>
         <div className="ui segments">
-          {this.props.user.narratives.map(this.renderNarrativeSummary)}
+          {this.props.user.narratives.sort(sorter).map(this.renderNarrativeSummary)}
         </div>
       </>
     )
