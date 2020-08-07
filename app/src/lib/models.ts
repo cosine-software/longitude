@@ -20,8 +20,15 @@ export class SceneModel {
 }
 
 export class DataSourceModel {
+  id: string
   name: string
+  featureCounts: Array<FeatureCount>
   type: DataSourceType
+}
+
+export class FeatureCount {
+  type: FeatureType
+  count: number
 }
 
 export class UserModel extends BlobEntity {
@@ -40,6 +47,15 @@ export class NarrativeSummary {
 export class ActionBody {
   action: string
   value: string
+}
+
+export enum FeatureType {
+  Point = 0,
+  LineString = 1,
+  Polygon = 2,
+  MultiPoint = 3,
+  MultiLineString = 4,
+  MultiPolygon = 5
 }
 
 export enum DataSourceType {

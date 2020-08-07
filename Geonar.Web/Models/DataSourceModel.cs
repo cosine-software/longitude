@@ -5,12 +5,28 @@ namespace Geonar.Web.Models
     GeoJSON
   }
 
+  public enum FeatureType
+  {
+    Point,
+    LineString,
+    Polygon,
+    MultiPoint,
+    MultiLineString,
+    MultiPolygon
+  }
+
+  public class FeatureCount
+  {
+    public FeatureType Type { get; set; }
+    public int Count { get; set; }
+  }
+
   public class DataSourceModel
   {
+    public string Id { get; set; }
     public string Name { get; set; }
-
+    public FeatureCount[] FeatureCounts { get; set; }
     public DataSourceType Type { get; set; }
-
   }
 
 }
