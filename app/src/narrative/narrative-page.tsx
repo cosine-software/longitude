@@ -1,15 +1,9 @@
 import React from 'react'
-import { UserModel, NarrativeModel } from '../lib/models'
 import Tabs from '../components/tabs'
 import { INarrativeProps } from './INarrativeProps'
 import DataSourcesTab from './data-sources-tab'
 import ScenesTab from './scenes-tab'
 import SettingsTab from './settings-tab'
-
-interface IProps {
-  user: UserModel
-  narrative: NarrativeModel
-}
 
 interface IState {
   loading: boolean

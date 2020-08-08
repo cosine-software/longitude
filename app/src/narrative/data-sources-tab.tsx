@@ -4,6 +4,8 @@ import styled from 'styled-components'
 import { hint, Message } from '@mapbox/geojsonhint'
 import walkGeoJson from '../lib/walkGeoJson'
 import { GeoJSON } from 'geojson'
+import { deleteNarrativeDataSource, addNarrativeDataSource } from '../lib/api'
+import { DataSourceType, FeatureCount, FeatureType } from '../lib/models'
 
 const HiddenDiv = styled.div`
   display: none;
@@ -37,6 +39,8 @@ class DataSourcesTab extends React.Component<INarrativeProps, IState> {
     this.setState({ loading: true, errors: [] })
     const file = event.target.files[0]
 
+    this.name = file.name
+
     const reader = new FileReader()
     reader.readAsText(file, 'UTF-8')
     reader.onload = (e: ProgressEvent<FileReader>) => {
@@ -46,16 +50,19 @@ class DataSourcesTab extends React.Component<INarrativeProps, IState> {
     reader.onerror = () => this.setState({ loading: false })
   }
 
-  handleFile = (json: string) => {
-    const errors = hint(json)
+  name = ''
+
+  handleFile = async (data: string) => {
+    const errors = hint(data)
     if (errors.length > 0) {
-      this.setState({ errors })
+      this.setState({ errors, loading: false })
       return
     }
-    const geoJson = JSON.parse(json) as GeoJSON
-    const featureSummary = walkGeoJson(geoJson)
-    if (featureSummary.length === 0) {
+    const geoJson = JSON.parse(data) as GeoJSON
+    const featureCounts = walkGeoJson(geoJson)
+    if (featureCounts.length === 0) {
       this.setState({
+        loading: false,
         errors: [
           {
             message: 'file contains no GeoJSON features',
@@ -66,6 +73,14 @@ class DataSourcesTab extends React.Component<INarrativeProps, IState> {
       })
       return
     }
+    await addNarrativeDataSource(this.props.narrative.id, {
+      data,
+      featureCounts,
+      name: this.name || 'new-file.json',
+      id: '',
+      type: DataSourceType.GeoJSON,
+      created: ''
+    })
   }
 
   renderNone() {
@@ -134,7 +149,14 @@ class DataSourcesTab extends React.Component<INarrativeProps, IState> {
     )
   }
 
-  handleDelete = (id: string) => { }
+  handleDelete = async (id: string) => {
+    const newNarrative = await deleteNarrativeDataSource(this.props.narrative.id, id)
+    this.props.onUpdate(newNarrative)
+  }
+
+  renderSummary = (featureCounts: FeatureCount[]) => {
+    return featureCounts.map(x => `${x.count} ${FeatureType[x.type]}${(x.count === 1 ? '' : 's')} `)
+  }
 
   renderDataSources = () => {
     if (this.props.narrative.dataSources.length === 0) return <></>
@@ -145,6 +167,9 @@ class DataSourcesTab extends React.Component<INarrativeProps, IState> {
             return (
               <tr key={x.id}>
                 <td>{x.name}</td>
+                <td>
+                  {this.renderSummary(x.featureCounts)}
+                </td>
                 <td style={{ textAlign: 'right' }}>
                   <button
                     onClick={this.handleDelete.bind(null, x.id)}
@@ -156,9 +181,6 @@ class DataSourcesTab extends React.Component<INarrativeProps, IState> {
               </tr>
             )
           })}
-          <tr>
-            <td>data sources</td>
-          </tr>
         </tbody>
       </table>
     )

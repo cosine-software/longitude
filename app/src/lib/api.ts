@@ -1,9 +1,17 @@
-import { UserModel, ActionBody, NarrativeModel } from './models'
-import { get, post } from './http'
+import { UserModel, ActionBody, NarrativeModel, DataSourceWithData } from './models'
+import { get, post, del } from './http'
 
 function getT<T>(url: string): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     get(url)
+      .then(data => resolve(data as T))
+      .catch(reject)
+  })
+}
+
+function delT<T>(url: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    del(url)
       .then(data => resolve(data as T))
       .catch(reject)
   })
@@ -33,3 +41,9 @@ export const addNarrative = (name: string) =>
 
 export const getNarrative = (id: string) =>
   getT<NarrativeModel>(`api/narrative/${id}`)
+
+export const addNarrativeDataSource = (narrativeId: string, body: DataSourceWithData) =>
+  postT<NarrativeModel>(`api/narrative/${narrativeId}/datasource`, body)
+
+export const deleteNarrativeDataSource = (narrativeId: string, dataSourceId: string) => 
+  delT<NarrativeModel>(`api/narrative/${narrativeId}/datasource/${dataSourceId}`)

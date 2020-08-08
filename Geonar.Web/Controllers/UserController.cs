@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Geonar.Web.Models;
 using Geonar.Web.Services;
-using System.Collections.Generic;
 
 namespace Geonar.Web.Controllers
 {

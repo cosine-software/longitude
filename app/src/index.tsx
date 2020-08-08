@@ -11,7 +11,7 @@ import HomeIndex from './home/index'
 import NewNarrativePage from './narrative/new-narrative-page'
 import NarrativePage from './narrative/narrative-page'
 import { getUser, getNarrative } from './lib/api'
-import { UserModel } from './lib/models'
+import { UserModel, NarrativeModel } from './lib/models'
 import ModalLayout from './components/modal-layout'
 
 const render = (jsx: any) =>
@@ -55,18 +55,27 @@ routie('/new-narrative', () => {
 })
 
 routie('/narrative/:id', async (id: string) => {
-  if (!user) return renderLogInPage()
   render(
     <EmptyLayout>
       <Loading />
     </EmptyLayout>
   )
-  const narrative = await getNarrative(id)
-  render(
-    <Layout menu="home">
-      <NarrativePage narrative={narrative} user={user} />
-    </Layout>
-  )
+  
+  let narrative = await getNarrative(id)
+  const handleUpdate = (newNarrative: NarrativeModel) => {
+    narrative = newNarrative
+    doRender()
+  }
+
+  const doRender = () => {
+    if (!user) return renderLogInPage()
+    render(
+      <Layout menu="home">
+        <NarrativePage narrative={narrative} user={user} onUpdate={handleUpdate} />
+      </Layout>
+    )
+  }
+  doRender()
 })
 
 const renderLogInPage = () => {

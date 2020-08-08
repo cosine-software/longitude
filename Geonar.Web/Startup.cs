@@ -80,10 +80,13 @@ namespace Geonar.Web
           });
     }
 
-    public async Task CreateContainers()
+    public Task CreateContainers()
     {
-      await new UserService().CreateContainer();
-      await new NarrativeService().CreateContainer();
+      return Task.WhenAll(
+        new UserService().CreateContainer(),
+        new NarrativeService().CreateContainer(),
+        new DataService().CreateContainer()
+      );
     }
 
     private static string ToCamelCase(string value) => value.Substring(0, 1).ToLower() + value.Substring(1);
@@ -97,7 +100,8 @@ namespace Geonar.Web
       },
       typeof(NarrativeModel),
       typeof(UserModel),
-      typeof(ActionBody)
+      typeof(ActionBody),
+      typeof(DataSourceWithData)
       );
 
       const string header = @"

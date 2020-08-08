@@ -1,3 +1,5 @@
+using System;
+
 namespace Geonar.Web.Models
 {
   public enum DataSourceType
@@ -27,6 +29,12 @@ namespace Geonar.Web.Models
     public string Name { get; set; }
     public FeatureCount[] FeatureCounts { get; set; }
     public DataSourceType Type { get; set; }
+    public DateTime Created { get; set; }
+  }
+
+  public class DataSourceWithData : DataSourceModel
+  {
+    public string Data { get; set; }
   }
 
 }

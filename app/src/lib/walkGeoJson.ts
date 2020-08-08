@@ -30,17 +30,19 @@ export default (geoJson: GeoJSON) => {
   if (geoJson.type === 'FeatureCollection') {
     types = geoJson.features.map(x => x.geometry.type)
   }
-  let output: FeatureCount[] = []
-  types.map(mapTypes).forEach(type => {
-    if (!type) return
+  const output: FeatureCount[] = []
+  types.map(mapTypes).sort().forEach(type => {
+    if (type === undefined) return
     let match = output.find(x => x.type === type)
     if (!match) {
       match = {
         type,
         count: 0
       }
+      output.push(match)
     }
     match.count += 1
   })
+
   return output
 }
