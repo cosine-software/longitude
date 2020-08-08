@@ -51,7 +51,10 @@ export class ActionBody {
   value: string
 }
 
-export class DataSourceWithData extends DataSourceModel {
+export class AddDataSource {
+  featureCounts: Array<FeatureCount>
+  name: string
+  type: DataSourceType
   data: string
 }
 

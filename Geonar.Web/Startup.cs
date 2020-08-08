@@ -13,6 +13,7 @@ using Microsoft.IdentityModel.Tokens;
 using Geonar.Web.Controllers;
 using Geonar.Web.Models;
 using Geonar.Web.Services;
+using static Geonar.Web.Controllers.NarrativeController;
 
 namespace Geonar.Web
 {
@@ -101,7 +102,7 @@ namespace Geonar.Web
       typeof(NarrativeModel),
       typeof(UserModel),
       typeof(ActionBody),
-      typeof(DataSourceWithData)
+      typeof(AddDataSource)
       );
 
       const string header = @"

@@ -29,10 +29,21 @@ namespace Geonar.Web.Controllers
       return Ok(model);
     }
 
-    [HttpPost("/api/narrative/{id}/datasource")]
-    public async Task<IActionResult> Post(string id, [FromBody] DataSourceWithData body)
+    public class AddDataSource
     {
-      var model = await new NarrativeService().Get(id);
+      public FeatureCount[] FeatureCounts { get; set; }
+      public string Name { get; set; }
+      public DataSourceType Type { get; set; }
+      public string Data { get; set; }
+    }
+
+
+    [HttpPost("/api/narrative/{narrativeId}/datasource")]
+    public async Task<IActionResult> Post(string narrativeId, [FromBody] AddDataSource body)
+    {
+      if (null == body) return BadRequest("body is null");
+
+      var model = await new NarrativeService().Get(narrativeId);
 
       if (null == model) return NotFound();
       if (model.Owner != this.GetUserEmail()) return NotFound();
@@ -47,7 +58,7 @@ namespace Geonar.Web.Controllers
       };
       model.DataSources.Add(dataSource);
 
-      await new DataService().Save(id, dataSource.Id, body.Data);
+      await new DataService().Save(narrativeId, dataSource.Id, body.Data);
       await new NarrativeService().Save(model);
 
       return Ok(model);
@@ -56,7 +67,7 @@ namespace Geonar.Web.Controllers
     [HttpDelete("api/narrative/{narrativeId}/datasource/{id}")]
     public async Task<IActionResult> Del(string narrativeId, string id)
     {
-      var model = await new NarrativeService().Get(id);
+      var model = await new NarrativeService().Get(narrativeId);
 
       if (null == model) return NotFound();
       if (model.Owner != this.GetUserEmail()) return NotFound();

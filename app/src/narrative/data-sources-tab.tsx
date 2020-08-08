@@ -73,15 +73,13 @@ class DataSourcesTab extends React.Component<INarrativeProps, IState> {
       })
       return
     }
-    await addNarrativeDataSource(this.props.narrative.id, {
+    const newNarrative = await addNarrativeDataSource(this.props.narrative.id, {
       data,
       featureCounts,
       name: this.name || 'new-file.json',
-      id: '',
-      type: DataSourceType.GeoJSON,
-      created: '',
-      url: ''
+      type: DataSourceType.GeoJSON
     })
+    this.props.onUpdate(newNarrative)
   }
 
   renderNone() {
