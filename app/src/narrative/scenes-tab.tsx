@@ -67,7 +67,7 @@ class ScenesTab extends React.Component<INarrativeProps, IState> {
           {this.props.narrative.scenes.map((x, index) => {
             return (
               <tr key={x.id}>
-                <td>{index}</td>
+                <td>{index + 1}</td>
                 <td>{x.title}</td>
                 <td style={{ textAlign: 'right' }}>
                   <button
