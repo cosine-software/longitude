@@ -1,11 +1,35 @@
+using System;
+using System.Collections.Generic;
+
 namespace Geonar.Web.Models
 {
+
+  public enum SceneType
+  {
+    Title,
+    Map
+  }
+
+  public enum ActionType
+  {
+    Add,
+    Remove
+  }
+
+  public class MapAction
+  {
+    public ActionType Type { get; set; }
+    public string DataSource { get; set; }
+  }
+
   public class SceneModel
   {
-    public int Index { get; set; }
-
-    public string Markdown { get; set; }
-
+    public string Id { get; set; }
+    public string Content { get; set; }
+    public SceneType Type { get; set; }
+    public List<MapAction> Actions { get; set; }
+    public DateTime Created { get; set; }
+    public string Title { get; set; }
   }
 
 }

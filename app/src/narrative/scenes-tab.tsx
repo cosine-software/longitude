@@ -1,18 +1,97 @@
 import React from 'react'
 import { INarrativeProps } from './INarrativeProps'
+import MultiButton from '../components/multi-button'
+import { SceneType } from '../lib/models'
+import { addNarrativeScene, deleteNarrativeScene } from '../lib/api'
 
 interface IState {}
 
+const toSceneType = (value: string) => {
+  switch (value) {
+    case 'Title scene':
+      return SceneType.Title
+    case 'Map scene':
+      return SceneType.Map
+    default:
+      console.log('unknown type')
+      return SceneType.Map
+  }
+}
+
 class ScenesTab extends React.Component<INarrativeProps, IState> {
-  render() {
+  handleAdd = async (value: string) => {
+    let type = toSceneType(value)
+    const newNarrative = await addNarrativeScene(this.props.narrative.id, {
+      type
+    })
+    this.props.onUpdate(newNarrative)
+  }
+
+  handleDelete = async (id: string) => {
+    const newNarrative = await deleteNarrativeScene(this.props.narrative.id, id)
+    this.props.onUpdate(newNarrative)
+  }
+
+  renderNone() {
+    if (this.props.narrative.scenes.length > 0) return <></>
+    return (
+      <div className="ui blue message">
+        Add scenes provide content and trigger changes to the map.
+      </div>
+    )
+  }
+
+  renderAddButton() {
+    return (
+      <MultiButton
+        buttonClass="ui secondary large button dropdown"
+        onSelect={this.handleAdd}
+        title="Add new scene"
+        values={['Title scene', 'Map scene']}
+      />
+    )
+  }
+
+  renderScenes() {
+    if (this.props.narrative.scenes.length === 0) return <></>
     return (
       <table className="ui padded table">
-        <tbody>
+        <thead>
           <tr>
-            <td>scenes</td>
+            <th>#</th>
+            <th>Type</th>
+            <th></th>
           </tr>
+        </thead>
+        <tbody>
+          {this.props.narrative.scenes.map((x, index) => {
+            return (
+              <tr key={x.id}>
+                <td>{index}</td>
+                <td>{x.title}</td>
+                <td style={{ textAlign: 'right' }}>
+                  <button
+                    onClick={this.handleDelete.bind(null, x.id)}
+                    className="ui button small red"
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            )
+          })}
         </tbody>
       </table>
+    )
+  }
+
+  render() {
+    return (
+      <>
+        {this.renderNone()}
+        {this.renderAddButton()}
+        {this.renderScenes()}
+      </>
     )
   }
 }

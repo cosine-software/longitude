@@ -102,7 +102,9 @@ namespace Geonar.Web
       typeof(NarrativeModel),
       typeof(UserModel),
       typeof(ActionBody),
-      typeof(AddDataSource)
+      typeof(AddDataSource),
+      typeof(SceneModel),
+      typeof(AddScene)
       );
 
       const string header = @"

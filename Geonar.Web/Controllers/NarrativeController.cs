@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Geonar.Web.Services;
 using Geonar.Web.Models;
+using System.Collections.Generic;
 
 namespace Geonar.Web.Controllers
 {
@@ -39,7 +40,7 @@ namespace Geonar.Web.Controllers
 
 
     [HttpPost("/api/narrative/{narrativeId}/datasource")]
-    public async Task<IActionResult> Post(string narrativeId, [FromBody] AddDataSource body)
+    public async Task<IActionResult> PostDataSource(string narrativeId, [FromBody] AddDataSource body)
     {
       if (null == body) return BadRequest("body is null");
 
@@ -65,7 +66,7 @@ namespace Geonar.Web.Controllers
     }
 
     [HttpDelete("api/narrative/{narrativeId}/datasource/{id}")]
-    public async Task<IActionResult> Del(string narrativeId, string id)
+    public async Task<IActionResult> DeleteDataSource(string narrativeId, string id)
     {
       var model = await new NarrativeService().Get(narrativeId);
 
@@ -77,6 +78,54 @@ namespace Geonar.Web.Controllers
         .ToList();
 
       await new DataService().Delete(narrativeId, id);
+      await new NarrativeService().Save(model);
+
+      return Ok(model);
+    }
+
+    public class AddScene
+    {
+      public SceneType Type { get; set; }
+    }
+
+    [HttpPost("/api/narrative/{narrativeId}/scene")]
+    public async Task<IActionResult> PostScene(string narrativeId, [FromBody] AddScene body)
+    {
+      if (null == body) return BadRequest("body is null");
+
+      var model = await new NarrativeService().Get(narrativeId);
+
+      if (null == model) return NotFound();
+      if (model.Owner != this.GetUserEmail()) return NotFound();
+
+      var scene = new SceneModel
+      {
+        Id = this.NewId(),
+        Type = body.Type,
+        Created = DateTime.UtcNow,
+        Actions = new List<MapAction>(),
+        Title = "New Scene",
+        Content = ""
+      };
+      model.Scenes.Add(scene);
+
+      await new NarrativeService().Save(model);
+
+      return Ok(model);
+    }
+
+    [HttpDelete("api/narrative/{narrativeId}/scene/{id}")]
+    public async Task<IActionResult> DeleteScene(string narrativeId, string id)
+    {
+      var model = await new NarrativeService().Get(narrativeId);
+
+      if (null == model) return NotFound();
+      if (model.Owner != this.GetUserEmail()) return NotFound();
+
+      model.Scenes = model.Scenes
+        .Where(x => x.Id != id)
+        .ToList();
+
       await new NarrativeService().Save(model);
 
       return Ok(model);

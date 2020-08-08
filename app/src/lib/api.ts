@@ -1,4 +1,10 @@
-import { UserModel, ActionBody, NarrativeModel, AddDataSource } from './models'
+import {
+  UserModel,
+  ActionBody,
+  NarrativeModel,
+  AddDataSource,
+  AddScene
+} from './models'
 import { get, post, del } from './http'
 
 function getT<T>(url: string): Promise<T> {
@@ -54,3 +60,9 @@ export const deleteNarrativeDataSource = (
   delT<NarrativeModel>(
     `api/narrative/${narrativeId}/datasource/${dataSourceId}`
   )
+
+export const addNarrativeScene = (narrativeId: string, body: AddScene) =>
+  postT<NarrativeModel>(`api/narrative/${narrativeId}/scene`, body)
+
+export const deleteNarrativeScene = (narrativeId: string, sceneId: string) =>
+  delT<NarrativeModel>(`api/narrative/${narrativeId}/scene/${sceneId}`)
