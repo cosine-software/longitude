@@ -34,7 +34,7 @@ namespace Geonar.Web.Services
           .GetBlockBlobReference(id)
           .DownloadTextAsync();
 
-        if (null == text) return null;
+        if (string.IsNullOrWhiteSpace(text)) return null;
 
         return JsonConvert.DeserializeObject<T>(text);
       }

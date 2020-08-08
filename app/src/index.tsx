@@ -60,7 +60,7 @@ routie('/narrative/:id', async (id: string) => {
       <Loading />
     </EmptyLayout>
   )
-  
+
   let narrative = await getNarrative(id)
   const handleUpdate = (newNarrative: NarrativeModel) => {
     narrative = newNarrative
@@ -71,7 +71,11 @@ routie('/narrative/:id', async (id: string) => {
     if (!user) return renderLogInPage()
     render(
       <Layout menu="home">
-        <NarrativePage narrative={narrative} user={user} onUpdate={handleUpdate} />
+        <NarrativePage
+          narrative={narrative}
+          user={user}
+          onUpdate={handleUpdate}
+        />
       </Layout>
     )
   }

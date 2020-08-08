@@ -20,6 +20,12 @@ namespace Geonar.Web.Controllers
       if (null == model) return NotFound();
       if (model.Owner != this.GetUserEmail()) return NotFound();
 
+      var dataService = new DataService();
+      foreach (var dataSource in model.DataSources)
+      {
+        dataSource.Url = dataService.GetUrl(model.Id, dataSource.Id);
+      }
+
       return Ok(model);
     }
 

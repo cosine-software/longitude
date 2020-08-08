@@ -30,6 +30,7 @@ namespace Geonar.Web.Models
     public FeatureCount[] FeatureCounts { get; set; }
     public DataSourceType Type { get; set; }
     public DateTime Created { get; set; }
+    public string Url { get; set; }
   }
 
   public class DataSourceWithData : DataSourceModel

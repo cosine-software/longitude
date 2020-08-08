@@ -79,7 +79,8 @@ class DataSourcesTab extends React.Component<INarrativeProps, IState> {
       name: this.name || 'new-file.json',
       id: '',
       type: DataSourceType.GeoJSON,
-      created: ''
+      created: '',
+      url: ''
     })
   }
 
@@ -125,7 +126,7 @@ class DataSourcesTab extends React.Component<INarrativeProps, IState> {
         <button
           className={`ui large secondary button ${
             this.state.loading && 'loading'
-            }`}
+          }`}
           onClick={this.handleUploadClick}
         >
           Upload
@@ -137,39 +138,57 @@ class DataSourcesTab extends React.Component<INarrativeProps, IState> {
             rel="noopener noreferrer"
             target="_blank"
           >
-            GeoJSON</a> format. If your data is in a different format,{' '}
+            GeoJSON
+          </a>{' '}
+          format. If your data is in a different format,{' '}
           <a
             href="https://mapshaper.org/"
             target="_blank"
             rel="noopener noreferrer"
-          >Mapshaper</a>{' '}
+          >
+            Mapshaper
+          </a>{' '}
           can convert a variety of data formats to GeoJSON.
-          </HintDiv>
+        </HintDiv>
       </>
     )
   }
 
   handleDelete = async (id: string) => {
-    const newNarrative = await deleteNarrativeDataSource(this.props.narrative.id, id)
+    const newNarrative = await deleteNarrativeDataSource(
+      this.props.narrative.id,
+      id
+    )
     this.props.onUpdate(newNarrative)
   }
 
   renderSummary = (featureCounts: FeatureCount[]) => {
-    return featureCounts.map(x => `${x.count} ${FeatureType[x.type]}${(x.count === 1 ? '' : 's')} `)
+    return featureCounts.map(
+      x => `${x.count} ${FeatureType[x.type]}${x.count === 1 ? '' : 's'} `
+    )
   }
 
   renderDataSources = () => {
     if (this.props.narrative.dataSources.length === 0) return <></>
     return (
       <table className="ui padded table">
+        <thead>
+          <tr>
+            <th>Filename</th>
+            <th>Features</th>
+            <th></th>
+          </tr>
+        </thead>
         <tbody>
           {this.props.narrative.dataSources.map(x => {
             return (
               <tr key={x.id}>
-                <td>{x.name}</td>
                 <td>
-                  {this.renderSummary(x.featureCounts)}
+                  <a href={x.url} download={x.name}>
+                    {x.name}
+                  </a>
                 </td>
+                <td>{this.renderSummary(x.featureCounts)}</td>
                 <td style={{ textAlign: 'right' }}>
                   <button
                     onClick={this.handleDelete.bind(null, x.id)}

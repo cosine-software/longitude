@@ -61,5 +61,18 @@ namespace Geonar.Web.Services
         .DeleteIfExistsAsync();
     }
 
+
+    public string GetUrl(string partition, string filename)
+    {
+      var blob = this.Container.GetBlockBlobReference(GetFilename(partition, filename));
+
+      var adHocSAS = new SharedAccessBlobPolicy
+      {
+        SharedAccessExpiryTime = DateTime.UtcNow.AddHours(24),
+        Permissions = SharedAccessBlobPermissions.Read
+      };
+
+      return blob.Uri.AbsoluteUri + blob.GetSharedAccessSignature(adHocSAS);
+    }
   }
 }
