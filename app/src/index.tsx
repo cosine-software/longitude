@@ -11,8 +11,9 @@ import HomeIndex from './home/index'
 import NewNarrativePage from './narrative/new-narrative-page'
 import NarrativePage from './narrative/narrative-page'
 import { getUser, getNarrative } from './lib/api'
-import { UserModel, NarrativeModel } from './lib/models'
+import { UserModel, NarrativeModel, SceneModel, SceneType } from './lib/models'
 import ModalLayout from './components/modal-layout'
+import TitleScene from './scene/title-scene'
 
 const render = (jsx: any) =>
   ReactDOM.render(jsx, document.getElementById('root'))
@@ -54,6 +55,7 @@ routie('/new-narrative', () => {
   )
 })
 
+let narrative: NarrativeModel | undefined = undefined
 routie('/narrative/:id', async (id: string) => {
   render(
     <EmptyLayout>
@@ -61,7 +63,9 @@ routie('/narrative/:id', async (id: string) => {
     </EmptyLayout>
   )
 
-  let narrative = await getNarrative(id)
+  if (!(narrative && narrative.id === id)) {
+    narrative = await getNarrative(id)
+  }
   const handleUpdate = (newNarrative: NarrativeModel) => {
     narrative = newNarrative
     doRender()
@@ -69,6 +73,7 @@ routie('/narrative/:id', async (id: string) => {
 
   const doRender = () => {
     if (!user) return renderLogInPage()
+    if (!narrative) return
     render(
       <Layout menu="home">
         <NarrativePage
@@ -81,6 +86,48 @@ routie('/narrative/:id', async (id: string) => {
   }
   doRender()
 })
+
+routie('/narrative/:narrativeId/scene/:sceneId', async (narrativeId: string, sceneId: string) => {
+  render(
+    <EmptyLayout>
+      <Loading />
+    </EmptyLayout>
+  )
+
+  if (!(narrative && narrative.id === narrativeId)) {
+    narrative = await getNarrative(narrativeId)
+  }
+  const handleUpdate = (newNarrative: NarrativeModel) => {
+    narrative = newNarrative
+    doRender()
+  }
+
+  const renderSceneType = (scene: SceneModel) => {
+    if (!user) return null
+    if (!narrative) return null
+    const props = {
+      scene,
+      narrative,
+      user,
+      onUpdate: handleUpdate
+    }
+    switch (scene.type) {
+      case SceneType.Map: return <TitleScene {...props} />
+    }
+  }
+
+  const doRender = () => {
+    const scene = narrative?.scenes.find(x => x.id === sceneId)
+    if (!scene) return renderLogInPage()
+    render(
+      <Layout menu="home">
+        {renderSceneType(scene)}
+      </Layout>
+    )
+  }
+  doRender()
+})
+
 
 const renderLogInPage = () => {
   render(

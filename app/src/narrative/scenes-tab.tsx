@@ -1,10 +1,18 @@
 import React from 'react'
 import { INarrativeProps } from './INarrativeProps'
 import MultiButton from '../components/multi-button'
-import { SceneType } from '../lib/models'
+import { SceneType, SceneModel } from '../lib/models'
 import { addNarrativeScene, deleteNarrativeScene } from '../lib/api'
+import styled from 'styled-components'
 
-interface IState {}
+const ClickableRow = styled.tr`
+  cursor: pointer;
+  :hover {
+    background: whitesmoke;
+  }
+`
+
+interface IState { }
 
 const toSceneType = (value: string) => {
   switch (value) {
@@ -27,7 +35,9 @@ class ScenesTab extends React.Component<INarrativeProps, IState> {
     this.props.onUpdate(newNarrative)
   }
 
-  handleDelete = async (id: string) => {
+  handleDelete = async (id: string, event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault()
+    event.stopPropagation()
     const newNarrative = await deleteNarrativeScene(this.props.narrative.id, id)
     this.props.onUpdate(newNarrative)
   }
@@ -52,6 +62,10 @@ class ScenesTab extends React.Component<INarrativeProps, IState> {
     )
   }
 
+  handleSceneClick = (scene: SceneModel) => {
+    window.location.href = `#/narrative/${this.props.narrative.id}/scene/${scene.id}`
+  }
+
   renderScenes() {
     if (this.props.narrative.scenes.length === 0) return <></>
     return (
@@ -66,7 +80,7 @@ class ScenesTab extends React.Component<INarrativeProps, IState> {
         <tbody>
           {this.props.narrative.scenes.map((x, index) => {
             return (
-              <tr key={x.id}>
+              <ClickableRow key={x.id} onClick={this.handleSceneClick.bind(null, x)}>
                 <td>{index + 1}</td>
                 <td>{x.title}</td>
                 <td style={{ textAlign: 'right' }}>
@@ -77,7 +91,7 @@ class ScenesTab extends React.Component<INarrativeProps, IState> {
                     Delete
                   </button>
                 </td>
-              </tr>
+              </ClickableRow>
             )
           })}
         </tbody>
