@@ -12,7 +12,7 @@ const ClickableRow = styled.tr`
   }
 `
 
-interface IState { }
+interface IState {}
 
 const toSceneType = (value: string) => {
   switch (value) {
@@ -35,7 +35,10 @@ class ScenesTab extends React.Component<INarrativeProps, IState> {
     this.props.onUpdate(newNarrative)
   }
 
-  handleDelete = async (id: string, event: React.MouseEvent<HTMLButtonElement>) => {
+  handleDelete = async (
+    id: string,
+    event: React.MouseEvent<HTMLButtonElement>
+  ) => {
     event.preventDefault()
     event.stopPropagation()
     const newNarrative = await deleteNarrativeScene(this.props.narrative.id, id)
@@ -80,7 +83,10 @@ class ScenesTab extends React.Component<INarrativeProps, IState> {
         <tbody>
           {this.props.narrative.scenes.map((x, index) => {
             return (
-              <ClickableRow key={x.id} onClick={this.handleSceneClick.bind(null, x)}>
+              <ClickableRow
+                key={x.id}
+                onClick={this.handleSceneClick.bind(null, x)}
+              >
                 <td>{index + 1}</td>
                 <td>{x.title}</td>
                 <td style={{ textAlign: 'right' }}>

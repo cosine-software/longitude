@@ -9,9 +9,8 @@ const PaddedIcon = styled.i`
 
 export default (props: ISceneProps) => (
   <h1>
-    {props.user.narratives.find(
-      x => x.id === props.narrative.id
-    )?.name ?? props.narrative.id}
+    {props.user.narratives.find(x => x.id === props.narrative.id)?.name ??
+      props.narrative.id}
     <PaddedIcon className="ui icon right chevron" />
     {props.scene.title}
   </h1>

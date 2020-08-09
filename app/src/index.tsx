@@ -87,47 +87,46 @@ routie('/narrative/:id', async (id: string) => {
   doRender()
 })
 
-routie('/narrative/:narrativeId/scene/:sceneId', async (narrativeId: string, sceneId: string) => {
-  render(
-    <EmptyLayout>
-      <Loading />
-    </EmptyLayout>
-  )
+routie(
+  '/narrative/:narrativeId/scene/:sceneId',
+  async (narrativeId: string, sceneId: string) => {
+    render(
+      <EmptyLayout>
+        <Loading />
+      </EmptyLayout>
+    )
 
-  if (!(narrative && narrative.id === narrativeId)) {
-    narrative = await getNarrative(narrativeId)
-  }
-  const handleUpdate = (newNarrative: NarrativeModel) => {
-    narrative = newNarrative
+    if (!(narrative && narrative.id === narrativeId)) {
+      narrative = await getNarrative(narrativeId)
+    }
+    const handleUpdate = (newNarrative: NarrativeModel) => {
+      narrative = newNarrative
+      doRender()
+    }
+
+    const renderSceneType = (scene: SceneModel) => {
+      if (!user) return null
+      if (!narrative) return null
+      const props = {
+        scene,
+        narrative,
+        user,
+        onUpdate: handleUpdate
+      }
+      switch (scene.type) {
+        case SceneType.Map:
+          return <TitleScene {...props} />
+      }
+    }
+
+    const doRender = () => {
+      const scene = narrative?.scenes.find(x => x.id === sceneId)
+      if (!scene) return renderLogInPage()
+      render(<Layout menu="home">{renderSceneType(scene)}</Layout>)
+    }
     doRender()
   }
-
-  const renderSceneType = (scene: SceneModel) => {
-    if (!user) return null
-    if (!narrative) return null
-    const props = {
-      scene,
-      narrative,
-      user,
-      onUpdate: handleUpdate
-    }
-    switch (scene.type) {
-      case SceneType.Map: return <TitleScene {...props} />
-    }
-  }
-
-  const doRender = () => {
-    const scene = narrative?.scenes.find(x => x.id === sceneId)
-    if (!scene) return renderLogInPage()
-    render(
-      <Layout menu="home">
-        {renderSceneType(scene)}
-      </Layout>
-    )
-  }
-  doRender()
-})
-
+)
 
 const renderLogInPage = () => {
   render(

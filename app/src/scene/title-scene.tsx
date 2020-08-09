@@ -1,7 +1,7 @@
 import React from 'react'
-import { ISceneProps } from './ISceneProps';
+import { ISceneProps } from './ISceneProps'
 import Heading from './heading'
-import SceneTabs from './SceneTabs';
+import SceneTabs from './SceneTabs'
 
 class TitleScene extends React.Component<ISceneProps> {
   render() {
