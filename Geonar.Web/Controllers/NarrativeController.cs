@@ -114,6 +114,27 @@ namespace Geonar.Web.Controllers
       return Ok(model);
     }
 
+    [HttpPut("/api/narrative/{narrativeId}/scene")]
+    public async Task<IActionResult> PutScene(string narrativeId, [FromBody] SceneModel body)
+    {
+      if (null == body) return BadRequest("body is null");
+
+      var model = await new NarrativeService().Get(narrativeId);
+
+      if (null == model) return NotFound();
+      if (model.Owner != this.GetUserEmail()) return NotFound();
+
+      var index = model.Scenes.FindIndex(x => x.Id == body.Id);
+      if (index < 0) return NotFound();
+
+      model.Scenes[index] = body;
+
+      await new NarrativeService().Save(model);
+
+      return Ok(model);
+    }
+
+
     [HttpDelete("api/narrative/{narrativeId}/scene/{id}")]
     public async Task<IActionResult> DeleteScene(string narrativeId, string id)
     {

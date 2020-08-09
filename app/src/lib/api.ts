@@ -5,7 +5,7 @@ import {
   AddDataSource,
   AddScene
 } from './models'
-import { get, post, del } from './http'
+import { get, post, del, put } from './http'
 
 function getT<T>(url: string): Promise<T> {
   return new Promise<T>((resolve, reject) => {
@@ -26,6 +26,14 @@ function delT<T>(url: string): Promise<T> {
 function postT<T>(url: string, body: any): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     post(url, body)
+      .then(data => resolve(data as T))
+      .catch(reject)
+  })
+}
+
+function putT<T>(url: string, body: any): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    put(url, body)
       .then(data => resolve(data as T))
       .catch(reject)
   })
@@ -63,6 +71,9 @@ export const deleteNarrativeDataSource = (
 
 export const addNarrativeScene = (narrativeId: string, body: AddScene) =>
   postT<NarrativeModel>(`api/narrative/${narrativeId}/scene`, body)
+
+export const updateNarrativeScene = (narrativeId: string, body: AddScene) =>
+  putT<NarrativeModel>(`api/narrative/${narrativeId}/scene`, body)
 
 export const deleteNarrativeScene = (narrativeId: string, sceneId: string) =>
   delT<NarrativeModel>(`api/narrative/${narrativeId}/scene/${sceneId}`)
