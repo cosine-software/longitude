@@ -76,7 +76,8 @@ class ScenesTab extends React.Component<INarrativeProps, IState> {
         <thead>
           <tr>
             <th>#</th>
-            <th>Type</th>
+            <th>Scene type</th>
+            <th>Name</th>
             <th></th>
           </tr>
         </thead>
@@ -88,6 +89,7 @@ class ScenesTab extends React.Component<INarrativeProps, IState> {
                 onClick={this.handleSceneClick.bind(null, x)}
               >
                 <td>{index + 1}</td>
+                <td>{SceneType[x.type]}</td>
                 <td>{x.title}</td>
                 <td style={{ textAlign: 'right' }}>
                   <button
