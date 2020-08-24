@@ -115,6 +115,8 @@ routie(
       }
       switch (scene.type) {
         case SceneType.Map:
+          return <>Not done</>
+        case SceneType.Title:
           return <TitleScene {...props} />
       }
     }
