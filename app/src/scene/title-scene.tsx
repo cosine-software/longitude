@@ -10,7 +10,6 @@ import styled from 'styled-components'
 
 const pexelsKey = '563492ad6f91700001000001091719e46700454693efd21c8c8edbad'
 
-
 const ImageContainer = styled.div`
   margin: 12px;
   cursor: pointer;
@@ -40,7 +39,8 @@ class StockImagePicker extends React.Component<{}, IStockImagePickerState> {
     loading: false
   }
 
-  handleChange = (e: React.ChangeEvent<HTMLInputElement>) => this.setState({ query: e.target.value })
+  handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>
+    this.setState({ query: e.target.value })
 
   handleSearch = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault()
@@ -51,28 +51,46 @@ class StockImagePicker extends React.Component<{}, IStockImagePickerState> {
     this.setState({ photos: [], loading: true })
 
     const client = createClient(pexelsKey)
-    const results = await client.photos.search({ query }) as PhotosWithTotalResults
+    const results = (await client.photos.search({
+      query
+    })) as PhotosWithTotalResults
     this.setState({ photos: results.photos, loading: false })
   }
 
   render() {
-    return (<>
-      <div className="ui action input">
-        <input type="text" placeholder="Search..." value={this.state.query} onChange={this.handleChange} />
-        <button className={`ui button ${this.state.loading && 'loading'}`} onClick={this.handleSearch}>Search</button>
-      </div>
-      <div>
-        {this.state.photos.map(x => (<ImageContainer key={x.id}>
-          <Image src={x.src.tiny} />
-        </ImageContainer>))}
-      </div>
-      Photos provided by Pexels
-    </>)
+    return (
+      <>
+        <div className="ui action input">
+          <input
+            type="text"
+            placeholder="Search..."
+            value={this.state.query}
+            onChange={this.handleChange}
+          />
+          <button
+            className={`ui button ${this.state.loading && 'loading'}`}
+            onClick={this.handleSearch}
+          >
+            Search
+          </button>
+        </div>
+        <div>
+          {this.state.photos.map(x => (
+            <ImageContainer key={x.id}>
+              <Image src={x.src.tiny} />
+            </ImageContainer>
+          ))}
+        </div>
+        Photos provided by Pexels
+      </>
+    )
   }
-
 }
 
-class BackgroundPicker extends React.Component<ISceneProps, IBackgroundPickerState> {
+class BackgroundPicker extends React.Component<
+  ISceneProps,
+  IBackgroundPickerState
+> {
   state: IBackgroundPickerState = {
     activeValue: 'Map'
   }
@@ -83,11 +101,12 @@ class BackgroundPicker extends React.Component<ISceneProps, IBackgroundPickerSta
     return <>Custom Image</>
   }
 
-
   renderStockImage = () => {
-    return <>
-      <StockImagePicker />
-    </>
+    return (
+      <>
+        <StockImagePicker />
+      </>
+    )
   }
 
   renderMap = () => {
@@ -96,9 +115,12 @@ class BackgroundPicker extends React.Component<ISceneProps, IBackgroundPickerSta
 
   renderContentPanel = () => {
     switch (this.state.activeValue) {
-      case 'Custom Image': return this.renderCustomImage()
-      case 'Stock Image': return this.renderStockImage()
-      case 'Map': return this.renderMap()
+      case 'Custom Image':
+        return this.renderCustomImage()
+      case 'Stock Image':
+        return this.renderStockImage()
+      case 'Map':
+        return this.renderMap()
     }
     return <>Unknown setting</>
   }
@@ -108,10 +130,13 @@ class BackgroundPicker extends React.Component<ISceneProps, IBackgroundPickerSta
       <>
         <div className="field">
           <label>Select a background</label>
-          <RadioGroup values={['Custom Image', 'Stock Image', 'Map']} value={this.state.activeValue} onChange={this.handleTabChange} />
+          <RadioGroup
+            values={['Custom Image', 'Stock Image', 'Map']}
+            value={this.state.activeValue}
+            onChange={this.handleTabChange}
+          />
           <div>{this.renderContentPanel()}</div>
         </div>
-
       </>
     )
   }
