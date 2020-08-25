@@ -23,7 +23,7 @@ const Image = styled.img`
 `
 
 const getValue = (meta: KeyValue[], key: string, defaultValue: string = '') => {
-  const kv = meta.find(x => x.key === key)
+  const kv = (meta || []).find(x => x.key === key)
   if (kv) return kv.value
   return defaultValue
 }
@@ -67,7 +67,7 @@ class StockImagePicker extends React.Component<
     this.props.onMetaUpdate([
       {
         key: 'background',
-        value: 'stock'
+        value: 'Stock Image'
       },
       {
         key: 'stock.url',
@@ -162,7 +162,7 @@ class BackgroundPicker extends React.Component<
   IBackgroundPickerState
 > {
   state: IBackgroundPickerState = {
-    activeValue: 'Map'
+    activeValue: getValue(this.props.meta, 'background', 'Custom Image')
   }
 
   handleTabChange = (activeValue: string) => this.setState({ activeValue })
