@@ -22,6 +22,12 @@ namespace Geonar.Web.Models
     public string DataSource { get; set; }
   }
 
+  public class KeyValue
+  {
+    public string Key { get; set; }
+    public string Value { get; set; }
+  }
+
   public class SceneModel
   {
     public string Id { get; set; }
@@ -30,6 +36,7 @@ namespace Geonar.Web.Models
     public List<MapAction> Actions { get; set; }
     public DateTime Created { get; set; }
     public string Title { get; set; }
+    public List<KeyValue> Metadata { get; set; }
   }
 
 }

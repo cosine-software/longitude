@@ -21,11 +21,17 @@ export class SceneModel {
   actions: Array<MapAction>
   created: string
   title: string
+  metadata: Array<KeyValue>
 }
 
 export class MapAction {
   type: ActionType
   dataSource: string
+}
+
+export class KeyValue {
+  key: string
+  value: string
 }
 
 export class DataSourceModel {

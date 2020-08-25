@@ -37,7 +37,8 @@ class MapScene extends React.Component<ISceneProps> {
         content: this.state.content,
         created: this.props.scene.created,
         title: this.state.title,
-        type: this.props.scene.type
+        type: this.props.scene.type,
+        metadata: []
       }
       const newNarrative = await updateNarrativeScene(
         this.props.narrative.id,
