@@ -1,5 +1,4 @@
-import { merge } from "./metadata"
-
+import { merge } from './metadata'
 
 test('merge', () => {
   const a = [
@@ -32,6 +31,5 @@ test('merge', () => {
   expect(result[1].key).toBe('b')
   expect(result[1].value).toBe('b value')
 
-  expect(merge(a,b).length).toBe(3)
-
+  expect(merge(a, b).length).toBe(3)
 })

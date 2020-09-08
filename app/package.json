@@ -10,6 +10,7 @@
     "@types/react": "^16.9.5",
     "@types/react-dom": "^16.9.1",
     "@types/styled-components": "^5.1.1",
+    "ol": "^6.4.3",
     "pexels": "^1.0.1",
     "react": "^16.9.0",
     "react-dom": "^16.9.0",
