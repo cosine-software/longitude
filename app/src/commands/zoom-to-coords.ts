@@ -8,7 +8,7 @@ export class ZoomToCoords implements MapCommand {
   apply(context: MapContext) {
     this.map = context.map
   }
-  
+
   zoom(coords: number[], zoom: number) {
     this.map.getView().animate({
       zoom,

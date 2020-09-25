@@ -4,18 +4,22 @@ import Heading from './heading'
 import SceneTabs from './scene-tabs'
 import { updateNarrativeScene } from '../lib/api'
 import { SceneModel } from '../lib/models'
+import MultiButton from '../components/multi-button'
+import ModalLayout from '../components/modal-layout'
 
 interface IState {
   title: string
   loading: boolean
   content: string
+  addMode: string
 }
 
 class MapScene extends React.Component<ISceneProps> {
   state: IState = {
     title: this.props.scene.title,
     content: this.props.scene.content,
-    loading: false
+    loading: false,
+    addMode: ''
   }
 
   handleChange = (
@@ -26,6 +30,8 @@ class MapScene extends React.Component<ISceneProps> {
     newState[field] = event.target.value
     this.setState(newState)
   }
+
+  handleAdd = (addMode: string) => this.setState({ addMode })
 
   handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -66,6 +72,16 @@ class MapScene extends React.Component<ISceneProps> {
           </div>
           <div className="field">
             <label>Actions</label>
+            <MultiButton
+              buttonClass="ui secondary large button dropdown"
+              onSelect={this.handleAdd}
+              title="Add new action"
+              values={[
+                'Add data to the map',
+                'Remove data from the map',
+                'Set map position'
+              ]}
+            />
           </div>
         </>
         <>
@@ -87,6 +103,15 @@ class MapScene extends React.Component<ISceneProps> {
     )
   }
 
+  renderModal() {
+    if (!this.state.addMode) return <></>
+    return (
+      <ModalLayout>
+        <div className="ui segment">MODAL</div>
+      </ModalLayout>
+    )
+  }
+
   render() {
     return (
       <>
@@ -95,6 +120,7 @@ class MapScene extends React.Component<ISceneProps> {
           <>{this.renderForm()}</>
           <>Preview</>
         </SceneTabs>
+        {this.renderModal()}
       </>
     )
   }

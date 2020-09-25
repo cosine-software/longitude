@@ -14,6 +14,7 @@ import { getUser, getNarrative } from './lib/api'
 import { UserModel, NarrativeModel, SceneModel, SceneType } from './lib/models'
 import ModalLayout from './components/modal-layout'
 import TitleScene from './scene/title-scene'
+import MapScene from './scene/map-scene'
 
 const render = (jsx: any) =>
   ReactDOM.render(jsx, document.getElementById('root'))
@@ -115,7 +116,7 @@ routie(
       }
       switch (scene.type) {
         case SceneType.Map:
-          return <>Not done</>
+          return <MapScene {...props} />
         case SceneType.Title:
           return <TitleScene {...props} />
       }
