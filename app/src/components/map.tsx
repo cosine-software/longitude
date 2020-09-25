@@ -1,7 +1,8 @@
 import React, { createRef } from 'react'
 import 'ol/ol.css'
-import { Map as OlMap, View } from 'ol'
+import { Map, View } from 'ol'
 import styled from 'styled-components'
+import { MapCommand } from './map-commands'
 
 const MapDiv = styled.div`
   height: 100%;
@@ -9,21 +10,25 @@ const MapDiv = styled.div`
 `
 
 interface IProps {
-  registerMapCommand?: (register: (command: MapCommand) => void) => void
+  mapCommands?: MapCommand[]
 }
 
-class Map extends React.Component {
+class MapComponent extends React.Component<IProps> {
   mapDiv = createRef<HTMLDivElement>()
 
-  map: OlMap
-
   componentDidMount() {
-    this.map = new OlMap({
+    const map = new Map({
       view: new View({
         center: [0, 0],
         zoom: 1
       })
     })
+
+    const { mapCommands } = this.props
+    if (mapCommands) {
+      const ctx = { map }
+      mapCommands.forEach(command => command.apply(ctx))
+    }
   }
 
   render() {
@@ -31,4 +36,4 @@ class Map extends React.Component {
   }
 }
 
-export default Map
+export default MapComponent
