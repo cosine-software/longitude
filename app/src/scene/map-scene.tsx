@@ -3,15 +3,77 @@ import { ISceneProps } from './ISceneProps'
 import Heading from './heading'
 import SceneTabs from './scene-tabs'
 import { updateNarrativeScene } from '../lib/api'
-import { SceneModel } from '../lib/models'
+import {
+  ActionType,
+  DataSourceModel,
+  MapAction,
+  SceneModel
+} from '../lib/models'
 import MultiButton from '../components/multi-button'
 import ModalLayout from '../components/modal-layout'
+import Section from '../components/section'
 
 interface IState {
   title: string
   loading: boolean
   content: string
   addMode: string
+}
+
+class DataPicker extends React.Component<
+  ISceneProps & { onSelect: (id: string) => void },
+  { selected: string }
+> {
+  state = {
+    selected: this.props.narrative.dataSources[0]?.id || ''
+  }
+
+  handleClick = (selected: string) => {
+    this.setState({ selected })
+  }
+
+  renderDataSource = (dataSource: DataSourceModel) => {
+    return (
+      <div className="field" key={dataSource.id}>
+        <div className="ui radio checkbox">
+          <input
+            type="radio"
+            checked={this.state.selected === dataSource.id}
+            onChange={this.handleClick.bind(null, dataSource.id)}
+          />
+          <label>{dataSource.name}</label>
+        </div>
+      </div>
+    )
+  }
+
+  render() {
+    return (
+      <Section>
+        <>
+          <h4>Data sources available</h4>
+          <div className="grouped fields">
+            {this.props.narrative.dataSources.map(this.renderDataSource)}
+          </div>
+        </>
+        <>
+          <button
+            className="ui large secondary button"
+            type="submit"
+            onClick={this.props.onSelect.bind(null, this.state.selected)}
+          >
+            Add
+          </button>
+          <button
+            className="ui large button"
+            onClick={this.props.onSelect.bind(null, '')}
+          >
+            Cancel
+          </button>
+        </>
+      </Section>
+    )
+  }
 }
 
 class MapScene extends React.Component<ISceneProps> {
@@ -32,6 +94,24 @@ class MapScene extends React.Component<ISceneProps> {
   }
 
   handleAdd = (addMode: string) => this.setState({ addMode })
+
+  handleAddDataSource = (dataSource: string) => {
+    if (dataSource) {
+      this.props.scene.actions.push({
+        dataSource,
+        type: ActionType.Add
+      })
+      this.props.onUpdate(this.props.narrative)
+    }
+    this.setState({ addMode: '' })
+  }
+
+  handleRemoveAction = (action: MapAction) => {
+    this.props.scene.actions = this.props.scene.actions.filter(
+      x => x !== action
+    )
+    this.props.onUpdate(this.props.narrative)
+  }
 
   handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -82,18 +162,44 @@ class MapScene extends React.Component<ISceneProps> {
                 'Set map position'
               ]}
             />
+            <table className="ui table">
+              <tbody>
+                {this.props.scene.actions.map((action, index) => (
+                  <tr key={index}>
+                    <td>{ActionType[action.type]}</td>
+                    <td>
+                      {
+                        this.props.narrative.dataSources.find(
+                          x => x.id === action.dataSource
+                        )?.name
+                      }
+                    </td>
+                    <td style={{ textAlign: 'right' }}>
+                      <button
+                        className="ui button small red"
+                        onClick={this.handleRemoveAction.bind(null, action)}
+                      >
+                        Remove
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </>
         <>
           <button
-            className={`ui secondary button ${this.state.loading && 'loading'}`}
+            className={`ui secondary large button ${
+              this.state.loading && 'loading'
+            }`}
             type="submit"
             disabled={!this.state.title}
           >
             Save
           </button>
           <a
-            className="ui button"
+            className="ui large button"
             href={`#/narrative/${this.props.narrative.id}`}
           >
             Cancel
@@ -105,11 +211,19 @@ class MapScene extends React.Component<ISceneProps> {
 
   renderModal() {
     if (!this.state.addMode) return <></>
-    return (
-      <ModalLayout>
-        <div className="ui segment">MODAL</div>
-      </ModalLayout>
-    )
+
+    switch (this.state.addMode) {
+      case 'Add data to the map':
+        return (
+          <ModalLayout>
+            <DataPicker {...this.props} onSelect={this.handleAddDataSource} />
+          </ModalLayout>
+        )
+      case 'Remove data from the map':
+      case 'Set map position':
+      default:
+        return <></>
+    }
   }
 
   render() {

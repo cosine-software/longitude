@@ -65,7 +65,7 @@ const NewNarrativePage = class extends React.Component<IProps> {
             </>
             <>
               <button
-                className={`ui secondary button ${
+                className={`ui large secondary button ${
                   this.state.loading && 'loading'
                 }`}
                 type="submit"
@@ -73,7 +73,7 @@ const NewNarrativePage = class extends React.Component<IProps> {
               >
                 Create
               </button>
-              <a className="ui button" href="#/">
+              <a className="ui large button" href="#/">
                 Cancel
               </a>
             </>

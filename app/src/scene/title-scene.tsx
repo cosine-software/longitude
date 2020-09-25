@@ -296,14 +296,16 @@ class TitleScene extends React.Component<ISceneProps, IState> {
         </>
         <>
           <button
-            className={`ui secondary button ${this.state.loading && 'loading'}`}
+            className={`ui large secondary button ${
+              this.state.loading && 'loading'
+            }`}
             type="submit"
             disabled={!this.state.title}
           >
             Save
           </button>
           <a
-            className="ui button"
+            className="ui large button"
             href={`#/narrative/${this.props.narrative.id}`}
           >
             Cancel
