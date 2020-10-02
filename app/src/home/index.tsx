@@ -1,7 +1,6 @@
 import React from 'react'
 import { UserModel, NarrativeSummary } from '../lib/models'
 import styled from 'styled-components'
-import routie from '../lib/routie'
 import NewNarrativePage from './new-narrative-page'
 import ModalLayout from '../components/modal-layout'
 
@@ -72,12 +71,13 @@ const HomeIndex = class extends React.Component<IProps, IState> {
     return (
       <>
         <h1>Welcome {this.props.user.name}</h1>
-        <a
+
+        <button
           className="ui secondary large button"
           onClick={() => this.setState({ showNewNarrativePopup: true })}
         >
           Add a new narrative
-        </a>
+        </button>
 
         <h4>Narratives</h4>
         <div className="ui segments">

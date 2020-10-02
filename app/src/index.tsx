@@ -8,11 +8,9 @@ import routie from './lib/routie'
 import Loading from './components/loading'
 
 import HomeIndex from './home/index'
-import NewNarrativePage from './home/new-narrative-page'
 import NarrativePage from './narrative/narrative-page'
 import { getUser, getNarrative } from './lib/api'
 import { UserModel, NarrativeModel, SceneModel, SceneType } from './lib/models'
-import ModalLayout from './components/modal-layout'
 import TitleScene from './scene/title-scene'
 import MapScene from './scene/map-scene'
 
