@@ -2,6 +2,8 @@ import React from 'react'
 import { UserModel, NarrativeSummary } from '../lib/models'
 import styled from 'styled-components'
 import routie from '../lib/routie'
+import NewNarrativePage from './new-narrative-page'
+import ModalLayout from '../components/modal-layout'
 
 const PaddedDiv = styled.div`
   padding: 12px !important;
@@ -25,8 +27,30 @@ interface IProps {
   onUpdate: (user: UserModel) => void
 }
 
-const HomeIndex = class extends React.Component<IProps> {
-  handleClick = (id: string) => routie(`#/narrative/${id}`)
+interface IState {
+  showNewNarrativePopup: boolean
+}
+
+const HomeIndex = class extends React.Component<IProps, IState> {
+  state: IState = {
+    showNewNarrativePopup: false
+  }
+
+  handleClick = (id: string) => this.setState({ showNewNarrativePopup: true })
+
+  renderNewNarrative = () => {
+    if (!this.state.showNewNarrativePopup) return <></>
+    return (
+      <>
+        <ModalLayout>
+          <NewNarrativePage
+            onCancel={() => this.setState({ showNewNarrativePopup: false })}
+            {...this.props}
+          />
+        </ModalLayout>
+      </>
+    )
+  }
 
   renderNarrativeSummary = (summary: NarrativeSummary) => {
     return (
@@ -48,7 +72,10 @@ const HomeIndex = class extends React.Component<IProps> {
     return (
       <>
         <h1>Welcome {this.props.user.name}</h1>
-        <a className="ui secondary large button" href="#/new-narrative">
+        <a
+          className="ui secondary large button"
+          onClick={() => this.setState({ showNewNarrativePopup: true })}
+        >
           Add a new narrative
         </a>
 
@@ -58,6 +85,8 @@ const HomeIndex = class extends React.Component<IProps> {
             .sort(sorter)
             .map(this.renderNarrativeSummary)}
         </div>
+
+        {this.renderNewNarrative()}
       </>
     )
   }

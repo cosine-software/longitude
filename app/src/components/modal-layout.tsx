@@ -14,10 +14,10 @@ const StyledDiv = styled.div`
 const ContentDiv = styled.div`
   position: fixed;
   width: 90vw;
-  top: 50%;
+  top: 10vh;
   left: 50%;
-  -ms-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, 0);
+  transform: translate(-50%, 0);
 `
 
 const ModalLayout: React.FunctionComponent = props => (

@@ -6,7 +6,8 @@ import routie from '../lib/routie'
 
 interface IProps {
   user: UserModel
-  onUpdateUser: (user: UserModel) => void
+  onUpdate: (user: UserModel) => void
+  onCancel: () => void
 }
 
 interface IState {
@@ -34,7 +35,7 @@ const NewNarrativePage = class extends React.Component<IProps> {
     try {
       this.setState({ loading: true })
       const newUser = await addNarrative(this.state.name)
-      this.props.onUpdateUser(newUser)
+      this.props.onUpdate(newUser)
       routie(
         `/narrative/${newUser.narratives[newUser.narratives.length - 1].id}`
       )
@@ -73,7 +74,11 @@ const NewNarrativePage = class extends React.Component<IProps> {
               >
                 Create
               </button>
-              <a className="ui large button" href="#/">
+              <a
+                className="ui large button"
+                href="#/"
+                onClick={this.props.onCancel}
+              >
                 Cancel
               </a>
             </>

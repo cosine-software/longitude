@@ -8,7 +8,7 @@ import routie from './lib/routie'
 import Loading from './components/loading'
 
 import HomeIndex from './home/index'
-import NewNarrativePage from './narrative/new-narrative-page'
+import NewNarrativePage from './home/new-narrative-page'
 import NarrativePage from './narrative/narrative-page'
 import { getUser, getNarrative } from './lib/api'
 import { UserModel, NarrativeModel, SceneModel, SceneType } from './lib/models'
@@ -44,16 +44,6 @@ routie('/', () => {
   }
 
   doRender()
-})
-
-routie('/new-narrative', () => {
-  if (!user) return renderLogInPage()
-  const handleSubmit = (newUser: UserModel) => (user = newUser)
-  render(
-    <ModalLayout>
-      <NewNarrativePage user={user} onUpdateUser={handleSubmit} />
-    </ModalLayout>
-  )
 })
 
 let narrative: NarrativeModel | undefined = undefined
