@@ -3,6 +3,7 @@ import { UserModel, NarrativeSummary } from '../lib/models'
 import styled from 'styled-components'
 import NewNarrativePage from './new-narrative-page'
 import ModalLayout from '../components/modal-layout'
+import routie from '../lib/routie'
 
 const PaddedDiv = styled.div`
   padding: 12px !important;
@@ -51,12 +52,17 @@ const HomeIndex = class extends React.Component<IProps, IState> {
     )
   }
 
+  handleNarrativeClick = (id:string) => {
+    routie(`/narrative/${id}`)
+  }
+
   renderNarrativeSummary = (summary: NarrativeSummary) => {
+
     return (
       <PaddedDiv
         className="ui segment"
         key={summary.id}
-        onClick={this.handleClick.bind(null, summary.id)}
+        onClick={this.handleNarrativeClick.bind(null, summary.id)}
       >
         <TitleDiv>
           <a href={`#/narrative/${summary.id}`}>{summary.name}</a>
@@ -67,6 +73,7 @@ const HomeIndex = class extends React.Component<IProps, IState> {
       </PaddedDiv>
     )
   }
+
   render() {
     return (
       <>

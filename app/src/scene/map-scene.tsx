@@ -9,9 +9,9 @@ import {
   MapAction,
   SceneModel
 } from '../lib/models'
-import MultiButton from '../components/multi-button'
 import ModalLayout from '../components/modal-layout'
 import Section from '../components/section'
+import BlocklyComponent from '../components/blockly'
 
 interface IState {
   title: string
@@ -152,40 +152,8 @@ class MapScene extends React.Component<ISceneProps> {
           </div>
           <div className="field">
             <label>Actions</label>
-            <MultiButton
-              buttonClass="ui secondary large button dropdown"
-              onSelect={this.handleAdd}
-              title="Add new action"
-              values={[
-                'Add data to the map',
-                'Remove data from the map',
-                'Set map position'
-              ]}
-            />
-            <table className="ui table">
-              <tbody>
-                {this.props.scene.actions.map((action, index) => (
-                  <tr key={index}>
-                    <td>{ActionType[action.type]}</td>
-                    <td>
-                      {
-                        this.props.narrative.dataSources.find(
-                          x => x.id === action.dataSource
-                        )?.name
-                      }
-                    </td>
-                    <td style={{ textAlign: 'right' }}>
-                      <button
-                        className="ui button small red"
-                        onClick={this.handleRemoveAction.bind(null, action)}
-                      >
-                        Remove
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <BlocklyComponent />
+
           </div>
         </>
         <>
