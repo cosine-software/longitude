@@ -153,7 +153,6 @@ class MapScene extends React.Component<ISceneProps> {
           <div className="field">
             <label>Actions</label>
             <BlocklyComponent />
-
           </div>
         </>
         <>

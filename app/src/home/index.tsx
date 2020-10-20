@@ -52,12 +52,11 @@ const HomeIndex = class extends React.Component<IProps, IState> {
     )
   }
 
-  handleNarrativeClick = (id:string) => {
+  handleNarrativeClick = (id: string) => {
     routie(`/narrative/${id}`)
   }
 
   renderNarrativeSummary = (summary: NarrativeSummary) => {
-
     return (
       <PaddedDiv
         className="ui segment"
