@@ -1,6 +1,7 @@
 import React, { createRef } from 'react'
 import styled from 'styled-components'
 import toolbox from './toolbox'
+import addBlocks from './add-blocks'
 
 declare global {
   interface Window {
@@ -17,6 +18,7 @@ class BlocklyComponent extends React.Component {
   workspace?: any
 
   componentDidMount() {
+    addBlocks()
     this.workspace = (window.Blockly as any).inject(this.divRef.current, {
       toolbox,
       media: 'media/'
