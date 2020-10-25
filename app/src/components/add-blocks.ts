@@ -56,6 +56,25 @@ const addBlocks = (narative: NarrativeModel, scene: SceneModel) => {
       this.setHelpUrl('')
     }
   })
+
+  addBlock('position_map_to_features', {
+    init: function () {
+      this.appendDummyInput()
+        .appendField('Move the map to show data')
+        .appendField(
+          new window.Blockly.FieldDropdown(
+            narative.dataSources.map(x => [x.name, x.id])
+          ),
+          'DATASOURCE'
+        )
+      this.setColour(60)
+      this.setTooltip('')
+      this.setPreviousStatement(true, null)
+      this.setNextStatement(true, null)
+      this.setHelpUrl('')
+    }
+  })
+
 }
 
 export default addBlocks
