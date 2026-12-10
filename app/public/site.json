@@ -1,0 +1,48 @@
+{
+  "name": "geonar",
+  "brandSuffix": ".",
+  "title": "Geonar - Every place has a story",
+  "tagline": "Every place has a story.",
+  "description": "Original stories told through places, with interactive maps and linked sources.",
+  "theme": {
+    "paper": "#f5f3ec",
+    "ink": "#23332d",
+    "muted": "#7b8175",
+    "line": "#dedfd3",
+    "accent": "#ad6d36"
+  },
+  "library": {
+    "eyebrow": "An atlas of extraordinary journeys",
+    "heading": "A world of\nunfolding stories.",
+    "emphasis": "unfolding",
+    "description": "Journeys, discoveries and a changing planet. Choose a story, explore its layers, or press play and let the map take you there.",
+    "seal": "Real places.\nRemarkable stories.",
+    "footerTitle": "Grounded in evidence. Told through geography.",
+    "footerDescription": "Linked sources, measured observations and clearly labelled illustrative geography.",
+    "footerNote": "Made for the curious."
+  },
+  "reader": {
+    "byline": "A story in places",
+    "mapEyebrow": "A different perspective",
+    "endingTitle": "The end of this journey.",
+    "endingSubtitle": "There is always another story.",
+    "playbackSeconds": 20
+  },
+  "basemaps": [
+    {
+      "id": "atlas", "name": "Night atlas", "appearance": "dark",
+      "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "maxZoom": 19,
+      "attribution": "\u00a9 OpenStreetMap contributors", "attributionUrl": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "streets", "name": "Daylight streets", "appearance": "natural",
+      "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "maxZoom": 19,
+      "attribution": "\u00a9 OpenStreetMap contributors", "attributionUrl": "https://www.openstreetmap.org/copyright"
+    },
+    {
+      "id": "imagery", "name": "Blue Marble / relief", "appearance": "natural",
+      "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/2004-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg", "maxZoom": 8,
+      "attribution": "NASA GIBS / Blue Marble / GEBCO", "attributionUrl": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps/"
+    }
+  ]
+}

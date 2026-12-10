@@ -1,0 +1,17 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Endurance and the journey to Elephant Island" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-36.508, -54.281], [-33, -58], [-28, -63], [-25, -68],
+          [-28, -73], [-31.5, -76.57], [-35, -75], [-42, -72],
+          [-51.5, -68.65], [-53, -65], [-54.85, -61.1]
+        ]
+      }
+    }
+  ]
+}

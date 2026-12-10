@@ -1,0 +1,10 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"name":"Tangier"},"geometry":{"type":"Point","coordinates":[-5.8,35.78]}},
+{"type":"Feature","properties":{"name":"Tunis"},"geometry":{"type":"Point","coordinates":[10.18,36.8]}},
+{"type":"Feature","properties":{"name":"Alexandria"},"geometry":{"type":"Point","coordinates":[29.92,31.2]}},
+{"type":"Feature","properties":{"name":"Cairo"},"geometry":{"type":"Point","coordinates":[31.24,30.04]}},
+{"type":"Feature","properties":{"name":"Jerusalem"},"geometry":{"type":"Point","coordinates":[35.23,31.78]}},
+{"type":"Feature","properties":{"name":"Damascus"},"geometry":{"type":"Point","coordinates":[36.3,33.51]}},
+{"type":"Feature","properties":{"name":"Medina"},"geometry":{"type":"Point","coordinates":[39.61,24.47]}},
+{"type":"Feature","properties":{"name":"Mecca"},"geometry":{"type":"Point","coordinates":[39.83,21.42]}}
+]}

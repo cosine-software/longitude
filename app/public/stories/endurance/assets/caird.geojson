@@ -1,0 +1,16 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "The James Caird crossing" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-54.85, -61.1], [-52, -60.3], [-49, -59.3],
+          [-46, -58.4], [-43, -57.2], [-40, -55.8], [-37.32, -54.17]
+        ]
+      }
+    }
+  ]
+}

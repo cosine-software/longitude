@@ -1,68 +1,279 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Geonar
 
-## Available Scripts
+A file-based, scroll-driven geospatial story viewer. An agent or a person authors
+the files; Geonar handles the presentation. No editor, accounts, API, database or
+environment variables are required. The application runs entirely in the browser.
 
-In the project directory, you can run:
+## Run
 
-### `npm start`
+Use Node.js 24 LTS (24.15+):
 
-Runs the app in the development mode.<br>
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```sh
+nvm use
+npm ci
+npm start
+```
 
-The page will reload if you make edits.<br>
-You will also see any lint errors in the console.
+Open http://localhost:3000 to choose a journey from the story library:
+Shackleton's Endurance expedition, Nellie Bly's world tour, Ibn Battuta's first
+pilgrimage, Darwin's Beagle voyage, the Atlantic telegraph cables, the 1854 Soho
+cholera investigation, Australia's Black Summer, or NASA's global temperature record.
+Scroll the narrative to move the map, or use chapter buttons and arrow keys.
+The bundled stories have 9-11 chapters. **Play** advances automatically every
+20 seconds by default; change **Step time** or pause whenever you like.
+Playback stops at the last chapter, on manual navigation or exploration, and
+when the tab is hidden. Scroll or touch the narrative to return to manual reading.
+You can drag, zoom, rotate and switch the map style. Click the north arrow to
+reset rotation or the compass in the tool strip to restore the chapter's view.
+Desktop shift-alt dragging and two-finger rotation are also supported.
+Reduced-motion preferences are respected.
+Use **All stories** to return to the collection; browser back/forward works too.
+Each historical story includes sources and a note explaining its schematic routes.
 
-### `npm test`
+## Publish your own story
 
-Launches the test runner in the interactive watch mode.<br>
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```text
+my-story/
+  story.md
+  assets/
+    route.geojson
+    places.geojson
+    photograph.jpg
+```
 
-### `npm run build`
+Put the folder under `public/stories/` and add it to the catalog as described
+below, or open `?story=stories/my-story/story.md` from the site's home page.
+All asset paths resolve relative to the manifest. Chapters have shareable
+`#chapter=<id>` links. Files are served statically, without uploads or a database.
+Basemap tiles still require an internet connection.
 
-Builds the app for production to the `build` folder.<br>
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Fork and make it your own
 
-The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!
+The viewer is separate from the published content:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```text
+public/
+  site.json                 # Site name, copy and main color palette
+  favicon.svg               # Replace to change the browser icon
+  stories/
+    catalog.json            # Story cards, display order and preview styles
+    my-story/
+      story.md              # Markdown chapters, map settings and sources
+      assets/               # GeoJSON and optional images
+```
 
-### `npm run eject`
+1. Fork the repository and edit `public/site.json` to set your name, browser
+   title, tagline, description, library copy and reader captions.
+2. Keep the existing theme keys; their values are six-digit hex colors.
+   `library.heading` and `library.seal` support `\n` line breaks.
+   `library.emphasis` highlights a phrase in the heading; set it to `""` to
+   disable highlighting. `brandSuffix` may also be empty.
+3. Add your story folders and update the catalog. Entries are rendered in array
+   order. Remove the demo entries and folders if you do not want them.
+   An empty `[]` catalog is supported.
+4. Run the checks below, build and publish `dist/`.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+No React changes, backend, credentials or bespoke code per story are needed.
+The configuration JSON and story Markdown are fetched at runtime, not bundled into the application;
+refresh after changing them. For a built deployment, publish the changed files
+inside `dist/` or rebuild from `public/`.
+Generic navigation buttons and validation messages remain part of the viewer.
+Tests do not depend on retaining any demo story, historical theme or branding.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+`reader.playbackSeconds` sets the default step time (5-300 seconds).
+`basemaps` defines the map-style menu and the providers chapters can select.
+Each provider has a unique `id`, `name`, HTTPS XYZ `url` containing `{z}`, `{x}`
+and `{y}`, integer `maxZoom` (1-20), `appearance` (`dark` or `natural`),
+plain-text `attribution` and HTTPS `attributionUrl`.
+The first provider is the default when a chapter does not specify one.
+Keep attribution visible and review providers' usage policies before publishing
+a busy or commercial fork; do not put secret keys in public configuration.
+The bundled Blue Marble/relief composite comes from NASA GIBS and GEBCO, has
+regional rather than street-level detail (zoom 8), and is not historical imagery.
+The two street styles share OpenStreetMap tiles, with different presentation.
 
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Add a story to the library
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Put its folder under `public/stories/`, then add an entry to
+`public/stories/catalog.json`. No application-code change is needed:
 
-## Learn More
+```json
+{
+  "id": "highlands",
+  "title": "The long way north.",
+  "subtitle": "A journey through the Highlands",
+  "description": "A short invitation to follow this story.",
+  "period": "Summer 2025",
+  "region": "Scotland",
+  "category": "On foot",
+  "src": "highlands/story.md",
+  "color": "#b9d1c2",
+  "preview": [
+    [-5.1, 56.8],
+    [-4.7, 57.1],
+    [-4.2, 57.5]
+  ]
+}
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The fields shown are required. IDs must be unique; `src` is a folder name followed by
+`/story.md`, relative to `public/stories/`. `color` is a six-digit hex color.
+`preview` has at least two longitude/latitude pairs for the schematic card art,
+not the actual map geometry. Tests validate every listed package and its GeoJSON.
+Optional `previewDashed: true` gives a card a dashed route, regardless of its ID.
+Optional `previewLabel` replaces the schematic-route caption, for example to label
+an illustrative study area rather than a route.
+Stories can also be linked directly without appearing in the catalog.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Authoring contract for agents
 
-### Code Splitting
+The canonical [story-format specification](../STORY_FORMAT.md) defines the format
+and validator. [Agent instructions](../AGENTS.md) describe the add-story workflow.
+The example and notes below are a quick reference.
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
+Prepare a self-contained folder with `story.md` at its top level. Use the
+bundled `public/stories/endurance/` as a complete example:
 
-### Analyzing the Bundle Size
+````markdown
+---
+version: 1
+title: A journey through the Highlands
+subtitle: A story in places
+credit: Data and image credits belong here.
+sources:
+  - title: An authoritative historical source
+    url: https://example.org/history
+layers:
+  - id: route
+    name: Walking route
+    src: assets/route.geojson
+    color: '#e7b66c'
+---
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
+## An open road.
 
-### Making a Progressive Web App
+```map
+id: departure
+eyebrow: The beginning
+date: Day one
+center: [-5.1, 56.8]
+zoom: 9
+layers: [route]
+location:
+  name: Fort William
+  coordinates: [-5.1, 56.8]
+```
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
+The first paragraph, with **emphasis** and [a source](https://example.org/history).
 
-### Advanced Configuration
+- A place to begin
+- A question to follow
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
+![A meaningful description](assets/photograph.jpg)
 
-### Deployment
+## A different horizon.
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
+```map
+id: arrival
+center: [-4.7, 57.1]
+zoom: 8
+rotation: 15
+basemap: imagery
+layers: [route]
+```
 
-### `npm run build` fails to minify
+The next chapter starts here.
+````
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+Requirements:
+
+- Begin with YAML front matter between `---` lines. `title` is required;
+  `version` defaults to `1`, and `layers` defaults to `[]`.
+- Layer and chapter IDs must be unique within their respective lists.
+- Each layer needs `id`, `name` and a relative `src` pointing to valid GeoJSON.
+  `color` is an optional six-digit hex color; `dashed: true` gives routes a dashed line.
+  Points, lines, polygons and multi-geometries are supported.
+  Optional `fillOpacity` (0-1, default 0.18) controls shaded polygons.
+- Every level-two heading (`##`) starts a chapter. Use `###` or deeper headings
+  for subsections. Chapter order is reading order.
+- Each chapter needs narrative text and exactly one fenced `map` block containing
+  YAML. The block is metadata only: it is never rendered as story text.
+  It may appear before or after prose, but outside lists and blockquotes.
+  Set `id` explicitly for stable shared links; otherwise it is derived from the heading.
+- Every chapter's `layers` array specifies its **complete** visible map state,
+  not incremental add/remove commands. It defaults to `[]` for just the basemap.
+- Coordinates are `[longitude, latitude]` in WGS84. Camera/location longitude
+  must be within +/-180 and latitude within +/-85 (the basemap uses Mercator).
+  Camera `zoom` must be between 1 and 20.
+- Put `center`, `zoom` and optional `rotation` directly in the `map` block.
+  `rotation` is a bearing in degrees between -360 and 360;
+  omitted bearings reset to north-up. Cameras are animated between chapters.
+- Optional chapter `basemap` selects a provider ID from `site.json`. It resets
+  for each chapter, as do the camera and visible layers. Manual map changes
+  pause playback; **Return to chapter view** restores the authored view.
+  Cameras and manual zoom are limited by the selected provider's `maxZoom`.
+- Optional `mapNote` displays a short, persistent evidence or context label on
+  the map, including on mobile. Use it to distinguish real observations from
+  illustrative regions or modern background imagery.
+- Optional chapter `stat` is `{ "value": "+1.28 C", "label": "Global annual anomaly", "detail": "NASA GISTEMP v4, relative to 1951-1980" }`.
+  This adds a prominently displayed data callout. Include units, baseline and
+  provenance; do not imply that a global statistic measures each map location.
+- `location` is optional and supplies the focus marker and map caption.
+  `eyebrow`, `date`, `subtitle` and `credit` are optional.
+  Quote date labels containing only a year, such as `date: "1832"`, so YAML
+  reads them as text rather than numbers.
+- A chapter may include `"image": {"src": "assets/photo.jpg", "alt": "A meaningful description", "caption": "Optional credit"}`.
+  Use the equivalent YAML mapping inside its `map` block for a captioned figure,
+  or put ordinary Markdown images in the prose. Both use local packaged files.
+  Include images in the folder; use only media you have permission to publish.
+- Asset paths must stay inside the story folder. Do not use absolute paths,
+  external URLs, parent-directory traversal, query strings or fragments.
+- Narrative supports CommonMark: paragraphs, bold, italics, lists, links,
+  blockquotes, code examples and images. Raw HTML is ignored; MDX, JSX and
+  executable expressions are not supported. Map fences are reserved for settings.
+  No executable commands, login details or keys belong in a story package.
+- Optional `sources` lists `{ "title": "...", "url": "https://..." }` references.
+  Links must use HTTPS and appear under **Sources & further reading** at the end.
+  Prefer institutional archives, museums and primary sources; distinguish
+  documented events from interpretation. Do not copy their prose.
+- Label schematic routes and uncertain positions in `credit` and layer names.
+  Split GeoJSON lines at +/-180 when crossing the date line, rather than drawing
+  a line across the entire map.
+
+Agent brief: _Create a Geonar version-1 story folder following this contract.
+Write concise, engaging chapters; verify geography and chronology; provide
+complete visible-layer lists and purposeful camera positions for every chapter.
+Include valid GeoJSON and all referenced media. Credit sources and clearly
+label approximate routes. Do not change the application code._
+
+Legacy `story.json` packages remain readable. Old `story.json` links also try
+the adjacent `story.md` when the JSON file returns 404, retaining chapter hashes.
+New stories should use Markdown; there is no need to maintain both formats.
+
+The bundled historical stories use illustrative routes, not precise archival tracking.
+The disease and wildfire examples deliberately use labelled focus areas rather
+than invented infection counts or fire perimeters. Black Summer also includes
+a credited, dated NASA/USGS Landsat observation. The climate example displays
+selected NASA GISTEMP annual global anomalies, not a local anomaly raster.
+
+## Checks and deployment
+
+```sh
+npm run lint
+npm run format:check
+npm run validate:stories
+npm test
+npm run build
+npm run preview
+```
+
+Builds type-check and emit `dist/`; deploy that folder to a static web host.
+Assets and content URLs are relative, so deployments at `/` and repository
+subpaths such as `https://username.github.io/my-atlas/` use the same build.
+Use the trailing slash for a subdirectory deployment; no SPA rewrite is needed
+because story selection uses query parameters.
+No backend is involved. `npm run test:watch` runs tests while developing.
+
+The legacy backend and its configuration have been removed. This does not erase
+historical credentials from Git history; previously exposed credentials still
+need to be rotated.

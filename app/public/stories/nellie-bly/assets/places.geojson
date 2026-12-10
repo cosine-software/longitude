@@ -1,0 +1,9 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"name":"Hoboken / Jersey City"},"geometry":{"type":"Point","coordinates":[-74.03,40.74]}},
+{"type":"Feature","properties":{"name":"Amiens"},"geometry":{"type":"Point","coordinates":[2.3,49.9]}},
+{"type":"Feature","properties":{"name":"Colombo"},"geometry":{"type":"Point","coordinates":[79.86,6.93]}},
+{"type":"Feature","properties":{"name":"Singapore"},"geometry":{"type":"Point","coordinates":[103.82,1.35]}},
+{"type":"Feature","properties":{"name":"Hong Kong"},"geometry":{"type":"Point","coordinates":[114.17,22.3]}},
+{"type":"Feature","properties":{"name":"Yokohama"},"geometry":{"type":"Point","coordinates":[139.64,35.45]}},
+{"type":"Feature","properties":{"name":"San Francisco"},"geometry":{"type":"Point","coordinates":[-122.42,37.77]}}
+]}

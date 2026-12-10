@@ -1,0 +1,10 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"name":"Plymouth"},"geometry":{"type":"Point","coordinates":[-4.14,50.37]}},
+{"type":"Feature","properties":{"name":"Bahia"},"geometry":{"type":"Point","coordinates":[-38.5,-13]}},
+{"type":"Feature","properties":{"name":"Valparaiso"},"geometry":{"type":"Point","coordinates":[-71.63,-33.05]}},
+{"type":"Feature","properties":{"name":"Galapagos"},"geometry":{"type":"Point","coordinates":[-90.6,-0.6]}},
+{"type":"Feature","properties":{"name":"Tahiti"},"geometry":{"type":"Point","coordinates":[-149.57,-17.53]}},
+{"type":"Feature","properties":{"name":"Sydney"},"geometry":{"type":"Point","coordinates":[151.21,-33.87]}},
+{"type":"Feature","properties":{"name":"Cape Town"},"geometry":{"type":"Point","coordinates":[18.42,-33.92]}},
+{"type":"Feature","properties":{"name":"Falmouth"},"geometry":{"type":"Point","coordinates":[-5.07,50.15]}}
+]}

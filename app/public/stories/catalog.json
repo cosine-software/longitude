@@ -1,0 +1,390 @@
+[
+  {
+    "id": "broad-street",
+    "title": "The water between us.",
+    "subtitle": "John Snow and the Soho cholera investigation",
+    "description": "A map can follow evidence, not just an expedition. Compare places, water supplies and a famous intervention.",
+    "period": "1854",
+    "region": "London",
+    "category": "Disease & evidence",
+    "src": "broad-street/story.md",
+    "color": "#c0adcf",
+    "previewLabel": "ILLUSTRATIVE STUDY AREA / NOT CASE EXTENT",
+    "preview": [
+      [
+        -0.143,
+        51.51
+      ],
+      [
+        -0.131,
+        51.51
+      ],
+      [
+        -0.131,
+        51.517
+      ],
+      [
+        -0.143,
+        51.517
+      ],
+      [
+        -0.143,
+        51.51
+      ]
+    ]
+  },
+  {
+    "id": "black-summer",
+    "title": "A season without a single front.",
+    "subtitle": "Australia's Black Summer",
+    "description": "Fires, smoke and a changing scale: a season seen through weather records and satellite observations.",
+    "period": "2019-2020",
+    "region": "Australia & the Pacific",
+    "category": "Wildfire & atmosphere",
+    "src": "black-summer/story.md",
+    "color": "#e59370",
+    "previewDashed": true,
+    "preview": [
+      [
+        136,
+        -36
+      ],
+      [
+        148,
+        -37
+      ],
+      [
+        152,
+        -29
+      ],
+      [
+        151,
+        -37
+      ],
+      [
+        175,
+        -40
+      ],
+      [
+        -155,
+        -36
+      ],
+      [
+        -105,
+        -33
+      ],
+      [
+        -80,
+        -35
+      ]
+    ]
+  },
+  {
+    "id": "temperature-record",
+    "title": "One planet, a changing baseline.",
+    "subtitle": "Reading the global temperature record",
+    "description": "Stay almost still while time moves. Real annual observations, a fixed baseline, and no invented local detail.",
+    "period": "1880-2025",
+    "region": "Global",
+    "category": "Climate & measurement",
+    "src": "temperature-record/story.md",
+    "color": "#df8869",
+    "previewLabel": "A GLOBAL REFERENCE / NOT LOCAL TEMPERATURE DATA",
+    "preview": [
+      [
+        -180,
+        -70
+      ],
+      [
+        -180,
+        70
+      ],
+      [
+        -60,
+        70
+      ],
+      [
+        60,
+        70
+      ],
+      [
+        180,
+        70
+      ],
+      [
+        180,
+        -70
+      ],
+      [
+        60,
+        -70
+      ],
+      [
+        -60,
+        -70
+      ],
+      [
+        -180,
+        -70
+      ]
+    ]
+  },
+  {
+    "id": "endurance",
+    "title": "Into the white.",
+    "subtitle": "Shackleton and the Endurance",
+    "description": "A continent left uncrossed. An ocean crossed in a lifeboat. A remarkable way home.",
+    "period": "1914-1916",
+    "region": "Antarctica",
+    "category": "Survival",
+    "src": "endurance/story.md",
+    "color": "#e7b66c",
+    "preview": [
+      [
+        -36.5,
+        -54.3
+      ],
+      [
+        -25,
+        -68
+      ],
+      [
+        -31.5,
+        -76.57
+      ],
+      [
+        -51.5,
+        -68.65
+      ],
+      [
+        -54.85,
+        -61.1
+      ],
+      [
+        -37.32,
+        -54.17
+      ]
+    ]
+  },
+  {
+    "id": "nellie-bly",
+    "title": "Seventy-two days.",
+    "subtitle": "Nellie Bly races the world",
+    "description": "One reporter, a small bag, and an audacious plan to beat a fictional record.",
+    "period": "1889-1890",
+    "region": "Around the world",
+    "category": "Against the clock",
+    "src": "nellie-bly/story.md",
+    "color": "#b9d1c2",
+    "preview": [
+      [
+        -74,
+        40.7
+      ],
+      [
+        -1.4,
+        50.9
+      ],
+      [
+        2.3,
+        49.9
+      ],
+      [
+        18,
+        40.6
+      ],
+      [
+        32.5,
+        30
+      ],
+      [
+        79.9,
+        6.9
+      ],
+      [
+        103.8,
+        1.3
+      ],
+      [
+        114.2,
+        22.3
+      ],
+      [
+        139.6,
+        35.4
+      ],
+      [
+        -122.4,
+        37.8
+      ],
+      [
+        -74,
+        40.7
+      ]
+    ]
+  },
+  {
+    "id": "ibn-battuta",
+    "title": "The road keeps going.",
+    "subtitle": "Ibn Battuta's first pilgrimage",
+    "description": "A departure from Tangier opens onto a world of caravans, scholarship and shared hospitality.",
+    "period": "1325-1326",
+    "region": "North Africa & Arabia",
+    "category": "Faith & curiosity",
+    "src": "ibn-battuta/story.md",
+    "color": "#d8b484",
+    "preview": [
+      [
+        -5.8,
+        35.8
+      ],
+      [
+        -1.3,
+        34.9
+      ],
+      [
+        3.1,
+        36.8
+      ],
+      [
+        10.2,
+        36.8
+      ],
+      [
+        13.2,
+        32.9
+      ],
+      [
+        29.9,
+        31.2
+      ],
+      [
+        31.2,
+        30
+      ],
+      [
+        35.2,
+        31.8
+      ],
+      [
+        36.3,
+        33.5
+      ],
+      [
+        39.6,
+        24.5
+      ],
+      [
+        39.8,
+        21.4
+      ]
+    ]
+  },
+  {
+    "id": "beagle",
+    "title": "A world of questions.",
+    "subtitle": "Darwin aboard the Beagle",
+    "description": "A young naturalist leaves England with notebooks, not a finished theory.",
+    "period": "1831-1836",
+    "region": "South America & beyond",
+    "category": "Science in the field",
+    "src": "beagle/story.md",
+    "color": "#a8c6d6",
+    "preview": [
+      [
+        -4.1,
+        50.4
+      ],
+      [
+        -23.5,
+        14.9
+      ],
+      [
+        -38.5,
+        -13
+      ],
+      [
+        -62.1,
+        -38.7
+      ],
+      [
+        -68,
+        -55
+      ],
+      [
+        -71.6,
+        -33
+      ],
+      [
+        -90,
+        -0.5
+      ],
+      [
+        -149.6,
+        -17.5
+      ],
+      [
+        174.1,
+        -35.3
+      ],
+      [
+        151.2,
+        -33.9
+      ],
+      [
+        117.88,
+        -35.03
+      ],
+      [
+        57.5,
+        -20.2
+      ],
+      [
+        18.4,
+        -33.9
+      ],
+      [
+        -38.5,
+        -13
+      ],
+      [
+        -5.1,
+        50.2
+      ]
+    ]
+  },
+  {
+    "id": "atlantic-cable",
+    "previewDashed": true,
+    "title": "An ocean, connected.",
+    "subtitle": "The first Atlantic telegraph cables",
+    "description": "Not every great crossing carries a passenger. This one carried a signal.",
+    "period": "1857-1866",
+    "region": "The North Atlantic",
+    "category": "An impossible connection",
+    "src": "atlantic-cable/story.md",
+    "color": "#d1b3c7",
+    "preview": [
+      [
+        -10.3,
+        51.9
+      ],
+      [
+        -20,
+        52.3
+      ],
+      [
+        -33.3,
+        52
+      ],
+      [
+        -43,
+        50.5
+      ],
+      [
+        -53.4,
+        47.9
+      ]
+    ]
+  }
+]
