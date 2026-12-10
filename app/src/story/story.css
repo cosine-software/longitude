@@ -804,46 +804,9 @@ button svg {
 .map-canvas .story-basemap--dark {
   filter: grayscale(1) invert(1) brightness(0.75) sepia(0.3) hue-rotate(135deg);
 }
-.basemap-picker {
-  position: absolute;
-  top: 57px;
-  left: 28px;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 8px;
-  border-radius: 4px;
-  background: #10232cdb;
-  color: #d7ddce;
-  font-size: 9px;
-}
-.basemap-picker > span {
-  color: #9faf9c;
-}
-.basemap-picker select {
-  min-width: 0;
-  max-width: 175px;
-  color: #e9ebdd;
-  background: #15252c;
-  border: 0;
-  font: inherit;
-  padding: 3px;
-}
 .map-heading {
   max-width: calc(100% - 115px);
   line-height: 1.7;
-}
-.map-compass {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.map-tools button svg {
-  width: 18px;
-  height: 18px;
-  margin: auto;
 }
 .map-appearance--natural .map-vignette {
   background: linear-gradient(
@@ -903,7 +866,7 @@ button svg {
   color: #d2d7cd;
   font-size: 9px;
   z-index: 2;
-  pointer-events: auto;
+  pointer-events: none;
   min-width: 28px;
 }
 .map-compass i {
@@ -972,32 +935,6 @@ button svg {
   width: 12px;
   height: 2px;
 }
-.map-tools {
-  position: absolute;
-  bottom: 72px;
-  right: 24px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid #b2c5bd30;
-  border-radius: 5px;
-  overflow: hidden;
-}
-.map-tools button {
-  background: #152933bb;
-  color: #e1e4d7;
-  border: 0;
-  width: 34px;
-  height: 33px;
-  font-size: 19px;
-  backdrop-filter: blur(8px);
-}
-.map-tools button + button {
-  border-top: 1px solid #b2c5bd30;
-}
-.map-tools button:hover {
-  background: #31453e;
-}
 .map-hint {
   position: absolute;
   right: 24px;
@@ -1030,12 +967,13 @@ button svg {
   color: #899a91 !important;
   bottom: 5px !important;
   right: 8px !important;
-  font-size: 10px !important;
+  font-size: 11px !important;
   max-width: calc(100% - 20px);
 }
 .ol-attribution ul {
   color: #899a91 !important;
   text-shadow: none !important;
+  white-space: normal !important;
 }
 .map-panel .ol-attribution a {
   color: #b5c3b4;
@@ -1315,14 +1253,6 @@ button svg {
     padding: 6px 9px;
     min-width: 62px;
   }
-  .basemap-picker {
-    top: 56px;
-    left: 20px;
-    font-size: 8px;
-  }
-  .basemap-picker > span {
-    display: none;
-  }
   .scroll-cue {
     margin-top: 22px;
   }
@@ -1342,7 +1272,7 @@ button svg {
     width: 8px;
   }
   .map-location {
-    bottom: 38px;
+    bottom: 72px;
     left: 20px;
   }
   .map-location h2 {
@@ -1358,15 +1288,6 @@ button svg {
   .map-legend,
   .map-hint {
     display: none;
-  }
-  .map-tools {
-    bottom: 36px;
-    right: 17px;
-  }
-  .map-tools button {
-    width: 30px;
-    height: 28px;
-    font-size: 16px;
   }
 }
 @media (max-width: 380px) {

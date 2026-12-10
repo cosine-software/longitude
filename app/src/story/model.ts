@@ -17,7 +17,12 @@ export interface Chapter {
   eyebrow: string
   date: string
   body: string | string[]
-  camera: { center: Coordinate; zoom: number; rotation?: number }
+  camera: {
+    center: Coordinate
+    zoom: number
+    rotation?: number
+    fit?: Coordinate[]
+  }
   layers: string[]
   basemap?: string
   mapNote?: string

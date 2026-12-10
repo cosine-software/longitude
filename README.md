@@ -18,7 +18,7 @@ npm start
 Open http://localhost:3000. No authentication or backend is needed.
 Choose from eight sourced stories: five historical journeys, the Soho cholera
 investigation, Australia's Black Summer, and the global temperature record.
-Use **Play** for timed chapters or explore the map styles and camera controls.
+Scroll through chapters or use **Play** to let each story guide its map.
 The collection is configured in `app/public/stories/catalog.json`.
 
 To make a fork your own, edit `app/public/site.json` for branding, landing-page

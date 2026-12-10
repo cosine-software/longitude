@@ -62,3 +62,23 @@ test('requires usable tile providers, attribution links and a bounded playback i
     })
   ).toThrow('playbackSeconds')
 })
+
+test('accepts additional provider credits but rejects unsafe or malformed links', () => {
+  const withCredits = (attributionLinks: unknown) => ({
+    ...config,
+    basemaps: [{ ...config.basemaps[0], attributionLinks }]
+  })
+  const links = [{ label: 'Data credit', url: 'https://example.test/data' }]
+  expect(
+    parseSiteConfig(withCredits(links)).basemaps[0].attributionLinks
+  ).toEqual(links)
+  expect(() => parseSiteConfig(withCredits('not an array'))).toThrow('array')
+  expect(() =>
+    parseSiteConfig(withCredits([{ label: '', url: links[0].url }]))
+  ).toThrow('label')
+  expect(() =>
+    parseSiteConfig(
+      withCredits([{ label: 'Data credit', url: 'javascript:alert(1)' }])
+    )
+  ).toThrow('HTTPS')
+})

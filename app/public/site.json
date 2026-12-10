@@ -43,6 +43,16 @@
       "id": "imagery", "name": "Blue Marble / relief", "appearance": "natural",
       "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/2004-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg", "maxZoom": 8,
       "attribution": "NASA GIBS / Blue Marble / GEBCO", "attributionUrl": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps/"
+    },
+    {
+      "id": "satellite", "name": "Sentinel-2 satellite / 2024", "appearance": "natural",
+      "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg", "maxZoom": 14,
+      "attribution": "EOxCloudless", "attributionUrl": "https://cloudless.eox.at",
+      "attributionLinks": [
+        { "label": "by EOX IT Services GmbH", "url": "https://eox.at" },
+        { "label": "Contains modified Copernicus Sentinel data 2024", "url": "https://www.copernicus.eu/en/access-data" },
+        { "label": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/" }
+      ]
     }
   ]
 }

@@ -9,11 +9,10 @@ import VectorLayer from 'ol/layer/Vector'
 import VectorSource from 'ol/source/Vector'
 import XYZ from 'ol/source/XYZ'
 import { fromLonLat } from 'ol/proj'
-import { getWidth } from 'ol/extent'
+import { boundingExtent, getCenter, getWidth } from 'ol/extent'
 import { Circle, Fill, Stroke, Style, Text } from 'ol/style'
 import type { Chapter, LoadedStory, StoryLayer } from './model'
 import type { SiteConfig } from './site-config'
-import { Compass } from './icons'
 import 'ol/ol.css'
 
 const layerStyle = (layer: StoryLayer) => [
@@ -40,6 +39,37 @@ const layerStyle = (layer: StoryLayer) => [
 const coordinateLabel = (value: number, positive: string, negative: string) =>
   `${Math.abs(value).toFixed(2)}\u00b0 ${value >= 0 ? positive : negative}`
 
+function fitCamera(
+  view: View,
+  points: number[][],
+  size: number[],
+  maxZoom: number,
+  rotation = 0
+) {
+  const center = getCenter(boundingExtent(points))
+  const cos = Math.cos(rotation)
+  const sin = Math.sin(rotation)
+  const rotated = points.map(([x, y]) => [
+    (x - center[0]) * cos + (y - center[1]) * sin,
+    -(x - center[0]) * sin + (y - center[1]) * cos
+  ])
+  const margin = size[0] < 600 ? 28 : 48
+  const top = 48
+  const bottom = size[1] < 450 ? 150 : 145
+  const resolution = view.getResolutionForExtent(boundingExtent(rotated), [
+    Math.max(1, size[0] - margin * 2),
+    Math.max(1, size[1] - top - bottom)
+  ])
+  const zoom = Math.max(
+    1,
+    Math.min(maxZoom, view.getZoomForResolution(resolution) ?? maxZoom)
+  )
+  const offset = ((top - bottom) / 2) * view.getResolutionForZoom(zoom)
+  center[0] -= offset * sin
+  center[1] += offset * cos
+  return { center, zoom, rotation }
+}
+
 export default function StoryMap({
   loaded,
   chapter,
@@ -58,25 +88,30 @@ export default function StoryMap({
   const layers = useRef(new globalThis.Map<string, VectorLayer>())
   const marker = useRef<Overlay | null>(null)
   const bases = useRef(new globalThis.Map<string, TileLayer>())
-  const [selectedBase, setSelectedBase] = useState(
-    chapter.basemap || basemaps[0].id
-  )
+  const previousChapter = useRef<Chapter | null>(null)
   const [rotation, setRotation] = useState(0)
-  const [reset, setReset] = useState(0)
+  const [size, setSize] = useState([1024, 768])
   const selected =
-    basemaps.find(base => base.id === selectedBase) || basemaps[0]
-  const duration = () =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700
+    basemaps.find(base => base.id === chapter.basemap) || basemaps[0]
 
   useEffect(() => {
     if (!target.current) return
     const current = chapter
+    previousChapter.current = null
     const tileLayers = basemaps.map(provider => {
-      const link = document.createElement('a')
-      link.href = provider.attributionUrl
-      link.textContent = provider.attribution
-      link.target = '_blank'
-      link.rel = 'noopener noreferrer'
+      const attribution = document.createElement('span')
+      for (const credit of [
+        { label: provider.attribution, url: provider.attributionUrl },
+        ...(provider.attributionLinks || [])
+      ]) {
+        if (attribution.childNodes.length) attribution.append(' | ')
+        const link = document.createElement('a')
+        link.href = credit.url
+        link.textContent = credit.label
+        link.target = '_blank'
+        link.rel = 'noopener noreferrer'
+        attribution.append(link)
+      }
       const layer = new TileLayer({
         className: `story-basemap story-basemap--${provider.appearance}`,
         visible:
@@ -86,7 +121,7 @@ export default function StoryMap({
         source: new XYZ({
           url: provider.url,
           maxZoom: provider.maxZoom,
-          attributions: link.outerHTML,
+          attributions: attribution.outerHTML,
           crossOrigin: 'anonymous'
         })
       })
@@ -162,13 +197,23 @@ export default function StoryMap({
     instance.addOverlay(marker.current)
     map.current = instance
     const onRotation = () => setRotation(instance.getView().getRotation())
+    const onSize = () => {
+      const next = instance.getSize()
+      if (next)
+        setSize(previous =>
+          previous[0] === next[0] && previous[1] === next[1] ? previous : next
+        )
+    }
     instance.getView().on('change:rotation', onRotation)
+    instance.on('change:size', onSize)
     onRotation()
+    onSize()
     const observer = new ResizeObserver(() => instance.updateSize())
     observer.observe(target.current)
     return () => {
       observer.disconnect()
       instance.getView().un('change:rotation', onRotation)
+      instance.un('change:size', onSize)
       instance.setTarget(undefined)
       instance.dispose()
       map.current = null
@@ -179,28 +224,16 @@ export default function StoryMap({
   }, [loaded, basemaps])
 
   useEffect(() => {
-    setSelectedBase(chapter.basemap || basemaps[0].id)
-  }, [chapter, basemaps, reset])
-
-  useEffect(() => {
-    bases.current.forEach((base, id) => base.setVisible(id === selected.id))
-    const view = map.current?.getView()
-    // Reapplying a zoom limit cancels OpenLayers camera animations.
-    if (view && view.getMaxZoom() !== selected.maxZoom)
-      view.setMaxZoom(selected.maxZoom)
-  }, [selected, loaded])
-
-  useEffect(() => {
     const view = map.current?.getView()
     if (!view) return
-    view.setMaxZoom(
-      (basemaps.find(base => base.id === chapter.basemap) || basemaps[0])
-        .maxZoom
-    )
+    bases.current.forEach((base, id) => base.setVisible(id === selected.id))
+    view.setMaxZoom(selected.maxZoom)
     layers.current.forEach((layer, id) =>
       layer.setVisible(chapter.layers.includes(id))
     )
     view.cancelAnimations()
+    const previous = previousChapter.current
+    previousChapter.current = chapter
     const center = fromLonLat(chapter.camera.center)
     const worldWidth = getWidth(view.getProjection().getExtent())
     // Keep global journeys moving across the date line, not back across the world.
@@ -208,33 +241,54 @@ export default function StoryMap({
       Math.round(
         ((view.getCenter()?.[0] ?? center[0]) - center[0]) / worldWidth
       ) * worldWidth
+    const project = (coordinate: number[]) => {
+      const point = fromLonLat(coordinate)
+      point[0] += Math.round((center[0] - point[0]) / worldWidth) * worldWidth
+      return point
+    }
     const position = chapter.location
-      ? fromLonLat(chapter.location.coordinates)
+      ? project(chapter.location.coordinates)
       : undefined
-    if (position)
-      position[0] +=
-        Math.round((center[0] - position[0]) / worldWidth) * worldWidth
     marker.current?.setPosition(position)
-    view.animate({
-      center,
-      zoom: chapter.camera.zoom,
-      rotation: ((chapter.camera.rotation ?? 0) * Math.PI) / 180,
-      duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 0
-        : 1600
-    })
-  }, [chapter, loaded, reset, basemaps])
-
-  const zoom = (delta: number) => {
-    const view = map.current?.getView()
-    if (view)
-      view.animate({
-        zoom: (view.getZoom() ?? 3) + delta,
-        duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? 0
-          : 250
-      })
-  }
+    const rotation = ((chapter.camera.rotation ?? 0) * Math.PI) / 180
+    const viewport = map.current?.getSize() || size
+    const points = chapter.camera.fit?.map(project)
+    const destination = points
+      ? fitCamera(
+          view,
+          points,
+          viewport,
+          Math.min(chapter.camera.zoom, selected.maxZoom),
+          rotation
+        )
+      : { center, zoom: chapter.camera.zoom, rotation }
+    if (
+      !previous ||
+      previous.id === chapter.id ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      view.animate({ ...destination, duration: 0 })
+      return
+    }
+    const context = fitCamera(
+      view,
+      [
+        view.getCenter() || center,
+        project(previous.location?.coordinates || previous.camera.center),
+        position || center,
+        ...(points || [center])
+      ],
+      viewport,
+      Math.min(view.getZoom() ?? 1, destination.zoom)
+    )
+    if (context.zoom < Math.min(view.getZoom() ?? 1, destination.zoom) - 0.25)
+      view.animate(
+        { ...context, duration: 900 },
+        { duration: 250 },
+        { ...destination, duration: 1050 }
+      )
+    else view.animate({ ...destination, duration: 1400 })
+  }, [chapter, loaded, selected, size])
 
   const coordinates = chapter.location?.coordinates || chapter.camera.center
 
@@ -252,35 +306,14 @@ export default function StoryMap({
       <div className="map-heading">
         <span className="live-dot" /> {chapter.mapNote || eyebrow}
       </div>
-      <label className="basemap-picker">
-        <span>Map style</span>
-        <select
-          aria-label="Map style"
-          value={selected.id}
-          onChange={event => {
-            onInteract()
-            setSelectedBase(event.target.value)
-          }}
-        >
-          {basemaps.map(base => (
-            <option key={base.id} value={base.id}>
-              {base.name}
-            </option>
-          ))}
-        </select>
-      </label>
-      <button
+      <div
         className="map-compass"
-        aria-label="Reset north"
-        title="Reset north"
+        aria-hidden="true"
         style={{ transform: `rotate(${-rotation}rad)` }}
-        onClick={() =>
-          map.current?.getView().animate({ rotation: 0, duration: duration() })
-        }
       >
         <span>N</span>
         <i />
-      </button>
+      </div>
       <div className="map-location" aria-live="polite">
         <span className="eyebrow">On the map</span>
         <h2>{chapter.location?.name || chapter.title}</h2>
@@ -299,35 +332,6 @@ export default function StoryMap({
               {layer.name}
             </span>
           ))}
-      </div>
-      <div className="map-tools">
-        <button onClick={() => zoom(1)} aria-label="Zoom in">
-          +
-        </button>
-        <button onClick={() => zoom(-1)} aria-label="Zoom out">
-          &minus;
-        </button>
-        <button
-          aria-label="Rotate map clockwise"
-          title="Rotate map"
-          onClick={() => {
-            const view = map.current?.getView()
-            if (view)
-              view.animate({
-                rotation: view.getRotation() + Math.PI / 6,
-                duration: duration()
-              })
-          }}
-        >
-          &#8635;
-        </button>
-        <button
-          aria-label="Return to chapter view"
-          title="Return to chapter view"
-          onClick={() => setReset(value => value + 1)}
-        >
-          <Compass />
-        </button>
       </div>
       <span className="map-hint">
         Drag to explore / shift-alt drag to rotate

@@ -105,6 +105,12 @@ export function parseStory(value: unknown): Story {
       throw new Error('Camera zoom must be a number between 1 and 20.')
     }
     const rotation = camera.rotation ?? 0
+    let fit: Coordinate[] | undefined
+    if (camera.fit !== undefined) {
+      if (!Array.isArray(camera.fit) || camera.fit.length < 2)
+        throw new Error('Camera fit needs at least two coordinates.')
+      fit = camera.fit.map(value => coordinate(value, 'Camera fit coordinate'))
+    }
     if (
       typeof rotation !== 'number' ||
       !Number.isFinite(rotation) ||
@@ -152,7 +158,8 @@ export function parseStory(value: unknown): Story {
       camera: {
         center: coordinate(camera.center, 'Camera center'),
         zoom,
-        rotation
+        rotation,
+        ...(fit ? { fit } : {})
       },
       layers: chapter.layers as string[],
       basemap:

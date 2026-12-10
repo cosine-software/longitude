@@ -1,0 +1,9 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "properties": { "name": "San Cristobal / Chatham" }, "geometry": { "type": "Point", "coordinates": [-89.61, -0.9] } },
+    { "type": "Feature", "properties": { "name": "Floreana / Charles" }, "geometry": { "type": "Point", "coordinates": [-90.49, -1.28] } },
+    { "type": "Feature", "properties": { "name": "Isabela / Albemarle" }, "geometry": { "type": "Point", "coordinates": [-91.37, -0.27] } },
+    { "type": "Feature", "properties": { "name": "Santiago / James" }, "geometry": { "type": "Point", "coordinates": [-90.82, -0.24] } }
+  ]
+}

@@ -51,7 +51,7 @@ export function markdownStory(source: string): Record<string, unknown> {
       throw new Error(
         `Chapter "${title}" needs its map block outside lists and quotes.`
       )
-    const { center, zoom, rotation, ...attributes } = metadata(
+    const { center, zoom, rotation, fit, ...attributes } = metadata(
       map.value,
       `map block in "${title}"`
     )
@@ -72,7 +72,7 @@ export function markdownStory(source: string): Record<string, unknown> {
       layers: [],
       ...attributes,
       title,
-      camera: { center, zoom, rotation },
+      camera: { center, zoom, rotation, ...(fit === undefined ? {} : { fit }) },
       body: definitions ? `${body}\n\n${definitions}` : body
     })
   }

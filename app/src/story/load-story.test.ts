@@ -31,6 +31,33 @@ const assets = [
   }
 ]
 
+test.each([
+  { fit: [] },
+  { fit: [[0, 0]] },
+  { fit: 'not coordinates' },
+  {
+    fit: [
+      [0, 0],
+      [190, 10]
+    ]
+  },
+  {
+    fit: [
+      [0, 0],
+      [10, 90]
+    ]
+  }
+])('rejects invalid fitted camera coordinates: $fit', ({ fit }) => {
+  expect(() =>
+    parseStory({
+      ...example,
+      chapters: [
+        { ...example.chapters[0], camera: { center: [0, 0], zoom: 8, fit } }
+      ]
+    })
+  ).toThrow(/Camera fit/)
+})
+
 const file = (path: string, contents: string) => {
   const result = new File([contents], path.split('/').at(-1)!)
   Object.defineProperty(result, 'webkitRelativePath', {

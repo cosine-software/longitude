@@ -128,29 +128,44 @@ entire world. Features must have renderable geometry.
 
 These are the supported keys inside each `map` block:
 
-| Field      | Contract                                                                                                                            |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `center`   | Required `[longitude, latitude]`, longitude within +/-180 and latitude within +/-85.                                                |
-| `zoom`     | Required finite number from `1` to `20`.                                                                                            |
-| `rotation` | Optional bearing in degrees from `-360` to `360`; defaults to `0` (north-up).                                                       |
-| `id`       | Optional non-empty unique chapter ID. Prefer explicit IDs to keep shared links stable.                                              |
-| `layers`   | Optional list of existing layer IDs; defaults to `[]`. This is the complete visible state, not incremental add/remove instructions. |
-| `basemap`  | Optional provider ID from `app/public/site.json`; defaults to its first provider.                                                   |
-| `eyebrow`  | Optional short label above the chapter heading.                                                                                     |
-| `date`     | Optional text label; quote year-only labels.                                                                                        |
-| `mapNote`  | Optional short context/evidence label over the map.                                                                                 |
-| `location` | Optional `{name, coordinates}` focus marker and caption. Coordinates have the same limits as `center`.                              |
-| `stat`     | Optional `{value, label, detail}` callout. `value` and `label` are required text; `detail` is optional text.                        |
-| `image`    | Optional `{src, alt, caption}` figure after the narrative. `src` and meaningful `alt` text are required; `caption` is optional.     |
+| Field      | Contract                                                                                                                                                                          |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `center`   | Required `[longitude, latitude]`, longitude within +/-180 and latitude within +/-85.                                                                                              |
+| `zoom`     | Required finite number from `1` to `20`.                                                                                                                                          |
+| `fit`      | Optional list of at least two longitude/latitude pairs to keep in view, such as route extremes. Fits the viewport with padding for map captions; `zoom` becomes the maximum zoom. |
+| `rotation` | Optional bearing in degrees from `-360` to `360`; defaults to `0` (north-up).                                                                                                     |
+| `id`       | Optional non-empty unique chapter ID. Prefer explicit IDs to keep shared links stable.                                                                                            |
+| `layers`   | Optional list of existing layer IDs; defaults to `[]`. This is the complete visible state, not incremental add/remove instructions.                                               |
+| `basemap`  | Optional provider ID from `app/public/site.json`; defaults to its first provider.                                                                                                 |
+| `eyebrow`  | Optional short label above the chapter heading.                                                                                                                                   |
+| `date`     | Optional text label; quote year-only labels.                                                                                                                                      |
+| `mapNote`  | Optional short context/evidence label over the map.                                                                                                                               |
+| `location` | Optional `{name, coordinates}` focus marker and caption. Coordinates have the same limits as `center`.                                                                            |
+| `stat`     | Optional `{value, label, detail}` callout. `value` and `label` are required text; `detail` is optional text.                                                                      |
+| `image`    | Optional `{src, alt, caption}` figure after the narrative. `src` and meaningful `alt` text are required; `caption` is optional.                                                   |
 
 Without an explicit `id`, the reader derives one from the lowercased heading,
 replacing runs of non-letter/non-number characters with hyphens and trimming
 leading/trailing hyphens. Duplicate IDs are rejected.
 
 Map state resets for every chapter. Cameras animate; manual map interaction
-pauses playback. The selected provider's `maxZoom` limits the actual camera
+pauses playback. Readers have no map-style selector or camera toolbar; choose
+the provider and view deliberately in each chapter. Map attribution remains visible.
+The selected provider's `maxZoom` limits the actual camera
 zoom. The bundled `imagery` provider has a maximum zoom of `8`; do not mistake
 its general-purpose composite for imagery observed on a historical chapter date.
+
+Use `fit` to show a whole travel segment rather than a close-up of its arrival.
+Include the extremes of curved routes, not only their endpoints. Fitting adapts
+to the available map size, including phone screens; `center` supplies the
+date-line wrapping reference. For a date-line crossing, choose a center near
+that crossing so the fit points stay in the same nearby world copy.
+
+Long camera moves first establish both locations in a wider view, briefly hold
+that overview, then move into the next chapter's framing. Initial loads,
+viewport refits and reduced-motion readers go directly to the authored view.
+The bundled `satellite` provider is a 2024 Sentinel-2 composite, not an image
+captured on the chapter's historical date.
 
 Statistics must identify units, baseline and source, for example:
 

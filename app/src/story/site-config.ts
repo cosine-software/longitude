@@ -98,14 +98,28 @@ export function parseSiteConfig(value: unknown) {
         'Basemaps need an ID, dark/natural appearance and integer maxZoom between 1 and 20.'
       )
     }
-    for (const url of [fields.url, fields.attributionUrl]) {
+    const credits = map.attributionLinks ?? []
+    if (!Array.isArray(credits))
+      throw new Error('Basemap attributionLinks must be an array.')
+    const attributionLinks = credits.map(value =>
+      textFields(value, ['label', 'url'], 'Attribution link')
+    )
+    for (const url of [
+      fields.url,
+      fields.attributionUrl,
+      ...attributionLinks.map(link => link.url)
+    ]) {
       if (new URL(url).protocol !== 'https:')
         throw new Error('Basemap URLs must use HTTPS.')
     }
     if (!['{z}', '{x}', '{y}'].every(token => fields.url.includes(token))) {
       throw new Error('Basemap tile URLs need {z}, {x} and {y} placeholders.')
     }
-    return { ...fields, maxZoom }
+    return {
+      ...fields,
+      maxZoom,
+      ...(attributionLinks.length ? { attributionLinks } : {})
+    }
   })
   if (new Set(basemaps.map(map => map.id)).size !== basemaps.length)
     throw new Error('Basemap IDs must be unique.')

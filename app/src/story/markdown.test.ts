@@ -18,6 +18,7 @@ id: island
 date: January 1832
 center: [-23.51, 14.92]
 zoom: 7
+fit: [[-25, 13], [-22, 17]]
 rotation: 18
 basemap: imagery
 layers: [route]
@@ -59,7 +60,15 @@ test('Markdown headings define chapters, preserving prose but consuming map meta
     id: 'island',
     title: 'Begin with rocks.',
     date: 'January 1832',
-    camera: { center: [-23.51, 14.92], zoom: 7, rotation: 18 },
+    camera: {
+      center: [-23.51, 14.92],
+      zoom: 7,
+      rotation: 18,
+      fit: [
+        [-25, 13],
+        [-22, 17]
+      ]
+    },
     basemap: 'imagery',
     layers: ['route'],
     location: { name: 'Santiago', coordinates: [-23.51, 14.92] },

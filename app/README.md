@@ -19,13 +19,14 @@ Shackleton's Endurance expedition, Nellie Bly's world tour, Ibn Battuta's first
 pilgrimage, Darwin's Beagle voyage, the Atlantic telegraph cables, the 1854 Soho
 cholera investigation, Australia's Black Summer, or NASA's global temperature record.
 Scroll the narrative to move the map, or use chapter buttons and arrow keys.
-The bundled stories have 9-11 chapters. **Play** advances automatically every
+The bundled stories have 9-18 chapters. **Play** advances automatically every
 20 seconds by default; change **Step time** or pause whenever you like.
 Playback stops at the last chapter, on manual navigation or exploration, and
 when the tab is hidden. Scroll or touch the narrative to return to manual reading.
-You can drag, zoom, rotate and switch the map style. Click the north arrow to
-reset rotation or the compass in the tool strip to restore the chapter's view.
-Desktop shift-alt dragging and two-finger rotation are also supported.
+Chapters choose the map style and camera; there are no map toolbars or style
+selectors. You can still drag to explore, pinch to zoom, or rotate with
+shift-alt dragging or two fingers. The next chapter restores its authored view.
+The north arrow is an orientation indicator, not a button.
 Reduced-motion preferences are respected.
 Use **All stories** to return to the collection; browser back/forward works too.
 Each historical story includes sources and a note explaining its schematic routes.
@@ -81,16 +82,23 @@ Generic navigation buttons and validation messages remain part of the viewer.
 Tests do not depend on retaining any demo story, historical theme or branding.
 
 `reader.playbackSeconds` sets the default step time (5-300 seconds).
-`basemaps` defines the map-style menu and the providers chapters can select.
+`basemaps` defines the providers chapters can select.
 Each provider has a unique `id`, `name`, HTTPS XYZ `url` containing `{z}`, `{x}`
 and `{y}`, integer `maxZoom` (1-20), `appearance` (`dark` or `natural`),
-plain-text `attribution` and HTTPS `attributionUrl`.
+plain-text `attribution` and HTTPS `attributionUrl`. Optional `attributionLinks`
+adds further visible credits as an array of `{ "label": "...", "url": "https://..." }`
+objects. These labels are plain text, not HTML.
 The first provider is the default when a chapter does not specify one.
 Keep attribution visible and review providers' usage policies before publishing
 a busy or commercial fork; do not put secret keys in public configuration.
 The bundled Blue Marble/relief composite comes from NASA GIBS and GEBCO, has
 regional rather than street-level detail (zoom 8), and is not historical imagery.
 The two street styles share OpenStreetMap tiles, with different presentation.
+The Beagle story uses EOxCloudless satellite imagery containing modified
+Copernicus Sentinel data from 2024, not historical observations. This service is
+[free for non-commercial use under CC BY-NC-SA 4.0](https://cloudless.eox.at/license-non-commercial).
+Keep its credits visible; obtain an EOX commercial licence or change provider
+before commercial use.
 
 ## Add a story to the library
 

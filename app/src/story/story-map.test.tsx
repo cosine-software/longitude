@@ -1,6 +1,7 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { fromLonLat } from 'ol/proj'
+import { containsCoordinate } from 'ol/extent'
 import type { Chapter, LoadedStory } from './model'
 import type { SiteConfig } from './site-config'
 import StoryMap from './story-map'
@@ -14,6 +15,7 @@ vi.mock('ol', async importOriginal => {
     Map: class extends ol.Map {
       constructor(options: ConstructorParameters<typeof ol.Map>[0]) {
         super({ ...options, target: undefined })
+        this.setSize([1024, 768])
         maps.push(this)
       }
     }
@@ -28,7 +30,11 @@ const basemaps: SiteConfig['basemaps'] = [
     maxZoom: 19,
     url: 'https://example.test/atlas/{z}/{x}/{y}.png',
     attribution: 'Atlas credit',
-    attributionUrl: 'https://example.test/atlas'
+    attributionUrl: 'https://example.test/atlas',
+    attributionLinks: [
+      { label: 'Map data credit', url: 'https://example.test/data' },
+      { label: 'Donate', url: 'https://example.test/donate' }
+    ]
   },
   {
     id: 'imagery',
@@ -105,7 +111,7 @@ test('animated chapter cameras reach their destinations when basemaps change', (
 
   for (const next of chapters.slice(1)) {
     rerender(<StoryMap {...props} chapter={next} />)
-    act(() => vi.advanceTimersByTime(2000))
+    act(() => vi.advanceTimersByTime(2500))
 
     const center = fromLonLat(next.camera.center)
     expect(view.getCenter()?.[0]).toBeCloseTo(center[0])
@@ -115,10 +121,91 @@ test('animated chapter cameras reach their destinations when basemaps change', (
       ((next.camera.rotation ?? 0) * Math.PI) / 180
     )
     expect(view.getAnimating()).toBe(false)
+    expect(view.getMaxZoom()).toBe(
+      basemaps.find(base => base.id === next.basemap)?.maxZoom
+    )
+    expect(
+      maps[0]
+        .getLayers()
+        .getArray()
+        .slice(0, basemaps.length)
+        .map(layer => layer.getVisible())
+    ).toEqual(basemaps.map(base => base.id === next.basemap))
   }
 })
 
-test('manual basemap zoom limits do not cancel restoring the authored chapter view', () => {
+test('long moves establish both locations before arriving, and reduced motion skips the flight', () => {
+  const start = chapter('start', [0, 0], 8)
+  const end = chapter('end', [90, 35], 8)
+  const props = { loaded, basemaps, eyebrow: 'A voyage', onInteract: vi.fn() }
+  const { rerender } = render(<StoryMap {...props} chapter={start} />)
+  const view = maps[0].getView()
+  rerender(<StoryMap {...props} chapter={end} />)
+  act(() => vi.advanceTimersByTime(1000))
+  const overview = view.calculateExtent([1024, 768])
+  expect(containsCoordinate(overview, fromLonLat(start.camera.center))).toBe(
+    true
+  )
+  expect(containsCoordinate(overview, fromLonLat(end.camera.center))).toBe(true)
+  expect(view.getZoom()).toBeLessThan(4)
+  expect(view.getAnimating()).toBe(true)
+  act(() => vi.advanceTimersByTime(1500))
+  expect(view.getCenter()?.[0]).toBeCloseTo(fromLonLat(end.camera.center)[0])
+  expect(view.getZoom()).toBeCloseTo(8)
+  expect(view.getAnimating()).toBe(false)
+  vi.stubGlobal('matchMedia', () => ({ matches: true }))
+  rerender(<StoryMap {...props} chapter={start} />)
+  expect(view.getCenter()?.[0]).toBeCloseTo(0)
+  expect(view.getZoom()).toBeCloseTo(8)
+  expect(view.getAnimating()).toBe(false)
+})
+
+test('complete segments remain visible after resizing to a narrow map', () => {
+  const segment = chapter('segment', [-38, -13], 12)
+  segment.camera.fit = [
+    [-24, 15],
+    [-38, -13]
+  ]
+  render(
+    <StoryMap
+      loaded={loaded}
+      basemaps={basemaps}
+      eyebrow="A voyage"
+      chapter={segment}
+      onInteract={vi.fn()}
+    />
+  )
+  const view = maps[0].getView()
+  const desktopZoom = view.getZoom()!
+  act(() => maps[0].setSize([390, 320]))
+  const extent = view.calculateExtent([390, 320])
+  for (const point of segment.camera.fit)
+    expect(containsCoordinate(extent, fromLonLat(point))).toBe(true)
+  expect(view.getZoom()).toBeLessThan(desktopZoom)
+  expect(view.getAnimating()).toBe(false)
+})
+
+test('fitted date-line segments use the nearby world copy', () => {
+  const segment = chapter('date-line', [180, 0], 10)
+  segment.camera.fit = [
+    [179, -10],
+    [-179, 10]
+  ]
+  render(
+    <StoryMap
+      loaded={loaded}
+      basemaps={basemaps}
+      eyebrow="A voyage"
+      chapter={segment}
+      onInteract={vi.fn()}
+    />
+  )
+  const view = maps[0].getView()
+  expect(view.getCenter()?.[0]).toBeCloseTo(fromLonLat([180, 0])[0])
+  expect(view.getZoom()).toBeGreaterThan(4)
+})
+
+test('maps have no interactive camera or basemap controls but preserve every provider credit', () => {
   const initial = chapters[2]
   render(
     <StoryMap
@@ -129,17 +216,18 @@ test('manual basemap zoom limits do not cancel restoring the authored chapter vi
       onInteract={vi.fn()}
     />
   )
-  const view = maps[0].getView()
-  fireEvent.change(screen.getByRole('combobox', { name: 'Map style' }), {
-    target: { value: 'imagery' }
-  })
-  expect(view.getMaxZoom()).toBe(8)
-  expect(view.getZoom()).toBeCloseTo(8)
-
-  fireEvent.click(
-    screen.getByRole('button', { name: 'Return to chapter view' })
-  )
-  act(() => vi.advanceTimersByTime(2000))
-  expect(view.getMaxZoom()).toBe(19)
-  expect(view.getZoom()).toBeCloseTo(initial.camera.zoom)
+  expect(screen.queryAllByRole('button')).toHaveLength(0)
+  expect(screen.queryAllByRole('combobox')).toHaveLength(0)
+  const layer = maps[0].getLayers().item(0) as import('ol/layer/Tile').default
+  const getAttributions = layer.getSource()?.getAttributions()
+  const credits = getAttributions?.(maps[0].getView().getViewStateAndExtent())
+  const markup = document.createElement('div')
+  markup.innerHTML = Array.isArray(credits) ? credits.join('') : credits || ''
+  expect(
+    [...markup.querySelectorAll('a')].map(link => [link.textContent, link.href])
+  ).toEqual([
+    ['Atlas credit', 'https://example.test/atlas'],
+    ['Map data credit', 'https://example.test/data'],
+    ['Donate', 'https://example.test/donate']
+  ])
 })
