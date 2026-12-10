@@ -1,0 +1,13 @@
+{
+  "type": "FeatureCollection",
+  "features": [{
+    "type": "Feature",
+    "properties": { "name": "Selected American rail connections; schematic southern corridor, not exact tracks" },
+    "geometry": { "type": "LineString", "coordinates": [
+      [-122.27,37.8],[-120.48,37.3],[-119.79,36.74],[-118.2,34.1],
+      [-115.04,34.83],[-112.14,35.2],[-106.65,35.08],[-104.61,35.59],
+      [-100.02,37.75],[-98.4,38.06],[-95.68,39.05],[-94.7,39.05],
+      [-87.63,41.88],[-79.99,40.44],[-75.16,39.95],[-74.04,40.72]
+    ]}
+  }]
+}

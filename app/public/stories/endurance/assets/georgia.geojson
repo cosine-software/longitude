@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+  {"type":"Feature","properties":{"name":"Grytviken"},"geometry":{"type":"Point","coordinates":[-36.508,-54.281]}},
+  {"type":"Feature","properties":{"name":"King Haakon Bay"},"geometry":{"type":"Point","coordinates":[-37.3,-54.18]}},
+  {"type":"Feature","properties":{"name":"Stromness"},"geometry":{"type":"Point","coordinates":[-36.72,-54.16]}}
+]}

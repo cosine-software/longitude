@@ -207,7 +207,7 @@ test('validates chapter references, coordinates and unique IDs', () => {
 test('supports declarative basemaps, camera bearings, shaded areas and measured statistics', () => {
   const parsed = parseStory({
     ...example,
-    layers: [{ ...example.layers[0], fillOpacity: 0.3 }],
+    layers: [{ ...example.layers[0], fillOpacity: 0.3, strokeWidth: 0 }],
     chapters: [
       {
         ...example.chapters[0],
@@ -228,6 +228,7 @@ test('supports declarative basemaps, camera bearings, shaded areas and measured 
     stat: { value: '+1.28 C' }
   })
   expect(parsed.layers[0].fillOpacity).toBe(0.3)
+  expect(parsed.layers[0].strokeWidth).toBe(0)
   expect(parseStory(example).chapters[0].camera.rotation).toBe(0)
   expect(() =>
     parseStory({
@@ -246,6 +247,12 @@ test('supports declarative basemaps, camera bearings, shaded areas and measured 
       layers: [{ ...example.layers[0], fillOpacity: 2 }]
     })
   ).toThrow('fillOpacity')
+  expect(() =>
+    parseStory({
+      ...example,
+      layers: [{ ...example.layers[0], strokeWidth: -1 }]
+    })
+  ).toThrow('strokeWidth')
 })
 
 test('requires self-contained assets rather than external or parent paths', () => {

@@ -1,8 +1,13 @@
 {"type":"FeatureCollection","features":[
 {"type":"Feature","properties":{"name":"Tangier"},"geometry":{"type":"Point","coordinates":[-5.8,35.78]}},
+{"type":"Feature","properties":{"name":"Tlemcen"},"geometry":{"type":"Point","coordinates":[-1.32,34.88]}},
+{"type":"Feature","properties":{"name":"Bejaia"},"geometry":{"type":"Point","coordinates":[5.06,36.75]}},
+{"type":"Feature","properties":{"name":"Constantine"},"geometry":{"type":"Point","coordinates":[6.61,36.36]}},
 {"type":"Feature","properties":{"name":"Tunis"},"geometry":{"type":"Point","coordinates":[10.18,36.8]}},
+{"type":"Feature","properties":{"name":"Tripoli"},"geometry":{"type":"Point","coordinates":[13.19,32.89]}},
 {"type":"Feature","properties":{"name":"Alexandria"},"geometry":{"type":"Point","coordinates":[29.92,31.2]}},
 {"type":"Feature","properties":{"name":"Cairo"},"geometry":{"type":"Point","coordinates":[31.24,30.04]}},
+{"type":"Feature","properties":{"name":"Aydhab / approximate historical port"},"geometry":{"type":"Point","coordinates":[36.5,22.32]}},
 {"type":"Feature","properties":{"name":"Jerusalem"},"geometry":{"type":"Point","coordinates":[35.23,31.78]}},
 {"type":"Feature","properties":{"name":"Damascus"},"geometry":{"type":"Point","coordinates":[36.3,33.51]}},
 {"type":"Feature","properties":{"name":"Medina"},"geometry":{"type":"Point","coordinates":[39.61,24.47]}},

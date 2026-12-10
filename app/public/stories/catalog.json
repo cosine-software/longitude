@@ -1,43 +1,21 @@
 [
   {
-    "id": "broad-street",
-    "title": "The water between us.",
-    "subtitle": "John Snow and the Soho cholera investigation",
-    "description": "A map can follow evidence, not just an expedition. Compare places, water supplies and a famous intervention.",
-    "period": "1854",
-    "region": "London",
-    "category": "Disease & evidence",
-    "src": "broad-street/story.md",
-    "color": "#c0adcf",
-    "previewLabel": "ILLUSTRATIVE STUDY AREA / NOT CASE EXTENT",
-    "preview": [
-      [
-        -0.143,
-        51.51
-      ],
-      [
-        -0.131,
-        51.51
-      ],
-      [
-        -0.131,
-        51.517
-      ],
-      [
-        -0.143,
-        51.517
-      ],
-      [
-        -0.143,
-        51.51
-      ]
-    ]
-  },
-  {
     "id": "black-summer",
-    "title": "A season without a single front.",
+    "previewLabel": "CUMULATIVE INDICATIVE FIRE EXTENTS / 2019-2020",
+    "previewImage": {
+      "src": "black-summer/assets/preview.jpg",
+      "alt": "Mapped cumulative 2019-2020 fire extents in orange on a monochrome map of Australia.",
+      "credits": [
+        { "label": "OpenFreeMap", "url": "https://openfreemap.org" },
+        { "label": "OpenMapTiles", "url": "https://openmaptiles.org" },
+        { "label": "OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright" },
+        { "label": "NIAFED / Australian Government and agencies", "url": "https://www.arcgis.com/home/item.html?id=dc651afe7ec944d0a22e6c1f120f3a15" },
+        { "label": "CC BY 3.0 AU", "url": "https://creativecommons.org/licenses/by/3.0/au/" }
+      ]
+    },
+    "title": "Australia on Fire.",
     "subtitle": "Australia's Black Summer",
-    "description": "Fires, smoke and a changing scale: a season seen through weather records and satellite observations.",
+    "description": "Australia's Black Summer through mapped fire extents, weather records and satellite observations, from burned landscapes to smoke above the Pacific.",
     "period": "2019-2020",
     "region": "Australia & the Pacific",
     "category": "Wildfire & atmosphere",
@@ -80,208 +58,17 @@
     ]
   },
   {
-    "id": "temperature-record",
-    "title": "One planet, a changing baseline.",
-    "subtitle": "Reading the global temperature record",
-    "description": "Stay almost still while time moves. Real annual observations, a fixed baseline, and no invented local detail.",
-    "period": "1880-2025",
-    "region": "Global",
-    "category": "Climate & measurement",
-    "src": "temperature-record/story.md",
-    "color": "#df8869",
-    "previewLabel": "A GLOBAL REFERENCE / NOT LOCAL TEMPERATURE DATA",
-    "preview": [
-      [
-        -180,
-        -70
-      ],
-      [
-        -180,
-        70
-      ],
-      [
-        -60,
-        70
-      ],
-      [
-        60,
-        70
-      ],
-      [
-        180,
-        70
-      ],
-      [
-        180,
-        -70
-      ],
-      [
-        60,
-        -70
-      ],
-      [
-        -60,
-        -70
-      ],
-      [
-        -180,
-        -70
-      ]
-    ]
-  },
-  {
-    "id": "endurance",
-    "title": "Into the white.",
-    "subtitle": "Shackleton and the Endurance",
-    "description": "A continent left uncrossed. An ocean crossed in a lifeboat. A remarkable way home.",
-    "period": "1914-1916",
-    "region": "Antarctica",
-    "category": "Survival",
-    "src": "endurance/story.md",
-    "color": "#e7b66c",
-    "preview": [
-      [
-        -36.5,
-        -54.3
-      ],
-      [
-        -25,
-        -68
-      ],
-      [
-        -31.5,
-        -76.57
-      ],
-      [
-        -51.5,
-        -68.65
-      ],
-      [
-        -54.85,
-        -61.1
-      ],
-      [
-        -37.32,
-        -54.17
-      ]
-    ]
-  },
-  {
-    "id": "nellie-bly",
-    "title": "Seventy-two days.",
-    "subtitle": "Nellie Bly races the world",
-    "description": "One reporter, a small bag, and an audacious plan to beat a fictional record.",
-    "period": "1889-1890",
-    "region": "Around the world",
-    "category": "Against the clock",
-    "src": "nellie-bly/story.md",
-    "color": "#b9d1c2",
-    "preview": [
-      [
-        -74,
-        40.7
-      ],
-      [
-        -1.4,
-        50.9
-      ],
-      [
-        2.3,
-        49.9
-      ],
-      [
-        18,
-        40.6
-      ],
-      [
-        32.5,
-        30
-      ],
-      [
-        79.9,
-        6.9
-      ],
-      [
-        103.8,
-        1.3
-      ],
-      [
-        114.2,
-        22.3
-      ],
-      [
-        139.6,
-        35.4
-      ],
-      [
-        -122.4,
-        37.8
-      ],
-      [
-        -74,
-        40.7
-      ]
-    ]
-  },
-  {
-    "id": "ibn-battuta",
-    "title": "The road keeps going.",
-    "subtitle": "Ibn Battuta's first pilgrimage",
-    "description": "A departure from Tangier opens onto a world of caravans, scholarship and shared hospitality.",
-    "period": "1325-1326",
-    "region": "North Africa & Arabia",
-    "category": "Faith & curiosity",
-    "src": "ibn-battuta/story.md",
-    "color": "#d8b484",
-    "preview": [
-      [
-        -5.8,
-        35.8
-      ],
-      [
-        -1.3,
-        34.9
-      ],
-      [
-        3.1,
-        36.8
-      ],
-      [
-        10.2,
-        36.8
-      ],
-      [
-        13.2,
-        32.9
-      ],
-      [
-        29.9,
-        31.2
-      ],
-      [
-        31.2,
-        30
-      ],
-      [
-        35.2,
-        31.8
-      ],
-      [
-        36.3,
-        33.5
-      ],
-      [
-        39.6,
-        24.5
-      ],
-      [
-        39.8,
-        21.4
-      ]
-    ]
-  },
-  {
     "id": "beagle",
+    "previewLabel": "APPROXIMATE SEA ROUTES / MODERN IMAGERY",
+    "previewImage": {
+      "src": "beagle/assets/preview.jpg",
+      "alt": "A world map showing the approximate sea routes of HMS Beagle's voyage.",
+      "credits": [
+        { "label": "EOxCloudless by EOX IT Services GmbH", "url": "https://cloudless.eox.at" },
+        { "label": "Modified Copernicus Sentinel data 2024", "url": "https://www.copernicus.eu/en/access-data" },
+        { "label": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/" }
+      ]
+    },
     "title": "A world of questions.",
     "subtitle": "Darwin aboard the Beagle",
     "description": "Fossil giants, rising shores and four Galapagos islands: follow a naturalist learning to ask better questions.",
@@ -354,7 +141,269 @@
     ]
   },
   {
+    "id": "broad-street",
+    "title": "The water between us.",
+    "subtitle": "John Snow and the Soho cholera investigation",
+    "description": "A map can follow evidence, not just an expedition. Compare places, water supplies and a famous intervention.",
+    "period": "1854",
+    "region": "London",
+    "category": "Disease & evidence",
+    "src": "broad-street/story.md",
+    "color": "#c0adcf",
+    "previewLabel": "HISTORICAL SITES / MODERN STREET CONTEXT",
+    "previewImage": {
+      "src": "broad-street/assets/preview.jpg",
+      "alt": "A monochrome map of Soho showing the Broad Street pump and comparison institutions.",
+      "credits": [
+        { "label": "OpenFreeMap", "url": "https://openfreemap.org" },
+        { "label": "OpenMapTiles", "url": "https://openmaptiles.org" },
+        { "label": "OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright" }
+      ]
+    },
+    "preview": [
+      [
+        -0.143,
+        51.51
+      ],
+      [
+        -0.131,
+        51.51
+      ],
+      [
+        -0.131,
+        51.517
+      ],
+      [
+        -0.143,
+        51.517
+      ],
+      [
+        -0.143,
+        51.51
+      ]
+    ]
+  },
+  {
+    "id": "kilauea",
+    "previewImage": {
+      "src": "kilauea/assets/preview.jpg",
+      "alt": "Dated USGS lava footprints in lower Puna, Hawaii: the small 17 May extent in gold within the larger August 2018 extent in orange.",
+      "credits": [
+        { "label": "OpenFreeMap", "url": "https://openfreemap.org" },
+        { "label": "OpenMapTiles", "url": "https://openmaptiles.org" },
+        { "label": "OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright" },
+        { "label": "USGS / Zoeller and colleagues (2020)", "url": "https://doi.org/10.5066/P9S7UQKQ" }
+      ]
+    },
+    "title": "An island rewritten.",
+    "subtitle": "Kilauea's 2018 eruption",
+    "description": "Follow dated lava footprints from a crack in a neighbourhood to a bay becoming land, and the connected volcano behind it.",
+    "period": "2018",
+    "region": "Hawaii",
+    "category": "A changing coastline",
+    "src": "kilauea/story.md",
+    "color": "#ff9c5b",
+    "previewLabel": "USGS LAVA EMPLACEMENT / MAY-AUGUST 2018"
+  },
+  {
+    "id": "endurance",
+    "previewLabel": "APPROXIMATE ROUTES / MODERN GEOGRAPHY",
+    "previewImage": {
+      "src": "endurance/assets/preview.jpg",
+      "alt": "A map of the Weddell Sea, Elephant Island and South Georgia showing the Endurance expedition's approximate routes.",
+      "credits": [
+        { "label": "NASA GIBS / Blue Marble / GEBCO", "url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps/" }
+      ]
+    },
+    "title": "Into the white.",
+    "subtitle": "Shackleton and the Endurance",
+    "description": "A crushed ship, a carpenter's lifeboat and twenty-two men waiting on an island: the many hands behind a remarkable rescue.",
+    "period": "1914-1916",
+    "region": "Antarctica",
+    "category": "Survival",
+    "src": "endurance/story.md",
+    "color": "#e7b66c",
+    "preview": [
+      [
+        -36.5,
+        -54.3
+      ],
+      [
+        -25,
+        -68
+      ],
+      [
+        -31.5,
+        -76.57
+      ],
+      [
+        -52.4,
+        -68.65
+      ],
+      [
+        -54.85,
+        -61.1
+      ],
+      [
+        -37.32,
+        -54.17
+      ]
+    ]
+  },
+  {
+    "id": "nellie-bly",
+    "previewLabel": "APPROXIMATE SEA & RAIL ROUTES / MODERN IMAGERY",
+    "previewImage": {
+      "src": "nellie-bly/assets/preview.jpg",
+      "alt": "A world map showing Nellie Bly's sea and rail connections around the world.",
+      "credits": [
+        { "label": "EOxCloudless by EOX IT Services GmbH", "url": "https://cloudless.eox.at" },
+        { "label": "Modified Copernicus Sentinel data 2024", "url": "https://www.copernicus.eu/en/access-data" },
+        { "label": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/" }
+      ]
+    },
+    "title": "Seventy-two days.",
+    "subtitle": "Nellie Bly races the world",
+    "description": "One reporter, a small bag, and an audacious plan to beat a fictional record.",
+    "period": "1889-1890",
+    "region": "Around the world",
+    "category": "Against the clock",
+    "src": "nellie-bly/story.md",
+    "color": "#b9d1c2",
+    "preview": [
+      [
+        -74,
+        40.7
+      ],
+      [
+        -1.4,
+        50.9
+      ],
+      [
+        2.3,
+        49.9
+      ],
+      [
+        18,
+        40.6
+      ],
+      [
+        32.5,
+        30
+      ],
+      [
+        79.9,
+        6.9
+      ],
+      [
+        103.8,
+        1.3
+      ],
+      [
+        114.2,
+        22.3
+      ],
+      [
+        139.6,
+        35.4
+      ],
+      [
+        -122.4,
+        37.8
+      ],
+      [
+        -74,
+        40.7
+      ]
+    ]
+  },
+  {
+    "id": "ibn-battuta",
+    "previewLabel": "APPROXIMATE ROUTES / MODERN IMAGERY",
+    "previewImage": {
+      "src": "ibn-battuta/assets/preview.jpg",
+      "alt": "A map across North Africa, Egypt and Arabia showing Ibn Battuta's first pilgrimage and Red Sea detour.",
+      "credits": [
+        { "label": "EOxCloudless by EOX IT Services GmbH", "url": "https://cloudless.eox.at" },
+        { "label": "Modified Copernicus Sentinel data 2024", "url": "https://www.copernicus.eu/en/access-data" },
+        { "label": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/" }
+      ]
+    },
+    "title": "The road keeps going.",
+    "subtitle": "Ibn Battuta's first pilgrimage",
+    "description": "Caravans, scholarship and shared hospitality carry a young pilgrim east, until a blocked Red Sea port forces a new road.",
+    "period": "1325-1326",
+    "region": "North Africa & Arabia",
+    "category": "Faith & curiosity",
+    "src": "ibn-battuta/story.md",
+    "color": "#d8b484",
+    "preview": [
+      [
+        -5.8,
+        35.8
+      ],
+      [
+        -1.3,
+        34.9
+      ],
+      [
+        3.1,
+        36.8
+      ],
+      [
+        10.2,
+        36.8
+      ],
+      [
+        13.2,
+        32.9
+      ],
+      [
+        29.9,
+        31.2
+      ],
+      [
+        31.2,
+        30
+      ],
+      [
+        36.5,
+        22.32
+      ],
+      [
+        31.2,
+        30
+      ],
+      [
+        35.2,
+        31.8
+      ],
+      [
+        36.3,
+        33.5
+      ],
+      [
+        39.6,
+        24.5
+      ],
+      [
+        39.8,
+        21.4
+      ]
+    ]
+  },
+  {
     "id": "atlantic-cable",
+    "previewLabel": "APPROXIMATE CABLE ALIGNMENTS / MODERN IMAGERY",
+    "previewImage": {
+      "src": "atlantic-cable/assets/preview.jpg",
+      "alt": "A North Atlantic map comparing the approximate 1858 and 1866 telegraph cable connections.",
+      "credits": [
+        { "label": "EOxCloudless by EOX IT Services GmbH", "url": "https://cloudless.eox.at" },
+        { "label": "Modified Copernicus Sentinel data 2024", "url": "https://www.copernicus.eu/en/access-data" },
+        { "label": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/" }
+      ]
+    },
     "previewDashed": true,
     "title": "An ocean, connected.",
     "subtitle": "The first Atlantic telegraph cables",

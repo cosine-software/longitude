@@ -1,9 +1,14 @@
 {
-  "name": "geonar",
+  "name": "Longitude",
   "brandSuffix": ".",
-  "title": "Geonar - Every place has a story",
+  "title": "Longitude - Every place has a story",
   "tagline": "Every place has a story.",
   "description": "Original stories told through places, with interactive maps and linked sources.",
+  "publisher": {
+    "name": "Cosine Software",
+    "url": "https://cosine-software.github.io/",
+    "logo": "cosine-mark.svg"
+  },
   "theme": {
     "paper": "#f5f3ec",
     "ink": "#23332d",
@@ -16,7 +21,6 @@
     "heading": "A world of\nunfolding stories.",
     "emphasis": "unfolding",
     "description": "Journeys, discoveries and a changing planet. Choose a story, explore its layers, or press play and let the map take you there.",
-    "seal": "Real places.\nRemarkable stories.",
     "footerTitle": "Grounded in evidence. Told through geography.",
     "footerDescription": "Linked sources, measured observations and clearly labelled illustrative geography.",
     "footerNote": "Made for the curious."
@@ -52,6 +56,17 @@
         { "label": "by EOX IT Services GmbH", "url": "https://eox.at" },
         { "label": "Contains modified Copernicus Sentinel data 2024", "url": "https://www.copernicus.eu/en/access-data" },
         { "label": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/" }
+      ]
+    },
+    {
+      "id": "quiet", "name": "Quiet streets", "appearance": "natural",
+      "format": "openmaptiles",
+      "url": "https://tiles.openfreemap.org/planet", "maxZoom": 19,
+      "attribution": "OpenFreeMap",
+      "attributionUrl": "https://openfreemap.org",
+      "attributionLinks": [
+        { "label": "\u00a9 OpenMapTiles", "url": "https://openmaptiles.org" },
+        { "label": "\u00a9 OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright" }
       ]
     }
   ]

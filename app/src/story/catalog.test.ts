@@ -32,6 +32,8 @@ const entry = {
 test('every configured catalog entry opens a self-contained and renderable story', async () => {
   const catalog = parseCatalog(raw)
   for (const entry of catalog) {
+    if (entry.previewImage)
+      await readFile(new URL(entry.previewImage.src, root))
     const manifest = new URL(entry.src, root)
     const story = parseStoryDocument(
       await readFile(manifest, 'utf8'),
@@ -43,6 +45,7 @@ test('every configured catalog entry opens a self-contained and renderable story
         dataProjection: 'EPSG:4326',
         featureProjection: 'EPSG:3857'
       })
+
       for (const feature of features) {
         expect(feature.getGeometry()?.getExtent().every(Number.isFinite)).toBe(
           true
@@ -60,6 +63,45 @@ test('every configured catalog entry opens a self-contained and renderable story
           await readFile(new URL(path, manifest))
     }
   }
+})
+
+test('accepts credited local map images without schematic coordinates and rejects unsafe previews', () => {
+  const previewImage = {
+    src: 'sample/assets/preview.jpg',
+    alt: 'A map showing the walking route through the hills.',
+    credits: [{ label: 'Map data', url: 'https://example.test/credits' }]
+  }
+  const listing = { ...entry, preview: undefined, previewImage }
+  expect(parseCatalog([listing])[0].previewImage).toEqual(previewImage)
+  for (const src of [
+    'https://example.test/map.jpg',
+    'another-story/assets/map.jpg',
+    'sample/../map.jpg',
+    'sample/assets/%2e%2e/map.jpg',
+    'sample/assets/map.jpg?token=secret'
+  ])
+    expect(() =>
+      parseCatalog([{ ...listing, previewImage: { ...previewImage, src } }])
+    ).toThrow('previewImage')
+  expect(() =>
+    parseCatalog([{ ...listing, previewImage: { ...previewImage, alt: '' } }])
+  ).toThrow('alt text')
+  expect(() =>
+    parseCatalog([
+      { ...listing, previewImage: { ...previewImage, credits: [] } }
+    ])
+  ).toThrow('credits')
+  expect(() =>
+    parseCatalog([
+      {
+        ...listing,
+        previewImage: {
+          ...previewImage,
+          credits: [{ label: 'Unsafe', url: 'javascript:alert(1)' }]
+        }
+      }
+    ])
+  ).toThrow('HTTPS')
 })
 
 test('rejects catalog entries that cannot be opened safely or drawn', () => {

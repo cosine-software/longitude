@@ -39,7 +39,7 @@ layers: [point]
 const sketch = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'
 
 beforeEach(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'geonar-validator-'))
+  workspace = await mkdtemp(join(tmpdir(), 'longitude-validator-'))
   folder = join(workspace, 'story')
   manifest = join(folder, 'story.md')
   await mkdir(join(folder, 'assets'), { recursive: true })
@@ -78,6 +78,17 @@ test('reports missing assets and malformed GeoJSON', async () => {
   )
 })
 
+test('validates a registered map preview even when it is not embedded in the story', async () => {
+  await writeFile(join(folder, 'assets/preview.svg'), sketch)
+  expect(
+    (await validateStoryFile(manifest, basemaps, 'assets/preview.svg')).images
+  ).toBe(2)
+  await unlink(join(folder, 'assets/preview.svg'))
+  await expect(
+    validateStoryFile(manifest, basemaps, 'assets/preview.svg')
+  ).rejects.toThrow('preview.svg')
+})
+
 test('rejects a basemap that the site does not provide', async () => {
   await writeFile(
     manifest,
@@ -98,6 +109,12 @@ test.skipIf(process.platform === 'win32')(
     await expect(validateStoryFile(manifest, basemaps)).rejects.toThrow(
       'outside the story folder'
     )
+    await unlink(join(folder, 'assets/sketch.svg'))
+    await writeFile(join(folder, 'assets/sketch.svg'), sketch)
+    await symlink(outside, join(folder, 'assets/preview.svg'))
+    await expect(
+      validateStoryFile(manifest, basemaps, 'assets/preview.svg')
+    ).rejects.toThrow('outside the story folder')
   }
 )
 

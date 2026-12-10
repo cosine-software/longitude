@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import type { CSSProperties, MouseEvent } from 'react'
 import { loadCatalog } from './catalog'
 import type { StoryListing } from './catalog'
@@ -6,6 +6,7 @@ import { Arrow, Compass } from './icons'
 import type { SiteConfig } from './site-config'
 
 function RoutePreview({ story }: { story: StoryListing }) {
+  if (!story.preview?.length) return null
   // Unwrap date-line crossings so a global journey reads as a continuous line.
   const points = story.preview.reduce<number[][]>(
     (result, [longitude, latitude]) => {
@@ -127,12 +128,8 @@ export default function StoryLibrary({
               </>
             )}
           </h1>
-          <p className="library-description">{copy.description}</p>
         </div>
-        <div className="library-seal" aria-hidden="true">
-          <Compass />
-          <span>{copy.seal}</span>
-        </div>
+        <p className="library-description">{copy.description}</p>
       </div>
       <div className="collection-heading">
         <h2>The collection</h2>
@@ -167,37 +164,80 @@ export default function StoryLibrary({
             const url = new URL(`stories/${story.src}`, window.location.href)
               .pathname
             return (
-              <a
+              <article
                 className="story-card"
                 key={story.id}
-                href={`?story=${encodeURIComponent(url)}`}
                 style={{ '--journey-color': story.color } as CSSProperties}
-                onClick={event => select(event, url)}
               >
-                <div className="card-art">
-                  <span className="card-number">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="card-category">{story.category}</span>
-                  <RoutePreview story={story} />
-                  <span className="preview-note">
-                    {story.previewLabel || 'SCHEMATIC ROUTE / NOT TO SCALE'}
-                  </span>
-                </div>
-                <div className="card-content">
-                  <p className="card-period">
-                    {story.period}
-                    <span />
-                    {story.region}
+                <a
+                  className="story-card-main"
+                  href={`?story=${encodeURIComponent(url)}`}
+                  onClick={event => select(event, url)}
+                >
+                  <div
+                    className={`card-art${story.previewImage ? ' card-art--map' : ''}`}
+                  >
+                    <span className="card-number">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="card-category">{story.category}</span>
+                    {story.previewImage ? (
+                      <img
+                        className="journey-preview"
+                        src={
+                          new URL(
+                            `stories/${story.previewImage.src}`,
+                            window.location.href
+                          ).pathname
+                        }
+                        alt={story.previewImage.alt}
+                        loading="lazy"
+                        decoding="async"
+                        width={1120}
+                        height={560}
+                      />
+                    ) : (
+                      <RoutePreview story={story} />
+                    )}
+                    <span className="preview-note">
+                      {story.previewLabel ||
+                        (story.previewImage
+                          ? 'MAP PREVIEW'
+                          : 'SCHEMATIC ROUTE / NOT TO SCALE')}
+                    </span>
+                  </div>
+                  <div className="card-content">
+                    <p className="card-period">
+                      {story.period}
+                      <span />
+                      {story.region}
+                    </p>
+                    <h3>{story.title}</h3>
+                    <p className="card-subtitle">{story.subtitle}</p>
+                    <p className="card-description">{story.description}</p>
+                    <span className="card-link">
+                      Follow the journey <Arrow />
+                    </span>
+                  </div>
+                </a>
+                {story.previewImage && (
+                  <p className="preview-credits">
+                    Map:{' '}
+                    {story.previewImage.credits.map((credit, index) => (
+                      <Fragment key={`${credit.url}-${index}`}>
+                        {index > 0 && ' / '}
+                        <a
+                          href={credit.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {credit.label}
+                        </a>
+                      </Fragment>
+                    ))}
                   </p>
-                  <h3>{story.title}</h3>
-                  <p className="card-subtitle">{story.subtitle}</p>
-                  <p className="card-description">{story.description}</p>
-                  <span className="card-link">
-                    Follow the journey <Arrow />
-                  </span>
-                </div>
-              </a>
+                )}
+              </article>
             )
           })}
         </div>

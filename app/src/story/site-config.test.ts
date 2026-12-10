@@ -68,6 +68,7 @@ test('accepts additional provider credits but rejects unsafe or malformed links'
     ...config,
     basemaps: [{ ...config.basemaps[0], attributionLinks }]
   })
+
   const links = [{ label: 'Data credit', url: 'https://example.test/data' }]
   expect(
     parseSiteConfig(withCredits(links)).basemaps[0].attributionLinks
@@ -81,4 +82,49 @@ test('accepts additional provider credits but rejects unsafe or malformed links'
       withCredits([{ label: 'Data credit', url: 'javascript:alert(1)' }])
     )
   ).toThrow('HTTPS')
+})
+
+test('publisher branding is optional and requires safe links and packaged logos', () => {
+  expect(
+    parseSiteConfig({ ...config, publisher: undefined })
+  ).not.toHaveProperty('publisher')
+  const publisher = {
+    name: 'Example Studio',
+    url: 'https://example.test/',
+    logo: 'branding/studio-mark.svg'
+  }
+  expect(parseSiteConfig({ ...config, publisher }).publisher).toEqual(publisher)
+  for (const url of [
+    'javascript:alert(1)',
+    'http://example.test/',
+    'not a URL'
+  ]) {
+    expect(() =>
+      parseSiteConfig({ ...config, publisher: { ...publisher, url } })
+    ).toThrow('HTTPS')
+  }
+  for (const logo of [
+    '../mark.svg',
+    '/mark.svg',
+    'https://example.test/mark.svg',
+    'mark.svg?tracking=1'
+  ]) {
+    expect(() =>
+      parseSiteConfig({ ...config, publisher: { ...publisher, logo } })
+    ).toThrow('local')
+  }
+})
+
+test('accepts OpenMapTiles TileJSON URLs without XYZ placeholders but rejects unknown formats', () => {
+  const withFormat = (format: string) => ({
+    ...config,
+    basemaps: [
+      { ...config.basemaps[0], format, url: 'https://example.test/tiles.json' }
+    ]
+  })
+  expect(parseSiteConfig(withFormat('openmaptiles')).basemaps[0].url).toBe(
+    'https://example.test/tiles.json'
+  )
+  expect(() => parseSiteConfig(withFormat('xyz'))).toThrow('placeholders')
+  expect(() => parseSiteConfig(withFormat('unknown'))).toThrow('format')
 })

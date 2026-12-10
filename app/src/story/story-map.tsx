@@ -4,37 +4,50 @@ import { defaults as controls } from 'ol/control'
 import { defaults as interactions } from 'ol/interaction'
 import GeoJSON from 'ol/format/GeoJSON'
 import Graticule from 'ol/layer/Graticule'
-import TileLayer from 'ol/layer/Tile'
+import type BaseLayer from 'ol/layer/Base'
 import VectorLayer from 'ol/layer/Vector'
 import VectorSource from 'ol/source/Vector'
-import XYZ from 'ol/source/XYZ'
 import { fromLonLat } from 'ol/proj'
 import { boundingExtent, getCenter, getWidth } from 'ol/extent'
 import { Circle, Fill, Stroke, Style, Text } from 'ol/style'
 import type { Chapter, LoadedStory, StoryLayer } from './model'
 import type { SiteConfig } from './site-config'
+import { createBasemap } from './basemap'
 import 'ol/ol.css'
 
-const layerStyle = (layer: StoryLayer) => [
-  new Style({ stroke: new Stroke({ color: `${layer.color}25`, width: 10 }) }),
-  new Style({
-    stroke: new Stroke({
-      color: layer.color,
-      width: 2.5,
-      lineDash: layer.dashed ? [5, 9] : undefined
-    }),
-    fill: new Fill({
-      color: `${layer.color}${Math.round((layer.fillOpacity ?? 0.18) * 255)
-        .toString(16)
-        .padStart(2, '0')}`
-    }),
-    image: new Circle({
-      radius: 4,
-      fill: new Fill({ color: layer.color }),
-      stroke: new Stroke({ color: '#152c34', width: 2 })
+const layerStyle = (layer: StoryLayer) => {
+  const width = layer.strokeWidth ?? 2.5
+  const styles = [
+    new Style({
+      stroke:
+        width > 0
+          ? new Stroke({
+              color: layer.color,
+              width,
+              lineDash: layer.dashed ? [5, 9] : undefined
+            })
+          : undefined,
+      fill: new Fill({
+        color: `${layer.color}${Math.round((layer.fillOpacity ?? 0.18) * 255)
+          .toString(16)
+          .padStart(2, '0')}`
+      }),
+      image: new Circle({
+        radius: 4,
+        declutterMode: 'none',
+        fill: new Fill({ color: layer.color }),
+        stroke: new Stroke({ color: '#152c34', width: 2 })
+      })
     })
-  })
-]
+  ]
+  if (width > 0)
+    styles.unshift(
+      new Style({
+        stroke: new Stroke({ color: `${layer.color}25`, width: width * 4 })
+      })
+    )
+  return styles
+}
 
 const coordinateLabel = (value: number, positive: string, negative: string) =>
   `${Math.abs(value).toFixed(2)}\u00b0 ${value >= 0 ? positive : negative}`
@@ -87,7 +100,7 @@ export default function StoryMap({
   const map = useRef<Map | null>(null)
   const layers = useRef(new globalThis.Map<string, VectorLayer>())
   const marker = useRef<Overlay | null>(null)
-  const bases = useRef(new globalThis.Map<string, TileLayer>())
+  const bases = useRef(new globalThis.Map<string, BaseLayer>())
   const previousChapter = useRef<Chapter | null>(null)
   const [rotation, setRotation] = useState(0)
   const [size, setSize] = useState([1024, 768])
@@ -97,6 +110,7 @@ export default function StoryMap({
   useEffect(() => {
     if (!target.current) return
     const current = chapter
+    const abort = new AbortController()
     previousChapter.current = null
     const tileLayers = basemaps.map(provider => {
       const attribution = document.createElement('span')
@@ -112,25 +126,18 @@ export default function StoryMap({
         link.rel = 'noopener noreferrer'
         attribution.append(link)
       }
-      const layer = new TileLayer({
-        className: `story-basemap story-basemap--${provider.appearance}`,
-        visible:
-          provider.id ===
-          (basemaps.find(base => base.id === current.basemap) || basemaps[0])
-            .id,
-        source: new XYZ({
-          url: provider.url,
-          maxZoom: provider.maxZoom,
-          attributions: attribution.outerHTML,
-          crossOrigin: 'anonymous'
-        })
-      })
+      const layer = createBasemap(provider, attribution.outerHTML, abort.signal)
+      layer.setVisible(
+        provider.id ===
+          (basemaps.find(base => base.id === current.basemap) || basemaps[0]).id
+      )
       bases.current.set(provider.id, layer)
       return layer
     })
     const vectors = loaded.story.layers.map(layer => {
       const styles = layerStyle(layer)
       const vector = new VectorLayer({
+        declutter: true,
         source: new VectorSource({
           features: new GeoJSON().readFeatures(loaded.layers[layer.id], {
             dataProjection: 'EPSG:4326',
@@ -211,6 +218,7 @@ export default function StoryMap({
     const observer = new ResizeObserver(() => instance.updateSize())
     observer.observe(target.current)
     return () => {
+      abort.abort()
       observer.disconnect()
       instance.getView().un('change:rotation', onRotation)
       instance.un('change:size', onSize)

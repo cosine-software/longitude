@@ -10,9 +10,14 @@ export interface StoryListing {
   category: string
   src: string
   color: string
-  preview: Coordinate[]
+  preview?: Coordinate[]
   previewDashed?: boolean
   previewLabel?: string
+  previewImage?: {
+    src: string
+    alt: string
+    credits: { label: string; url: string }[]
+  }
 }
 
 export function parseCatalog(value: unknown): StoryListing[] {
@@ -47,17 +52,52 @@ export function parseCatalog(value: unknown): StoryListing[] {
         'Story listings need a story-folder/story.md (or legacy story.json) path and a hex color.'
       )
     }
-    if (
-      !Array.isArray(item.preview) ||
-      item.preview.length < 2 ||
-      !item.preview.every(
-        point =>
-          Array.isArray(point) &&
-          point.length === 2 &&
-          point.every(x => typeof x === 'number' && Number.isFinite(x)) &&
-          Math.abs(point[0]) <= 180 &&
-          Math.abs(point[1]) <= 85
+    if (item.previewImage !== undefined) {
+      const image = item.previewImage as Record<string, unknown> | null
+      const folder = (item.src as string).split('/')[0]
+      if (
+        !image ||
+        typeof image !== 'object' ||
+        typeof image.src !== 'string' ||
+        !image.src.startsWith(`${folder}/`) ||
+        /[:\\%?#]/.test(image.src) ||
+        image.src
+          .split('/')
+          .some(part => !part || part === '.' || part === '..') ||
+        !/\.(png|jpe?g|webp|avif|svg)$/i.test(image.src) ||
+        typeof image.alt !== 'string' ||
+        !image.alt.trim()
       )
+        throw new Error(
+          'previewImage needs a local image in its story folder and meaningful alt text.'
+        )
+      if (
+        !Array.isArray(image.credits) ||
+        !image.credits.length ||
+        !image.credits.every(
+          credit =>
+            credit &&
+            typeof credit.label === 'string' &&
+            credit.label.trim() &&
+            typeof credit.url === 'string' &&
+            new URL(credit.url).protocol === 'https:'
+        )
+      )
+        throw new Error('Preview image credits need labels and HTTPS URLs.')
+    }
+    if (
+      (item.preview === undefined && item.previewImage === undefined) ||
+      (item.preview !== undefined &&
+        (!Array.isArray(item.preview) ||
+          item.preview.length < 2 ||
+          !item.preview.every(
+            point =>
+              Array.isArray(point) &&
+              point.length === 2 &&
+              point.every(x => typeof x === 'number' && Number.isFinite(x)) &&
+              Math.abs(point[0]) <= 180 &&
+              Math.abs(point[1]) <= 85
+          )))
     ) {
       throw new Error('Story previews need valid longitude/latitude pairs.')
     }

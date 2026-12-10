@@ -1,1 +1,11 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"Pacific crossing and rail return; schematic, not exact track"},"geometry":{"type":"MultiLineString","coordinates":[[[139.64,35.45],[155,36],[175,37],[180,37]],[[-180,37],[-160,37],[-140,37],[-122.42,37.77],[-117.2,34.1],[-106.65,35.08],[-101,38],[-94.58,39.1],[-87.63,41.88],[-79.99,40.44],[-74.04,40.72]]]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [{
+    "type": "Feature",
+    "properties": { "name": "Pacific passage; schematic, split at the date line, harbour approaches omitted" },
+    "geometry": { "type": "MultiLineString", "coordinates": [
+      [[139.8,34.6],[141,34.5],[155,36],[175,37],[180,37]],
+      [[-180,37],[-160,37],[-140,37],[-125,37.5],[-123.1,37.6],[-122.7,37.7]]
+    ]}
+  }]
+}

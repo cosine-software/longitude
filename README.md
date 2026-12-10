@@ -1,4 +1,4 @@
-# Geonar - Geospatial Narrative
+# Longitude
 
 Stories told through places. A static, scroll-driven viewer for agent-authored
 Markdown stories with YAML front matter and accompanying GeoJSON/images.
@@ -17,7 +17,7 @@ npm start
 
 Open http://localhost:3000. No authentication or backend is needed.
 Choose from eight sourced stories: five historical journeys, the Soho cholera
-investigation, Australia's Black Summer, and the global temperature record.
+investigation, Australia's Black Summer, and Kilauea's 2018 eruption.
 Scroll through chapters or use **Play** to let each story guide its map.
 The collection is configured in `app/public/stories/catalog.json`.
 

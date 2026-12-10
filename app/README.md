@@ -1,7 +1,7 @@
-# Geonar
+# Longitude
 
 A file-based, scroll-driven geospatial story viewer. An agent or a person authors
-the files; Geonar handles the presentation. No editor, accounts, API, database or
+the files; Longitude handles the presentation. No editor, accounts, API, database or
 environment variables are required. The application runs entirely in the browser.
 
 ## Run
@@ -17,9 +17,9 @@ npm start
 Open http://localhost:3000 to choose a journey from the story library:
 Shackleton's Endurance expedition, Nellie Bly's world tour, Ibn Battuta's first
 pilgrimage, Darwin's Beagle voyage, the Atlantic telegraph cables, the 1854 Soho
-cholera investigation, Australia's Black Summer, or NASA's global temperature record.
+cholera investigation, Australia's Black Summer, or Kilauea's 2018 eruption.
 Scroll the narrative to move the map, or use chapter buttons and arrow keys.
-The bundled stories have 9-18 chapters. **Play** advances automatically every
+The bundled stories have 12-18 chapters. **Play** advances automatically every
 20 seconds by default; change **Step time** or pause whenever you like.
 Playback stops at the last chapter, on manual navigation or exploration, and
 when the tab is hidden. Scroll or touch the narrative to return to manual reading.
@@ -66,7 +66,7 @@ public/
 1. Fork the repository and edit `public/site.json` to set your name, browser
    title, tagline, description, library copy and reader captions.
 2. Keep the existing theme keys; their values are six-digit hex colors.
-   `library.heading` and `library.seal` support `\n` line breaks.
+   `library.heading` supports `\n` line breaks.
    `library.emphasis` highlights a phrase in the heading; set it to `""` to
    disable highlighting. `brandSuffix` may also be empty.
 3. Add your story folders and update the catalog. Entries are rendered in array
@@ -81,24 +81,38 @@ inside `dist/` or rebuild from `public/`.
 Generic navigation buttons and validation messages remain part of the viewer.
 Tests do not depend on retaining any demo story, historical theme or branding.
 
+Optional `publisher` adds a subtle linked product-suite signature beneath the
+app name. Set its `name`, HTTPS `url` and local `logo` path (SVG, PNG or WebP);
+omit the object for an independent deployment. The bundled configuration links
+to Cosine Software and packages its wave mark locally, with no external image requests.
+
 `reader.playbackSeconds` sets the default step time (5-300 seconds).
 `basemaps` defines the providers chapters can select.
-Each provider has a unique `id`, `name`, HTTPS XYZ `url` containing `{z}`, `{x}`
-and `{y}`, integer `maxZoom` (1-20), `appearance` (`dark` or `natural`),
+Each provider has a unique `id`, `name`, HTTPS `url`,
+integer `maxZoom` (1-20), `appearance` (`dark` or `natural`),
 plain-text `attribution` and HTTPS `attributionUrl`. Optional `attributionLinks`
 adds further visible credits as an array of `{ "label": "...", "url": "https://..." }`
 objects. These labels are plain text, not HTML.
 The first provider is the default when a chapter does not specify one.
+The default `format: "xyz"` uses raster tile URLs containing `{z}`, `{x}` and
+`{y}`. Optional `format: "openmaptiles"` instead takes a TileJSON URL and renders
+only subdued roads and water, without building detail, POIs or background labels.
+The monochrome `quiet` provider uses OpenFreeMap/OpenMapTiles data for this uncluttered view;
+it needs no account or API key. Native tile zoom is read from TileJSON, so closer
+views preserve their framing without introducing extra background detail.
 Keep attribution visible and review providers' usage policies before publishing
 a busy or commercial fork; do not put secret keys in public configuration.
 The bundled Blue Marble/relief composite comes from NASA GIBS and GEBCO, has
 regional rather than street-level detail (zoom 8), and is not historical imagery.
 The two street styles share OpenStreetMap tiles, with different presentation.
-The Beagle story uses EOxCloudless satellite imagery containing modified
-Copernicus Sentinel data from 2024, not historical observations. This service is
+Most journey stories use EOxCloudless imagery containing modified Copernicus
+Sentinel data from 2024, not historical observations. The wildfire story uses
+monochrome maps under orange fire extents and satellite backgrounds for other evidence.
+EOxCloudless is
 [free for non-commercial use under CC BY-NC-SA 4.0](https://cloudless.eox.at/license-non-commercial).
 Keep its credits visible; obtain an EOX commercial licence or change provider
-before commercial use.
+before commercial use. Bundled satellite map-preview images share these restrictions;
+replace them too when changing to a commercial-compatible provider.
 
 ## Add a story to the library
 
@@ -116,6 +130,16 @@ Put its folder under `public/stories/`, then add an entry to
   "category": "On foot",
   "src": "highlands/story.md",
   "color": "#b9d1c2",
+  "previewImage": {
+    "src": "highlands/assets/preview.jpg",
+    "alt": "A map showing the route through the Scottish Highlands.",
+    "credits": [
+      {
+        "label": "Map provider and licence",
+        "url": "https://example.org/credits"
+      }
+    ]
+  },
   "preview": [
     [-5.1, 56.8],
     [-4.7, 57.1],
@@ -124,10 +148,15 @@ Put its folder under `public/stories/`, then add an entry to
 }
 ```
 
-The fields shown are required. IDs must be unique; `src` is a folder name followed by
-`/story.md`, relative to `public/stories/`. `color` is a six-digit hex color.
-`preview` has at least two longitude/latitude pairs for the schematic card art,
-not the actual map geometry. Tests validate every listed package and its GeoJSON.
+Text fields are required; supply `previewImage` for a new story. IDs must be unique;
+`src` is a folder name followed by `/story.md`, relative to `public/stories/`.
+`color` is a six-digit hex color.
+The packaged 2:1 static map image has alt text and visible linked credits. It stays
+inside its story folder and needs no live maps or tile requests on the index.
+Regenerate it when routes, footprints or basemaps change. The validator checks
+registered preview files as well as each story's GeoJSON and narrative images.
+Legacy `preview` coordinates remain a schematic fallback when no image is supplied;
+they require at least two longitude/latitude pairs, not actual route geometry.
 Optional `previewDashed: true` gives a card a dashed route, regardless of its ID.
 Optional `previewLabel` replaces the schematic-route caption, for example to label
 an illustrative study area rather than a route.
@@ -166,6 +195,8 @@ eyebrow: The beginning
 date: Day one
 center: [-5.1, 56.8]
 zoom: 9
+fit: [[-5.25, 56.7], [-5, 56.9]]
+basemap: satellite
 layers: [route]
 location:
   name: Fort William
@@ -183,10 +214,10 @@ The first paragraph, with **emphasis** and [a source](https://example.org/histor
 
 ```map
 id: arrival
-center: [-4.7, 57.1]
+center: [-4.9, 57]
 zoom: 8
-rotation: 15
-basemap: imagery
+fit: [[-5.1, 56.8], [-4.7, 57.1]]
+basemap: satellite
 layers: [route]
 ```
 
@@ -202,6 +233,8 @@ Requirements:
   `color` is an optional six-digit hex color; `dashed: true` gives routes a dashed line.
   Points, lines, polygons and multi-geometries are supported.
   Optional `fillOpacity` (0-1, default 0.18) controls shaded polygons.
+  Optional `strokeWidth` (0-10 pixels, default 2.5) controls outlines and their glow;
+  use `0` for fill-only measured footprints, especially at national scale.
 - Every level-two heading (`##`) starts a chapter. Use `###` or deeper headings
   for subsections. Chapter order is reading order.
 - Each chapter needs narrative text and exactly one fenced `map` block containing
@@ -216,9 +249,12 @@ Requirements:
 - Put `center`, `zoom` and optional `rotation` directly in the `map` block.
   `rotation` is a bearing in degrees between -360 and 360;
   omitted bearings reset to north-up. Cameras are animated between chapters.
+- Optional `fit` lists at least two coordinates to frame responsively; `zoom`
+  then acts as a maximum. Include the whole meaningful leg and its route bends.
+  Keep the basemap and orientation steady unless a change explains evidence.
 - Optional chapter `basemap` selects a provider ID from `site.json`. It resets
   for each chapter, as do the camera and visible layers. Manual map changes
-  pause playback; **Return to chapter view** restores the authored view.
+  pause playback; the next chapter restores its authored view.
   Cameras and manual zoom are limited by the selected provider's `maxZoom`.
 - Optional `mapNote` displays a short, persistent evidence or context label on
   the map, including on mobile. Use it to distinguish real observations from
@@ -248,7 +284,7 @@ Requirements:
   Split GeoJSON lines at +/-180 when crossing the date line, rather than drawing
   a line across the entire map.
 
-Agent brief: _Create a Geonar version-1 story folder following this contract.
+Agent brief: _Create a Longitude version-1 story folder following this contract.
 Write concise, engaging chapters; verify geography and chronology; provide
 complete visible-layer lists and purposeful camera positions for every chapter.
 Include valid GeoJSON and all referenced media. Credit sources and clearly
@@ -259,9 +295,11 @@ the adjacent `story.md` when the JSON file returns 404, retaining chapter hashes
 New stories should use Markdown; there is no need to maintain both formats.
 
 The bundled historical stories use illustrative routes, not precise archival tracking.
-The disease and wildfire examples deliberately use labelled focus areas rather
-than invented infection counts or fire perimeters. Black Summer also includes
-a credited, dated NASA/USGS Landsat observation. The climate example displays
+The disease example uses a labelled study area rather than invented infection counts.
+Black Summer uses credited, generalised Australian Government NIAFED extents for the
+2019-2020 season, not daily active-fire fronts, alongside dated NASA/USGS observations.
+Its national overview omits small components and is not suitable for area measurement.
+The climate example displays
 selected NASA GISTEMP annual global anomalies, not a local anomaly raster.
 
 ## Checks and deployment

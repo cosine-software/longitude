@@ -1,0 +1,12 @@
+{
+  "type": "FeatureCollection",
+  "features": [{
+    "type": "Feature",
+    "properties": { "name": "Selected European rail and Channel connections; schematic, not exact tracks" },
+    "geometry": { "type": "LineString", "coordinates": [
+      [-1.4,50.9], [-0.12,51.51], [1.32,51.12], [1.85,50.95],
+      [2.3,49.9], [2.35,48.86], [4.85,45.76], [7.7,45.1],
+      [9.19,45.46], [11.34,44.49], [13.52,43.62], [16.87,41.13], [17.95,40.63]
+    ]}
+  }]
+}

@@ -51,7 +51,6 @@ const site: SiteConfig = {
     heading: 'History, one\njourney at a time.',
     emphasis: 'journey',
     description: 'Choose a trail.',
-    seal: 'Real places.\nRemarkable stories.',
     footerTitle: 'A walking collection.',
     footerDescription: 'Maps and stories.',
     footerNote: 'Keep exploring.'
@@ -346,6 +345,28 @@ test('returning to the library cancels an outstanding story selection', async ()
   expect(window.location.search).toBe('')
 })
 
+test('publisher branding links to the product suite and its logo works under a repository subpath', async () => {
+  window.history.replaceState(null, '', '/atlas/')
+  vi.mocked(loadSiteConfig).mockResolvedValue({
+    ...site,
+    publisher: {
+      name: 'Example Studio',
+      url: 'https://example.test/',
+      logo: 'branding/studio-mark.svg'
+    }
+  })
+  render(<StoryApp />)
+  const publisher = await screen.findByRole('link', { name: /Example Studio/ })
+  expect(publisher.getAttribute('href')).toBe('https://example.test/')
+  expect(publisher.querySelector('img')?.src).toBe(
+    `${window.location.origin}/atlas/branding/studio-mark.svg`
+  )
+  expect(document.querySelector('.library-seal')).toBeNull()
+  fireEvent.click(await screen.findByRole('link', { name: /The trail/ }))
+  await screen.findByTestId('map')
+  expect(screen.getByRole('link', { name: /Example Studio/ })).toBe(publisher)
+})
+
 test('a fork supplies its branding, landing copy, theme and reader copy through site data', async () => {
   window.history.replaceState(null, '', '/my-atlas/')
   const custom = structuredClone(site)
@@ -363,6 +384,7 @@ test('a fork supplies its branding, landing copy, theme and reader copy through 
     screen.getByRole('link', { name: 'Family atlas story library' }).textContent
   ).toBe('Family atlas')
   expect(screen.getByText('Choose a trail.')).toBeTruthy()
+  expect(document.querySelector('.publisher-link')).toBeNull()
   expect(document.title).toBe('Our places')
   expect(document.documentElement.style.getPropertyValue('--accent')).toBe(
     '#123456'
@@ -383,6 +405,42 @@ test('an empty collection is ready for new stories, not stuck loading', async ()
   render(<StoryApp />)
   expect(await screen.findByText(/No stories yet/)).toBeTruthy()
   expect(screen.queryByText('Opening the atlas...')).toBeNull()
+})
+
+test('static map previews resolve under a repository subpath and their credits do not open the story', async () => {
+  window.history.replaceState(null, '', '/atlas/')
+  vi.mocked(loadCatalog).mockResolvedValue([
+    {
+      id: 'walk',
+      title: 'The trail.',
+      subtitle: 'A walk in the hills',
+      description: 'Follow this trail.',
+      period: '1900',
+      region: 'Hills',
+      category: 'Walking',
+      src: 'walk/story.md',
+      color: '#e7b66c',
+      previewImage: {
+        src: 'walk/assets/preview.jpg',
+        alt: 'A map of the trail through the hills',
+        credits: [{ label: 'Map data', url: 'https://example.test/credits' }]
+      }
+    }
+  ])
+  render(<StoryApp />)
+  const image = await screen.findByRole('img', {
+    name: 'A map of the trail through the hills'
+  })
+  expect(image.getAttribute('src')).toBe(
+    '/atlas/stories/walk/assets/preview.jpg'
+  )
+  const credit = screen.getByRole('link', { name: 'Map data' })
+  credit.addEventListener('click', event => event.preventDefault())
+  fireEvent.click(credit)
+  expect(loadStoryFromUrl).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('link', { name: /The trail/ }))
+  await screen.findByTestId('map')
+  expect(loadStoryFromUrl).toHaveBeenCalledWith('/atlas/stories/walk/story.md')
 })
 
 test('a missing site configuration is explained and can be retried', async () => {

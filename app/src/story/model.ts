@@ -9,6 +9,7 @@ export interface StoryLayer {
   color: string
   dashed: boolean
   fillOpacity?: number
+  strokeWidth?: number
 }
 
 export interface Chapter {

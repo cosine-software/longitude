@@ -73,6 +73,14 @@ export function parseStory(value: unknown): Story {
       )
     }
     const fillOpacity = layer.fillOpacity ?? 0.18
+    const strokeWidth = layer.strokeWidth ?? 2.5
+    if (
+      typeof strokeWidth !== 'number' ||
+      !Number.isFinite(strokeWidth) ||
+      strokeWidth < 0 ||
+      strokeWidth > 10
+    )
+      throw new Error('Layer strokeWidth must be between 0 and 10.')
     if (
       typeof fillOpacity !== 'number' ||
       !Number.isFinite(fillOpacity) ||
@@ -87,6 +95,7 @@ export function parseStory(value: unknown): Story {
       src: assetPath(layer.src),
       color,
       fillOpacity,
+      strokeWidth,
       dashed: layer.dashed === true
     }
   })

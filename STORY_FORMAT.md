@@ -1,4 +1,4 @@
-# Geonar story format, version 1
+# Longitude story format, version 1
 
 A story is a static, self-contained folder containing `story.md` and optional
 GeoJSON and images. The reader parses Markdown and YAML in the browser; it does
@@ -38,8 +38,8 @@ eyebrow: Learning to observe
 date: January 1832
 center: [-23.51, 14.92]
 zoom: 7
-rotation: 18
-basemap: imagery
+fit: [[-23.8, 14.7], [-23.3, 15.4]]
+basemap: satellite
 layers: [route]
 location:
   name: Santiago, Cape Verde
@@ -57,8 +57,10 @@ Look **closely**, then _ask questions_. Link to [supporting evidence](https://ex
 
 ```map
 id: return
-center: [-5.07, 50.15]
+center: [-15, 33]
 zoom: 6
+fit: [[-23.51, 14.92], [-5.07, 50.15]]
+basemap: satellite
 layers: [route]
 ```
 
@@ -110,14 +112,15 @@ museums, archives and authoritative datasets; write original prose.
 
 Layer IDs must be unique. Each layer has:
 
-| Field         | Contract                                                                         |
-| ------------- | -------------------------------------------------------------------------------- |
-| `id`          | Required non-empty identifier used by chapter `layers` lists.                    |
-| `name`        | Required non-empty legend label.                                                 |
-| `src`         | Required relative path to valid GeoJSON in this story folder.                    |
-| `color`       | Optional six-digit hex color; defaults to `"#e7b66c"`. Quote hex colors in YAML. |
-| `dashed`      | Optional boolean; `true` draws a dashed route.                                   |
-| `fillOpacity` | Optional number from `0` to `1`; defaults to `0.18`.                             |
+| Field         | Contract                                                                                                                                       |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`          | Required non-empty identifier used by chapter `layers` lists.                                                                                  |
+| `name`        | Required non-empty legend label.                                                                                                               |
+| `src`         | Required relative path to valid GeoJSON in this story folder.                                                                                  |
+| `color`       | Optional six-digit hex color; defaults to `"#e7b66c"`. Quote hex colors in YAML.                                                               |
+| `dashed`      | Optional boolean; `true` draws a dashed route.                                                                                                 |
+| `fillOpacity` | Optional number from `0` to `1`; defaults to `0.18`.                                                                                           |
+| `strokeWidth` | Optional outline width in pixels from `0` to `10`; defaults to `2.5`. Use `0` for fill-only footprints without an exaggerated outline or glow. |
 
 Use WGS84 GeoJSON longitude/latitude coordinates. Points, lines, polygons and
 multi-geometries are supported. Split date-line-crossing routes at +/-180 into
@@ -167,6 +170,13 @@ viewport refits and reduced-motion readers go directly to the authored view.
 The bundled `satellite` provider is a 2024 Sentinel-2 composite, not an image
 captured on the chapter's historical date.
 
+Keep the provider and north-up orientation consistent unless a change explains
+something specific. A neighbourhood investigation benefits from stable framing
+while evidence layers change; a global time series should normally keep its
+camera and background fixed. Reserve close-ups for details that genuinely need
+them, rather than making every arrival a tightly cropped city view. Authoring
+quality and verification guidance lives in [AGENTS.md](AGENTS.md).
+
 Statistics must identify units, baseline and source, for example:
 
 ```yaml
@@ -208,6 +218,16 @@ order; an empty catalog is valid.
   "category": "Exploration",
   "src": "my-story/story.md",
   "color": "#a8c6d6",
+  "previewImage": {
+    "src": "my-story/assets/preview.jpg",
+    "alt": "A map showing the Atlantic route between Cape Verde and Britain.",
+    "credits": [
+      {
+        "label": "Map provider and licence",
+        "url": "https://example.org/credits"
+      }
+    ]
+  },
   "preview": [
     [-23.51, 14.92],
     [-5.07, 50.15]
@@ -215,12 +235,25 @@ order; an empty catalog is valid.
 }
 ```
 
-All shown fields are required. Listing IDs must be unique; `src` must be a
+All text fields are required. Supply `previewImage` for new listings; legacy
+listings may instead supply `preview`. Listing IDs must be unique; `src` must be a
 folder name containing only letters, numbers, underscores or hyphens followed
 by `/story.md`. Colors must be six-digit hex strings. Preview coordinates need
 at least two finite longitude/latitude pairs within +/-180 and +/-85.
 
-`preview` is schematic card art, not map geometry. Optional `previewDashed: true`
+`previewImage` is a static, packaged map image, not an interactive map. Its `src`
+is relative to `public/stories/` and must remain inside this listing's story folder.
+PNG, JPEG, WebP, AVIF and SVG are supported. Include non-empty `alt` text and at
+least one `{ "label": "...", "url": "https://..." }` entry in `credits`; these
+attributions are visible links below the card. Preserve the map provider's required
+credits in the image too. The full catalog validator checks the preview file.
+Use a 2:1 image, frame the whole relevant route or study area, and update it when
+the story's geography changes. Keep illustrative geometry and cumulative extents
+honestly labelled with `previewLabel`. Static previews need no tile requests on
+the index page and work on GitHub Pages.
+
+Legacy `preview` is schematic card art, not map geometry. It remains a fallback
+when no image is supplied. Optional `previewDashed: true`
 makes its route dashed. Optional non-empty `previewLabel` replaces the default
 schematic-route disclaimer; use it for study areas or global-reference previews.
 

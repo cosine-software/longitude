@@ -1,5 +1,4 @@
 {"type":"FeatureCollection","features":[
-{"type":"Feature","properties":{"name":"Valentia Island"},"geometry":{"type":"Point","coordinates":[-10.3,51.93]}},
-{"type":"Feature","properties":{"name":"Trinity Bay / 1858"},"geometry":{"type":"Point","coordinates":[-53.8,47.8]}},
-{"type":"Feature","properties":{"name":"Heart's Content / 1866"},"geometry":{"type":"Point","coordinates":[-53.37,47.87]}}
+{"type":"Feature","properties":{"name":"Valentia Island"},"geometry":{"type":"Point","coordinates":[-10.35,51.91]}},
+{"type":"Feature","properties":{"name":"Trinity Bay"},"geometry":{"type":"Point","coordinates":[-53.5,48.1]}}
 ]}

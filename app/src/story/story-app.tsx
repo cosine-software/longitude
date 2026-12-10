@@ -312,28 +312,36 @@ function ConfiguredStoryApp({ site }: { site: SiteConfig }) {
   return (
     <div className="story-app">
       <header className="app-header">
-        <a
-          className="brand"
-          href="./"
-          aria-label={`${site.name} story library`}
-          onClick={event => {
-            if (
-              !event.metaKey &&
-              !event.ctrlKey &&
-              !event.shiftKey &&
-              !event.altKey
-            ) {
-              event.preventDefault()
-              openLibrary()
-            }
-          }}
-        >
-          <Compass />
-          <span>
-            {site.name}
-            <span className="brand-dot">{site.brandSuffix}</span>
-          </span>
-        </a>
+        <div className="header-identity">
+          <a
+            className="brand"
+            href="./"
+            aria-label={`${site.name} story library`}
+            onClick={event => {
+              if (
+                !event.metaKey &&
+                !event.ctrlKey &&
+                !event.shiftKey &&
+                !event.altKey
+              ) {
+                event.preventDefault()
+                openLibrary()
+              }
+            }}
+          >
+            <span>
+              {site.name}
+              <span className="brand-dot">{site.brandSuffix}</span>
+            </span>
+          </a>
+          {site.publisher && (
+            <a className="publisher-link" href={site.publisher.url}>
+              <span className="publisher-prefix">by</span>
+              <img src={site.publisher.logo} alt="" width={18} height={18} />
+              <span>{site.publisher.name}</span>
+            </a>
+          )}
+        </div>
         <span className="header-caption">{site.tagline}</span>
         <div className="header-actions">
           {!showLibrary && (

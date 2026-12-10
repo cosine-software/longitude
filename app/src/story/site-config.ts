@@ -32,6 +32,21 @@ export function parseSiteConfig(value: unknown) {
     ['brandSuffix']
   )
   const input = value as Record<string, unknown>
+  const publisher =
+    input.publisher === undefined
+      ? undefined
+      : textFields(input.publisher, ['name', 'url', 'logo'], 'site.publisher')
+  if (publisher) {
+    try {
+      if (new URL(publisher.url).protocol !== 'https:') throw new Error()
+    } catch {
+      throw new Error('site.publisher.url must be a valid HTTPS URL.')
+    }
+    if (!/^(?:[\w-]+\/)*[\w-]+\.(svg|png|webp)$/i.test(publisher.logo))
+      throw new Error(
+        'site.publisher.logo must be a local SVG, PNG or WebP path.'
+      )
+  }
   const theme = textFields(
     input.theme,
     ['paper', 'ink', 'muted', 'line', 'accent'],
@@ -47,7 +62,6 @@ export function parseSiteConfig(value: unknown) {
       'heading',
       'emphasis',
       'description',
-      'seal',
       'footerTitle',
       'footerDescription',
       'footerNote'
@@ -86,6 +100,9 @@ export function parseSiteConfig(value: unknown) {
     )
     const map = value as Record<string, unknown>
     const maxZoom = map.maxZoom
+    const format = map.format ?? 'xyz'
+    if (format !== 'xyz' && format !== 'openmaptiles')
+      throw new Error('Basemap format must be xyz or openmaptiles.')
     if (
       !/^[\w-]+$/.test(fields.id) ||
       !['dark', 'natural'].includes(fields.appearance) ||
@@ -112,11 +129,15 @@ export function parseSiteConfig(value: unknown) {
       if (new URL(url).protocol !== 'https:')
         throw new Error('Basemap URLs must use HTTPS.')
     }
-    if (!['{z}', '{x}', '{y}'].every(token => fields.url.includes(token))) {
+    if (
+      format === 'xyz' &&
+      !['{z}', '{x}', '{y}'].every(token => fields.url.includes(token))
+    ) {
       throw new Error('Basemap tile URLs need {z}, {x} and {y} placeholders.')
     }
     return {
       ...fields,
+      ...(format === 'openmaptiles' ? { format } : {}),
       maxZoom,
       ...(attributionLinks.length ? { attributionLinks } : {})
     }
@@ -125,6 +146,7 @@ export function parseSiteConfig(value: unknown) {
     throw new Error('Basemap IDs must be unique.')
   return {
     ...branding,
+    ...(publisher ? { publisher } : {}),
     theme,
     library,
     reader: { ...reader, playbackSeconds },

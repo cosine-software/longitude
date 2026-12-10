@@ -1,0 +1,6 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"name":"1858","site":"Knightstown"},"geometry":{"type":"Point","coordinates":[-10.29,51.925]}},
+{"type":"Feature","properties":{"name":"1866","site":"Foilhommerum","years":"1865-1866"},"geometry":{"type":"Point","coordinates":[-10.385,51.886]}},
+{"type":"Feature","properties":{"name":"1858","site":"Bay Bulls Arm"},"geometry":{"type":"Point","coordinates":[-53.91,47.86]}},
+{"type":"Feature","properties":{"name":"1866","site":"Heart's Content"},"geometry":{"type":"Point","coordinates":[-53.37,47.87]}}
+]}

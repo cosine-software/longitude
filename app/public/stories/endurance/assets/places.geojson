@@ -1,25 +1,6 @@
-{
-  "type": "FeatureCollection",
-  "features": [
-    {
-      "type": "Feature",
-      "properties": { "name": "South Georgia" },
-      "geometry": { "type": "Point", "coordinates": [-36.508, -54.281] }
-    },
-    {
-      "type": "Feature",
-      "properties": { "name": "Trapped in the ice" },
-      "geometry": { "type": "Point", "coordinates": [-31.5, -76.57] }
-    },
-    {
-      "type": "Feature",
-      "properties": { "name": "Endurance lost" },
-      "geometry": { "type": "Point", "coordinates": [-51.5, -68.65] }
-    },
-    {
-      "type": "Feature",
-      "properties": { "name": "Elephant Island" },
-      "geometry": { "type": "Point", "coordinates": [-54.85, -61.1] }
-    }
-  ]
-}
+{"type":"FeatureCollection","features":[
+  {"type":"Feature","properties":{"name":"South Georgia"},"geometry":{"type":"Point","coordinates":[-36.508,-54.281]}},
+  {"type":"Feature","properties":{"name":"Icebound / January 1915"},"geometry":{"type":"Point","coordinates":[-31.5,-76.567]}},
+  {"type":"Feature","properties":{"name":"Endurance lost / 1915"},"geometry":{"type":"Point","coordinates":[-52.4,-68.65]}},
+  {"type":"Feature","properties":{"name":"Elephant Island"},"geometry":{"type":"Point","coordinates":[-54.85,-61.1]}}
+]}

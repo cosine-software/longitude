@@ -2,6 +2,8 @@ import { act, cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { fromLonLat } from 'ol/proj'
 import { containsCoordinate } from 'ol/extent'
+import type VectorLayer from 'ol/layer/Vector'
+import type { Style } from 'ol/style'
 import type { Chapter, LoadedStory } from './model'
 import type { SiteConfig } from './site-config'
 import StoryMap from './story-map'
@@ -102,6 +104,63 @@ afterEach(() => {
   maps.length = 0
   vi.useRealTimers()
   vi.unstubAllGlobals()
+})
+
+test('filled footprint layers can omit outlines and glows that exaggerate their extent', () => {
+  const footprint: LoadedStory = {
+    ...loaded,
+    story: {
+      ...loaded.story,
+      layers: [
+        {
+          id: 'burns',
+          name: 'Fire extent',
+          src: 'burns.geojson',
+          color: '#e59370',
+          dashed: false,
+          fillOpacity: 0.65,
+          strokeWidth: 0
+        }
+      ]
+    },
+    layers: {
+      burns: {
+        type: 'FeatureCollection',
+        features: [
+          {
+            type: 'Feature',
+            properties: {},
+            geometry: {
+              type: 'Polygon',
+              coordinates: [
+                [
+                  [0, 0],
+                  [1, 0],
+                  [1, 1],
+                  [0, 0]
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+  render(
+    <StoryMap
+      loaded={footprint}
+      basemaps={basemaps}
+      chapter={{ ...chapters[0], layers: ['burns'] }}
+      eyebrow="Fire extent"
+      onInteract={vi.fn()}
+    />
+  )
+  const vector = maps[0].getLayers().getArray().at(-1) as VectorLayer
+  const feature = vector.getSource()!.getFeatures()[0]
+  const styles = vector.getStyleFunction()!(feature, 1) as Style[]
+  expect(styles).toHaveLength(1)
+  expect(styles[0].getStroke()).toBeNull()
+  expect(styles[0].getFill()).not.toBeNull()
 })
 
 test('animated chapter cameras reach their destinations when basemaps change', () => {

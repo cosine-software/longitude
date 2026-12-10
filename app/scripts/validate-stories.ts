@@ -12,7 +12,8 @@ const publicRoot = new URL('../public/', import.meta.url)
 
 export async function validateStoryFile(
   filename: string,
-  basemapIds: ReadonlySet<string>
+  basemapIds: ReadonlySet<string>,
+  previewImage?: string
 ) {
   const manifest = await realpath(filename)
   const folder = dirname(manifest)
@@ -45,6 +46,7 @@ export async function validateStoryFile(
     }
   }
   const images = new Set<string>()
+  if (previewImage) images.add(await asset(previewImage))
   for (const chapter of story.chapters) {
     if (chapter.basemap && !basemapIds.has(chapter.basemap))
       throw new Error(
@@ -77,17 +79,23 @@ async function main(args: string[]) {
   )
   const basemaps = new Set(site.basemaps.map(base => base.id))
   const files = args.length
-    ? [...new Set(args.map(filename => resolve(filename)))]
+    ? [...new Set(args.map(filename => resolve(filename)))].map(filename => ({
+        filename,
+        previewImage: undefined
+      }))
     : parseCatalog(
         JSON.parse(
           await readFile(new URL('stories/catalog.json', publicRoot), 'utf8')
         )
-      ).map(entry => fileURLToPath(new URL(`stories/${entry.src}`, publicRoot)))
+      ).map(entry => ({
+        filename: fileURLToPath(new URL(`stories/${entry.src}`, publicRoot)),
+        previewImage: entry.previewImage?.src.slice(entry.src.indexOf('/') + 1)
+      }))
   let failures = 0
-  for (const filename of files) {
+  for (const { filename, previewImage } of files) {
     const label = relative(process.cwd(), filename)
     try {
-      const result = await validateStoryFile(filename, basemaps)
+      const result = await validateStoryFile(filename, basemaps, previewImage)
       console.log(
         `PASS ${label}: ${result.chapters} chapters, ${result.layers} layers, ${result.images} images`
       )
