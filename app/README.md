@@ -114,6 +114,19 @@ Keep its credits visible; obtain an EOX commercial licence or change provider
 before commercial use. Bundled satellite map-preview images share these restrictions;
 replace them too when changing to a commercial-compatible provider.
 
+## Deploy to GitHub Pages
+
+The repository is published at <https://cosine-software.github.io/longitude/>.
+The GitHub Actions workflow deploys successful `master` builds to GitHub Pages;
+pull requests run the same checks without deploying. Forks must enable Pages
+with **GitHub Actions** as their source and adjust the workflow's branch
+condition if their default branch is not `master`.
+
+`npm run build` produces `dist/` with relative asset paths, the
+[PolyForm Noncommercial license](../LICENSE.md), and bundled dependency notices
+in `THIRD_PARTY_LICENSES.md`. Publish the complete directory. Existing data,
+image and map-provider licenses remain in effect.
+
 ## Add a story to the library
 
 Put its folder under `public/stories/`, then add an entry to

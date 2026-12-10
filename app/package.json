@@ -1,6 +1,7 @@
 {
   "name": "longitude",
   "version": "0.1.0",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -23,7 +24,7 @@
     "start": "vite",
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && vite build && node -e \"require('node:fs').copyFileSync('../LICENSE.md', 'dist/LICENSE.md')\"",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

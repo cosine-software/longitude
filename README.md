@@ -5,6 +5,8 @@ Markdown stories with YAML front matter and accompanying GeoJSON/images.
 Each `##` heading starts a chapter; fenced `map` blocks control the map without
 appearing in the narrative.
 
+**[Read the stories](https://cosine-software.github.io/longitude/).**
+
 ## Develop
 
 Use Node.js 24 LTS (24.15+):
@@ -31,3 +33,23 @@ See [setup, story format and agent authoring guide](app/README.md).
 The canonical [story-format specification](STORY_FORMAT.md) and
 [agent instructions](AGENTS.md) describe how to add a story.
 Validate the collection with `npm --prefix app run validate:stories`.
+
+## Publishing
+
+The GitHub Actions workflow validates, tests and builds every push and pull request.
+Successful builds on `master` deploy automatically to
+<https://cosine-software.github.io/longitude/>.
+GitHub Pages must use **GitHub Actions** as its source in the repository settings.
+The workflow can also be run manually.
+
+## License
+
+Original code and content are licensed under
+[PolyForm Noncommercial 1.0.0](LICENSE.md), unless otherwise noted.
+Commercial use requires separate permission from the relevant rights holders.
+This is a source-available license, not an OSI-approved open-source license.
+
+Third-party libraries, images, geospatial data and basemap imagery retain their
+own licenses and credits; PolyForm does not relicense those materials.
+See the story sources and [map-provider licensing notes](app/README.md).
+Production builds include this license and `THIRD_PARTY_LICENSES.md` for bundled dependencies.
