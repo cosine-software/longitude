@@ -115,6 +115,38 @@ test('publisher branding is optional and requires safe links and packaged logos'
   }
 })
 
+test('the optional story invitation requires complete copy and a safe contact link', () => {
+  const withInvitation = (invitation: unknown) => ({
+    ...config,
+    library: { ...config.library, invitation }
+  })
+  expect(parseSiteConfig(withInvitation(undefined)).library).not.toHaveProperty(
+    'invitation'
+  )
+  const invitation = {
+    eyebrow: 'Make it yours',
+    title: 'Tell your story.',
+    description: 'Bring your places to life.',
+    linkLabel: 'Contact the studio',
+    url: 'https://example.test/'
+  }
+  expect(
+    parseSiteConfig(withInvitation(invitation)).library.invitation
+  ).toEqual(invitation)
+  expect(() =>
+    parseSiteConfig(withInvitation({ ...invitation, title: '' }))
+  ).toThrow('invitation.title')
+  for (const url of [
+    'javascript:alert(1)',
+    'http://example.test/',
+    '/contact'
+  ]) {
+    expect(() =>
+      parseSiteConfig(withInvitation({ ...invitation, url }))
+    ).toThrow('HTTPS')
+  }
+})
+
 test('accepts OpenMapTiles TileJSON URLs without XYZ placeholders but rejects unknown formats', () => {
   const withFormat = (format: string) => ({
     ...config,

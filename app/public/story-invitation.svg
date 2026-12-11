@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" fill="none">
+  <defs>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" stroke="#b8c1ad" stroke-opacity=".35"/>
+    </pattern>
+  </defs>
+  <path fill="#e8eade" d="M0 0h560v280H0z"/>
+  <path fill="url(#grid)" d="M0 0h560v280H0z"/>
+  <path d="M-20 240c70-80 95-5 155-55s55-100 135-85 100 90 170 40 95-80 140-65" stroke="#b9ccc5" stroke-width="12" opacity=".6"/>
+  <g stroke="#a8b49a" stroke-width="1.2" opacity=".7">
+    <path d="M-35 45C40-60 170-25 210 35s100 30 130-40"/>
+    <path d="M-30 70C45-35 152-10 190 48s125 58 175-48"/>
+    <path d="M-30 97C40-2 137 6 172 64s142 76 215-64"/>
+    <path d="M-30 126C32 33 115 26 151 82s158 94 259-82"/>
+    <path d="M15 102c30-43 76-45 95-15s-65 59-95 15Z"/>
+    <path d="M300 300c-40-95 60-167 150-123s90 18 140-35"/>
+    <path d="M325 300c-40-75 45-135 120-100s103 12 145-32"/>
+    <path d="M352 300c-30-58 30-102 90-77s105 9 148-24"/>
+    <path d="M382 300c-24-36 10-69 56-52s103 3 152-22"/>
+  </g>
+  <path d="M100 210c60 0 60-65 115-65s82-65 130-65 60 15 105-20" stroke="#ad6d36" stroke-width="2" stroke-dasharray="4 7" stroke-linecap="round"/>
+  <circle cx="100" cy="210" r="5" fill="#ad6d36"/>
+  <circle cx="450" cy="60" r="5" fill="#ad6d36"/>
+  <circle cx="280" cy="122" r="37" fill="#f9f8f2" stroke="#c5cbb8"/>
+  <circle cx="280" cy="122" r="29" stroke="#ad6d36" stroke-opacity=".25"/>
+  <path d="M280 110v24m-12-12h24" stroke="#ad6d36" stroke-width="2" stroke-linecap="round"/>
+</svg>

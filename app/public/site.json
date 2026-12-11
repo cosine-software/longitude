@@ -23,7 +23,14 @@
     "description": "Journeys, discoveries and a changing planet. Choose a story, explore its layers, or press play and let the map take you there.",
     "footerTitle": "Grounded in evidence. Told through geography.",
     "footerDescription": "Linked sources, measured observations and clearly labelled illustrative geography.",
-    "footerNote": "Made for the curious."
+    "footerNote": "Made for the curious.",
+    "invitation": {
+      "eyebrow": "Make it yours",
+      "title": "Add your own story.",
+      "description": "Tell the stories behind your places. Longitude can be integrated into your own website, with maps and narratives of your own. Contact Cosine Software to bring your story to life.",
+      "linkLabel": "Contact Cosine Software",
+      "url": "https://cosine-software.github.io/"
+    }
   },
   "reader": {
     "byline": "A story in places",

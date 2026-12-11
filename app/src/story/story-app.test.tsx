@@ -367,6 +367,43 @@ test('publisher branding links to the product suite and its logo works under a r
   expect(screen.getByRole('link', { name: /Example Studio/ })).toBe(publisher)
 })
 
+test.each([false, true])(
+  'the invitation opens a contact link, not a story (empty collection: %s)',
+  async empty => {
+    window.history.replaceState(null, '', '/atlas/')
+    vi.mocked(loadSiteConfig).mockResolvedValue({
+      ...site,
+      library: {
+        ...site.library,
+        invitation: {
+          eyebrow: 'Your next chapter',
+          title: 'Tell your story.',
+          description: 'Bring your places to life on your own website.',
+          linkLabel: 'Contact Example Studio',
+          url: 'https://example.test/contact'
+        }
+      }
+    })
+    if (empty) vi.mocked(loadCatalog).mockResolvedValue([])
+    render(<StoryApp />)
+    const contact = await screen.findByRole('link', {
+      name: /Contact Example Studio/
+    })
+    expect(contact.getAttribute('href')).toBe('https://example.test/contact')
+    expect(contact.querySelector('img')?.src).toBe(
+      `${window.location.origin}/atlas/story-invitation.svg`
+    )
+    expect(
+      screen.getByText(`${empty ? '00' : '01'} journeys to explore`)
+    ).toBeTruthy()
+    contact.addEventListener('click', event => event.preventDefault())
+    fireEvent.click(contact)
+    expect(loadStoryFromUrl).not.toHaveBeenCalled()
+    expect(window.location.pathname).toBe('/atlas/')
+    expect(window.location.search).toBe('')
+  }
+)
+
 test('a fork supplies its branding, landing copy, theme and reader copy through site data', async () => {
   window.history.replaceState(null, '', '/my-atlas/')
   const custom = structuredClone(site)
@@ -385,6 +422,7 @@ test('a fork supplies its branding, landing copy, theme and reader copy through 
   ).toBe('Family atlas')
   expect(screen.getByText('Choose a trail.')).toBeTruthy()
   expect(document.querySelector('.publisher-link')).toBeNull()
+  expect(document.querySelector('.story-invitation')).toBeNull()
   expect(document.title).toBe('Our places')
   expect(document.documentElement.style.getPropertyValue('--accent')).toBe(
     '#123456'

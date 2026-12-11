@@ -74,6 +74,22 @@ export function parseSiteConfig(value: unknown) {
       'site.library.emphasis must appear in its heading, or be empty.'
     )
   }
+  const invitationInput = (input.library as Record<string, unknown>).invitation
+  const invitation =
+    invitationInput === undefined
+      ? undefined
+      : textFields(
+          invitationInput,
+          ['eyebrow', 'title', 'description', 'linkLabel', 'url'],
+          'site.library.invitation'
+        )
+  if (invitation) {
+    try {
+      if (new URL(invitation.url).protocol !== 'https:') throw new Error()
+    } catch {
+      throw new Error('site.library.invitation.url must be a valid HTTPS URL.')
+    }
+  }
   const reader = textFields(
     input.reader,
     ['byline', 'mapEyebrow', 'endingTitle', 'endingSubtitle'],
@@ -148,7 +164,7 @@ export function parseSiteConfig(value: unknown) {
     ...branding,
     ...(publisher ? { publisher } : {}),
     theme,
-    library,
+    library: { ...library, ...(invitation ? { invitation } : {}) },
     reader: { ...reader, playbackSeconds },
     basemaps
   }

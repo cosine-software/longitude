@@ -242,6 +242,31 @@ export default function StoryLibrary({
           })}
         </div>
       )}
+      {stories && !error && copy.invitation && (
+        <article className="story-card story-invitation">
+          <a className="story-card-main" href={copy.invitation.url}>
+            <div className="card-art">
+              <img
+                className="journey-preview"
+                src="story-invitation.svg"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width={560}
+                height={280}
+              />
+            </div>
+            <div className="card-content">
+              <p className="card-period">{copy.invitation.eyebrow}</p>
+              <h3>{copy.invitation.title}</h3>
+              <p className="card-description">{copy.invitation.description}</p>
+              <span className="card-link">
+                {copy.invitation.linkLabel} <Arrow />
+              </span>
+            </div>
+          </a>
+        </article>
+      )}
       <footer className="library-footer">
         <Compass />
         <p>

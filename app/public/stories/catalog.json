@@ -141,6 +141,29 @@
     ]
   },
   {
+    "id": "tour-de-france-2025",
+    "previewLabel": "2025 PUBLISHED COURSES / REVISED STAGE 19",
+    "previewImage": {
+      "src": "tour-de-france-2025/assets/preview.jpg",
+      "alt": "A satellite map of France showing all 21 published 2025 Tour de France stage routes in gold, including the revised stage 19.",
+      "credits": [
+        { "label": "EOxCloudless by EOX IT Services GmbH", "url": "https://cloudless.eox.at" },
+        { "label": "Modified Copernicus Sentinel data 2024", "url": "https://www.copernicus.eu/en/access-data" },
+        { "label": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/" },
+        { "label": "Published courses: Cyclingstage", "url": "https://www.cyclingstage.com/tour-de-france-2025-gpx/" },
+        { "label": "Revised stage 19: cyclopwr / VisuGPX", "url": "https://www.visugpx.com/mRD0shgw6d" }
+      ]
+    },
+    "title": "Three weeks in July.",
+    "subtitle": "Every stage of the 2025 Tour de France",
+    "description": "Follow 21 stages from Lille to the Alps and Paris, with each day's winner, the jersey battles and the geography behind the race.",
+    "period": "5-27 July 2025",
+    "region": "France",
+    "category": "Roads & racing",
+    "src": "tour-de-france-2025/story.md",
+    "color": "#f2ce5a"
+  },
+  {
     "id": "broad-street",
     "title": "The water between us.",
     "subtitle": "John Snow and the Soho cholera investigation",

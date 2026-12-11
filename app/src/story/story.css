@@ -425,6 +425,33 @@ button svg {
   border-top: 1px solid var(--line);
   color: var(--muted);
 }
+.story-invitation {
+  margin-top: 25px;
+}
+.story-invitation .story-card-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.story-invitation .card-art {
+  min-height: 240px;
+  background: #e8eade;
+}
+.story-invitation .card-art::after {
+  box-shadow: none;
+}
+.story-invitation .journey-preview {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+.story-invitation .card-content {
+  padding: 32px;
+}
+.story-invitation .card-period {
+  color: var(--accent);
+}
 .library-footer > svg {
   width: 30px;
   height: 30px;
@@ -1206,6 +1233,16 @@ button svg {
   }
   .card-content {
     padding: 22px;
+  }
+  .story-invitation .story-card-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .story-invitation .card-art {
+    min-height: 0;
+    aspect-ratio: 2 / 1;
+  }
+  .story-invitation .card-content {
+    padding: 24px;
   }
   .library-footer > span {
     display: none;
