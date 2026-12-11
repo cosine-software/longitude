@@ -18,9 +18,10 @@ Open http://localhost:3000 to choose a journey from the story library:
 Shackleton's Endurance expedition, Nellie Bly's world tour, Ibn Battuta's first
 pilgrimage, Darwin's Beagle voyage, the Atlantic telegraph cables, the 1854 Soho
 cholera investigation, Australia's Black Summer, Kilauea's 2018 eruption,
-or all 21 stages of the 2025 Tour de France with stage winners and jersey leaders.
+the Rhône Glacier's retreat through five GLAMOS inventories, or all 21 stages
+of the 2025 Tour de France with stage winners and jersey leaders.
 Scroll the narrative to move the map, or use chapter buttons and arrow keys.
-The bundled stories have 10-23 chapters. **Play** advances automatically every
+The bundled stories have 9-23 chapters. **Play** advances automatically every
 20 seconds by default; change **Step time** or pause whenever you like.
 Playback stops at the last chapter, on manual navigation or exploration, and
 when the tab is hidden. Scroll or touch the narrative to return to manual reading.

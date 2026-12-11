@@ -18,9 +18,10 @@ npm start
 ```
 
 Open http://localhost:3000. No authentication or backend is needed.
-Choose from nine sourced stories: five historical journeys, the Soho cholera
-investigation, Australia's Black Summer, Kilauea's 2018 eruption, and all 21
-stages of the 2025 Tour de France.
+Choose from ten sourced stories: five historical journeys, the Soho cholera
+investigation, Australia's Black Summer, Kilauea's 2018 eruption, the retreat
+of the Rhône Glacier through dated GLAMOS outlines, and all 21 stages of the
+2025 Tour de France.
 Scroll through chapters or use **Play** to let each story guide its map.
 The collection is configured in `app/public/stories/catalog.json`.
 

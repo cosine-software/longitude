@@ -229,6 +229,31 @@
     "previewLabel": "USGS LAVA EMPLACEMENT / MAY-AUGUST 2018"
   },
   {
+    "id": "rhone-glacier",
+    "title": "The valley the ice left behind.",
+    "subtitle": "The retreat of the Rhône Glacier",
+    "description": "Five GLAMOS inventories reveal a glacier withdrawing from Gletsch, new lakes beside moving ice, and what a mapped edge can and cannot tell us.",
+    "period": "Circa 1850-2016 / imagery to 2020",
+    "region": "Swiss Alps",
+    "category": "Ice & evidence",
+    "src": "rhone-glacier/story.md",
+    "color": "#29c8f2",
+    "previewLabel": "GLAMOS OUTLINES / CIRCA 1850 & 2016",
+    "previewImage": {
+      "src": "rhone-glacier/assets/preview.jpg",
+      "alt": "The Rhône Glacier valley on a modern satellite map, with a dashed gold circa-1850 ice boundary extending downhill beyond the solid blue 2016 footprint; both dates are labelled on the map.",
+      "credits": [
+        { "label": "GLAMOS / Swiss glacier inventories", "url": "https://www.glamos.ch/en/downloads" },
+        { "label": "SGI1850 / Maisch and colleagues", "url": "https://doi.glamos.ch/data/inventory/inventory_sgi1850_r1992.html" },
+        { "label": "SGI2016 / GLAMOS and swisstopo", "url": "https://doi.glamos.ch/data/inventory/inventory_sgi2016_r2020.html" },
+        { "label": "Glacier data: CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/" },
+        { "label": "EOxCloudless by EOX IT Services GmbH", "url": "https://cloudless.eox.at" },
+        { "label": "Modified Copernicus Sentinel data 2024", "url": "https://www.copernicus.eu/en/access-data" },
+        { "label": "Preview: CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/" }
+      ]
+    }
+  },
+  {
     "id": "endurance",
     "previewLabel": "APPROXIMATE ROUTES / MODERN GEOGRAPHY",
     "previewImage": {

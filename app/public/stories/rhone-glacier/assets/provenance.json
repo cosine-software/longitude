@@ -1,0 +1,109 @@
+{
+  "glacier": "Rhonegletscher / Rhone Glacier",
+  "selection": "All features whose own SGI or sgi-id equals B43-03; parent-ID matches alone are excluded.",
+  "processing": "Native feature boundaries and holes retained; no union, clipping, smoothing or simplification. Reprojected using source .prj (LV03 for SGI1931; LV95 for others) to WGS84 longitude/latitude. Ring winding normalized; coordinates rounded to seven decimal places, not a claim of survey accuracy.",
+  "limits": "Inventories differ in source resolution and delineation. Connected-ice definitions and detached fragments can change; adjacent inventory outlines need not nest perfectly. No annual interpolation, lake shoreline, thickness, volume loss, velocity field or future boundary is inferred.",
+  "labels": "Each extent file includes one additional Point feature, marked with role cartographic-label, which is not an observation site or source polygon. Dataset feature counts below count original polygon records only. The circa-1850 label anchor is its southernmost boundary vertex. Later anchors are the midpoint of the widest intersection of each main glacier polygon with latitude 46.588 degrees north. They identify the dated filled footprint, not its exact terminus.",
+  "software": {
+    "pyshp": "3.1.14",
+    "pyproj": "3.8.0",
+    "shapely": "2.2.0"
+  },
+  "datasets": [
+    {
+      "inventory": "SGI1850",
+      "release": 1992,
+      "date": "circa 1850 (reconstruction)",
+      "download": "https://doi.glamos.ch/data/inventory/inventory_sgi1850_r1992.zip",
+      "license_page": "https://doi.glamos.ch/data/inventory/inventory_sgi1850_r1992.html",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "archive_sha256": "12b43ca81f4ec200b79043144993268f5055fab743a374e48e12a687129c0a75",
+      "source_layer": "SGI_1850",
+      "source_crs": "PROJCS[\"CH1903+_LV95\",GEOGCS[\"GCS_CH1903+\",DATUM[\"D_CH1903+\",SPHEROID[\"Bessel_1841\",6377397.155,299.1528128]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Hotine_Oblique_Mercator_Azimuth_Center\"],PARAMETER[\"False_Easting\",2600000.0],PARAMETER[\"False_Northing\",1200000.0],PARAMETER[\"Scale_Factor\",1.0],PARAMETER[\"Azimuth\",90.0],PARAMETER[\"Longitude_Of_Center\",7.439583333333333],PARAMETER[\"Latitude_Of_Center\",46.95240555555556],UNIT[\"Meter\",1.0]],VERTCS[\"LN_1902\",VDATUM[\"Landesnivellement_1902\"],PARAMETER[\"Vertical_Shift\",0.0],PARAMETER[\"Direction\",1.0],UNIT[\"Meter\",1.0]]",
+      "output": "extent-1850.geojson",
+      "features": 1,
+      "wgs84_bounds": [
+        8.3652963,
+        46.5639867,
+        8.4220351,
+        46.6539087
+      ]
+    },
+    {
+      "inventory": "SGI1931",
+      "release": 2022,
+      "date": "1928-09-20",
+      "download": "https://doi.glamos.ch/data/inventory/inventory_sgi1931_r2022.zip",
+      "license_page": "https://doi.glamos.ch/data/inventory/inventory_sgi1931_r2022.html",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "archive_sha256": "563d3f8241f9eb4f770c10d8dc6e09ebc3ba734f08e7c3b70fa41532acc64b8b",
+      "source_layer": "SGI_1931",
+      "source_crs": "EPSG:21781",
+      "output": "extent-1928.geojson",
+      "features": 1,
+      "wgs84_bounds": [
+        8.3693171,
+        46.5722327,
+        8.4220291,
+        46.6539112
+      ]
+    },
+    {
+      "inventory": "SGI1973",
+      "release": 1976,
+      "date": "1973",
+      "download": "https://doi.glamos.ch/data/inventory/inventory_sgi1973_r1976.zip",
+      "license_page": "https://doi.glamos.ch/data/inventory/inventory_sgi1973_r1976.html",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "archive_sha256": "69a13fde7b142dd29b2f07a6bf5a4923750b502661995ca518e992a591e86145",
+      "source_layer": "SGI_1973",
+      "source_crs": "PROJCS[\"CH1903+_LV95\",GEOGCS[\"GCS_CH1903+\",DATUM[\"D_CH1903+\",SPHEROID[\"Bessel_1841\",6377397.155,299.1528128]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Hotine_Oblique_Mercator_Azimuth_Center\"],PARAMETER[\"False_Easting\",2600000.0],PARAMETER[\"False_Northing\",1200000.0],PARAMETER[\"Scale_Factor\",1.0],PARAMETER[\"Azimuth\",90.0],PARAMETER[\"Longitude_Of_Center\",7.439583333333333],PARAMETER[\"Latitude_Of_Center\",46.95240555555556],UNIT[\"Meter\",1.0]],VERTCS[\"LN_1902\",VDATUM[\"Landesnivellement_1902\"],PARAMETER[\"Vertical_Shift\",0.0],PARAMETER[\"Direction\",1.0],UNIT[\"Meter\",1.0]]",
+      "output": "extent-1973.geojson",
+      "features": 1,
+      "wgs84_bounds": [
+        8.3693222,
+        46.5775883,
+        8.4220351,
+        46.6539087
+      ]
+    },
+    {
+      "inventory": "SGI2010",
+      "release": 2010,
+      "date": "2008-2011 (inventory-wide range; local acquisition date not supplied)",
+      "download": "https://doi.glamos.ch/data/inventory/inventory_sgi2010_r2010.zip",
+      "license_page": "https://doi.glamos.ch/data/inventory/inventory_sgi2010_r2010.html",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "archive_sha256": "ddaec55b5acda778477e0f516dd22c2507e78ade36a3a586ea9657375587c312",
+      "source_layer": "SGI_2010",
+      "source_crs": "PROJCS[\"CH1903+_LV95\",GEOGCS[\"GCS_CH1903+\",DATUM[\"D_CH1903+\",SPHEROID[\"Bessel_1841\",6377397.155,299.1528128]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Hotine_Oblique_Mercator_Azimuth_Center\"],PARAMETER[\"False_Easting\",2600000.0],PARAMETER[\"False_Northing\",1200000.0],PARAMETER[\"Scale_Factor\",1.0],PARAMETER[\"Azimuth\",90.0],PARAMETER[\"Longitude_Of_Center\",7.439583333333333],PARAMETER[\"Latitude_Of_Center\",46.95240555555556],UNIT[\"Meter\",1.0]],VERTCS[\"LN_1902\",VDATUM[\"Landesnivellement_1902\"],PARAMETER[\"Vertical_Shift\",0.0],PARAMETER[\"Direction\",1.0],UNIT[\"Meter\",1.0]]",
+      "output": "extent-2010.geojson",
+      "features": 2,
+      "wgs84_bounds": [
+        8.3701741,
+        46.579211,
+        8.421958,
+        46.6539087
+      ]
+    },
+    {
+      "inventory": "SGI2016",
+      "release": 2020,
+      "date": "2016",
+      "download": "https://doi.glamos.ch/data/inventory/inventory_sgi2016_r2020.zip",
+      "license_page": "https://doi.glamos.ch/data/inventory/inventory_sgi2016_r2020.html",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "archive_sha256": "36ff3252f24f76f0a93eafaa29086ba63725cc2cc99593deca34c15699e933a7",
+      "source_layer": "SGI_2016_glaciers",
+      "source_crs": "EPSG:2056",
+      "output": "extent-2016.geojson",
+      "features": 1,
+      "wgs84_bounds": [
+        8.3737935,
+        46.5800296,
+        8.4220178,
+        46.653899
+      ]
+    }
+  ]
+}
