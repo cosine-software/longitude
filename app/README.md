@@ -19,7 +19,9 @@ Shackleton's Endurance expedition, Nellie Bly's world tour, Ibn Battuta's first
 pilgrimage, Darwin's Beagle voyage, the Atlantic telegraph cables, the 1854 Soho
 cholera investigation, Australia's Black Summer, Kilauea's 2018 eruption,
 the Rhône Glacier's retreat through five GLAMOS inventories, or all 21 stages
-of the 2025 Tour de France with stage winners and jersey leaders.
+of the 2025 Tour de France with stage winners and jersey leaders, plus
+**Earth, at its extremes**, exploring eight natural wonders through their
+shorelines, catchments, reef geometry and terrain.
 Scroll the narrative to move the map, or use chapter buttons and arrow keys.
 The bundled stories have 9-23 chapters. **Play** advances automatically every
 20 seconds by default; change **Step time** or pause whenever you like.

@@ -254,6 +254,31 @@
     }
   },
   {
+    "id": "earth-extremes",
+    "title": "Earth, at its extremes.",
+    "subtitle": "Eight natural wonders, different kinds of extraordinary",
+    "description": "From Everest to Challenger Deep, follow shorelines, drainage networks, reefs and dunes to discover why highest, deepest and largest need different rulers.",
+    "period": "Geological time / modern observations",
+    "region": "Around the world",
+    "category": "Natural wonders",
+    "src": "earth-extremes/story.md",
+    "color": "#a9e39d",
+    "previewLabel": "LAKE, CATCHMENT & REEFS / ACTUAL MAPPED GEOMETRY",
+    "previewImage": {
+      "src": "earth-extremes/assets/preview.jpg",
+      "alt": "Three satellite-map panels show Lake Baikal's blue shoreline, the Amazon's green drainage basin and blue rivers, and separate gold Great Barrier Reef features: three of the story's eight natural wonders.",
+      "credits": [
+        { "label": "Natural Earth / public-domain lake and river data", "url": "https://www.naturalearthdata.com/about/terms-of-use/" },
+        { "label": "BasinATLAS / Linke and colleagues (2019)", "url": "https://www.hydrosheds.org/hydroatlas" },
+        { "label": "Reef Authority / reef-feature mapping", "url": "https://www.arcgis.com/home/item.html?id=816f4d747cd94d84acfd924b27f581d8" },
+        { "label": "Basin and reef data: CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/" },
+        { "label": "EOxCloudless by EOX IT Services GmbH", "url": "https://cloudless.eox.at" },
+        { "label": "Modified Copernicus Sentinel data 2024", "url": "https://www.copernicus.eu/en/access-data" },
+        { "label": "Preview: CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/" }
+      ]
+    }
+  },
+  {
     "id": "endurance",
     "previewLabel": "APPROXIMATE ROUTES / MODERN GEOGRAPHY",
     "previewImage": {

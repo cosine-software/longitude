@@ -1,0 +1,186 @@
+{
+  "purpose": "Eight natural places compared by different measures; not a ranked list or a travelled route.",
+  "retrieved": "2026-12-11",
+  "processing": "WGS84 longitude/latitude. Polygon rings normalized to GeoJSON winding; coordinates rounded to six decimals. Polygon simplification preserves topology. Summit and volcano markers are approximate locations, not climbing routes; the Challenger Deep point is a rounded published survey position. Original source identifiers retained. Colors identify features, never depth, elevation or ecological condition.",
+  "preview": {
+    "asset": "preview.jpg",
+    "size": [1200, 600],
+    "panels": [
+      { "label": "Lake Baikal", "assets": ["baikal.geojson"] },
+      { "label": "Amazon basin", "assets": ["amazon-basin.geojson", "amazon-rivers.geojson"] },
+      { "label": "Great Barrier Reef", "assets": ["reef-features.geojson"] }
+    ],
+    "processing": "Three independent north-up OpenLayers map renders using the packaged geometry, each fitted to its complete source extent with space for titles and credits. Panels have different scales. No map-panel cropping, rotation or aspect-ratio distortion. Titles, dividers and attribution added to the 2:1 montage.",
+    "basemap": "EOxCloudless by EOX IT Services GmbH, containing modified Copernicus Sentinel data 2024",
+    "license": "CC BY-NC-SA 4.0; vector data retains the separately credited public-domain and CC BY 4.0 terms.",
+    "source": "https://cloudless.eox.at",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  "datasets": [
+    {
+      "asset": "baikal.geojson",
+      "features": 1,
+      "bounds": [
+        103.708754,
+        51.473508,
+        109.961048,
+        55.790358
+      ],
+      "source": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_lakes.zip",
+      "selection": "name = Lake Baikal",
+      "license": "Public domain"
+    },
+    {
+      "asset": "amazon-basin.geojson",
+      "features": 1,
+      "bounds": [
+        -79.611933,
+        -20.478549,
+        -50.341049,
+        5.283333
+      ],
+      "source": "https://ndownloader.figshare.com/files/20087237",
+      "source_page": "https://www.hydrosheds.org/hydroatlas",
+      "selection": "BasinATLAS_v10_lev03, HYBAS_ID 6030007000; original level-three members retrieved using HTTP ranges.",
+      "license": "CC BY 4.0",
+      "citation": "Linke et al. (2019), Scientific Data 6:283, doi:10.1038/s41597-019-0300-6",
+      "source_member_sha256": {
+        "BasinATLAS_v10_lev03.shp": "11af7e15d2d17f2bba0ac7d46e2856902cd79a67e6b0e7b7cd518422703f7b81",
+        "BasinATLAS_v10_lev03.shx": "8ae94a87bd9f72ae0321473726d0719311df64368bc547e7a6667297eaf0971b",
+        "BasinATLAS_v10_lev03.dbf": "4968e908f84ecf7fc541d606c3acca4663a70cab13aa565be11d5eef56747fa5",
+        "BasinATLAS_v10_lev03.prj": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4"
+      },
+      "limits": "Approximately 5.91 million km2 in this delineation. Definitions differ; do not identify this divide as the rainforest boundary. No HydroBASINS-only archive data is redistributed: this is the independently retrieved, CC BY 4.0 BasinATLAS product."
+    },
+    {
+      "asset": "amazon-rivers.geojson",
+      "features": 48,
+      "bounds": [
+        -78.752856,
+        -19.174493,
+        -51.61582,
+        3.759101
+      ],
+      "source": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+      "selection": "All source river and lake-centerline features intersecting the original Amazon BasinATLAS polygon; clipped at the divide.",
+      "license": "Public domain",
+      "limits": "Cartographic geometry at 1:10m; minor streams omitted, simplified bends can differ from imagery."
+    },
+    {
+      "asset": "canyon-river.geojson",
+      "features": 2,
+      "bounds": [
+        -114.05,
+        35.745722,
+        -111.5,
+        36.906791
+      ],
+      "source": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+      "selection": "US Colorado River, rivernum 163; clipped to [-114.05,35.65,-111.5,36.95].",
+      "license": "Public domain",
+      "limits": "Cartographic geometry at 1:10m; minor streams omitted, simplified bends can differ from imagery."
+    },
+    {
+      "asset": "reef-features.geojson",
+      "features": 3663,
+      "bounds": [
+        142.543916,
+        -24.571846,
+        153.170453,
+        -10.654863
+      ],
+      "source": "https://services-ap1.arcgis.com/8gXWSCxaJlFIfiTr/arcgis/rest/services/Great_Barrier_Reef_Features_20/FeatureServer/64",
+      "license_page": "https://www.arcgis.com/home/item.html?id=816f4d747cd94d84acfd924b27f581d8",
+      "license": "CC BY 4.0",
+      "credit": "Great Barrier Reef Marine Park Authority 2023; original AUSLIG mapping 1984, subsequently revised.",
+      "selection": "FEAT_NAME='Reef', paginated 1500/1500/862 ordered by OBJECTID, unique IDs checked. Only reef polygons intersecting the official Marine Park boundary retained; not clipped to it.",
+      "processing": "Topology-preserving simplification at 0.0003 degrees; 5 invalid source geometries made valid before selection.",
+      "limits": "Mapped reef-feature boundaries are not live coral cover, a bleaching assessment, an area of continuous coral, or a dated ecological survey. The Marine Park is not identical to the World Heritage Area; source features outside it are omitted."
+    },
+    {
+      "asset": "reef-park.geojson",
+      "features": 1,
+      "bounds": [
+        142.531516,
+        -24.498486,
+        154.001005,
+        -10.681876
+      ],
+      "source": "https://services-ap1.arcgis.com/8gXWSCxaJlFIfiTr/arcgis/rest/services/Great_Barrier_Reef_Marine_Park_Boundary_20/FeatureServer/63",
+      "license_page": "https://www.arcgis.com/home/item.html?id=2638411eb4f048d5a164a6cf14781d7b",
+      "license": "CC BY 4.0",
+      "processing": "Simplified at 0.001 degrees, preserving topology."
+    },
+    {
+      "asset": "himalayan-peaks.geojson",
+      "features": 4,
+      "bounds": [
+        86.660833,
+        27.889167,
+        87.088611,
+        28.094167
+      ],
+      "source": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "selection": "P625 coordinates of Q513, Q168702, Q169986, Q170089; heights are not taken from these records.",
+      "license": "CC0"
+    },
+    {
+      "asset": "mauna-loa.geojson",
+      "features": 1,
+      "bounds": [
+        -155.6,
+        19.483333,
+        -155.6,
+        19.483333
+      ],
+      "source": "https://www.wikidata.org/wiki/Q159762",
+      "license": "CC0"
+    },
+    {
+      "asset": "challenger-deep.geojson",
+      "features": 1,
+      "bounds": [
+        142.588333,
+        11.371667,
+        142.588333,
+        11.371667
+      ],
+      "source": "https://repository.library.noaa.gov/view/noaa/33477",
+      "license": "CC BY 4.0",
+      "selection": "Greenaway et al. (2021), Table 1 row M, latitude/longitude given to 0.1 arcminute."
+    }
+  ],
+  "images": [
+    {
+      "asset": "himalayas-2012.jpg",
+      "source": "https://science.nasa.gov/earth/earth-observatory/himalayas-near-and-far-147980/",
+      "credit": "Don Pettit / NASA, ISS031-E-67020, 23 May 2012. ISS Crew Earth Observations Facility / NASA Johnson Space Center.",
+      "rights": "NASA media usage guidelines, factual educational use; no endorsement.",
+      "processing": "NASA-prepared cropped/contrast-enhanced view; packaged image resized, no additional crop."
+    },
+    {
+      "asset": "namib-2019.jpg",
+      "source": "https://science.nasa.gov/earth/earth-observatory/sandscapes-of-the-namib-desert-146138/",
+      "credit": "Joshua Stevens / NASA Earth Observatory, USGS Landsat 8 OLI data acquired 13 November 2019.",
+      "rights": "NASA media usage guidelines, factual educational use; no endorsement.",
+      "processing": "Complete published scene resized, no additional crop or recoloring; retain source annotations."
+    },
+    {
+      "asset": "challenger-bathymetry.png",
+      "source": "https://repository.library.noaa.gov/view/noaa/33477/noaa_33477_DS1.pdf",
+      "credit": "Greenaway, Sullivan, Umfress, Beittel and Wagner (2021), Figure 1; bathymetry from Bongiovanni et al. (2021).",
+      "rights": "CC BY 4.0, as stated on article first page.",
+      "processing": "Complete Figure 1 extracted from PDF page 3 with axes, scale bar and original caption. No recoloring; surrounding article text removed."
+    }
+  ],
+  "source_sha256": {
+    "lakes.zip": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a",
+    "rivers.zip": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38",
+    "landmark-coordinates.json": "13c5d2c48f13fbf7d15628b85832c61736e00a32fe843d745f21ff6cbee6c8f5",
+    "reef-park.json": "4b11bc0a61c7c6490866ac62828013fc1d105e7377618a28b9e55cb991838b38",
+    "reefs-0.json": "9030432105788caa26288c797012a6b55d0ae2ae091ab9e6bbf303627158b6f0",
+    "reefs-1500.json": "b3a888863bda70a1411b8d5adfee19484461117621e393f43780a7415e562cc1",
+    "reefs-3000.json": "f994d18d9408fa8c5b9e2d4d5e3be914893fbaa8879dc94b97ff1b42262d58c4",
+    "challenger-paper.pdf": "8979d024114477bc887245ff6d07d0945d43d30c7901f6f7bff26a1af7f99917"
+  }
+}
